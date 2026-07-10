@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glacier Admin Dashboard</title>
+<style>
+:root{
+  --deep:#050b1a; --navy:#0a1633; --mid:#13234f;
+  --panel:rgba(255,255,255,0.055); --panel-border:rgba(255,255,255,0.14);
+  --ice:#7fd4ff; --ice-pale:#cdeeff; --neon:#3fc4ff; --neon2:#5df1ff;
+  --white:#f6fbff; --silver:#b9c6d6; --radius:16px;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;font-family:-apple-system,'Segoe UI',Arial,sans-serif;
+  background:linear-gradient(180deg,var(--deep),var(--navy));
+  color:var(--white);min-height:100vh;
+}
+a{color:inherit;}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 20px 80px;}
+h1,h2,h3{margin:0 0 8px;}
+.eyebrow{letter-spacing:3px;font-size:11px;text-transform:uppercase;color:var(--ice);font-weight:700;margin-bottom:4px;}
+.card{
+  background:var(--panel);border:1px solid var(--panel-border);border-radius:var(--radius);
+  padding:22px;margin-bottom:20px;
+}
+.btn{
+  display:inline-block;padding:10px 20px;border-radius:8px;font-weight:700;font-size:13px;
+  letter-spacing:0.3px;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;
+  font-family:inherit;
+}
+.btn-solid{background:linear-gradient(180deg,var(--ice),var(--neon));color:#04182b;}
+.btn-outline{background:transparent;border:1px solid var(--ice);color:var(--ice-pale);}
+.btn-danger{background:transparent;border:1px solid #ff8f8f;color:#ff8f8f;}
+.btn-sm{padding:7px 14px;font-size:11.5px;}
+input,textarea,select{
+  width:100%;padding:11px 13px;border-radius:8px;border:1px solid var(--panel-border);
+  background:rgba(255,255,255,0.04);color:var(--white);font-size:14px;font-family:inherit;margin-bottom:10px;
+}
+label{font-size:12px;color:var(--silver);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px;}
+.msg{font-size:12.5px;margin-top:6px;color:var(--ice-pale);}
+.msg.err{color:#ff8f8f;}
+.msg.ok{color:#8fffc1;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--panel-border);}
+th{color:var(--silver);text-transform:uppercase;font-size:10.5px;letter-spacing:0.5px;}
+.tag{display:inline-block;padding:2px 9px;border-radius:12px;font-size:10.5px;font-weight:700;}
+.tag.unlocked{background:rgba(63,196,255,0.2);color:var(--neon2);}
+.tag.progress{background:rgba(255,255,255,0.08);color:var(--silver);}
+
+/* login screen */
+#admin-login-screen, #admin-denied-screen{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+}
+.login-box{max-width:360px;width:100%;text-align:center;}
+.login-box .logo{font-size:34px;font-weight:900;letter-spacing:2px;text-transform:uppercase;
+  background:linear-gradient(180deg,#fff,var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px;}
+
+/* tabs */
+.admin-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px;}
+.tab-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
+.tab-btn{
+  padding:9px 16px;border-radius:20px;border:1px solid var(--panel-border);background:transparent;
+  color:var(--silver);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.3px;cursor:pointer;font-family:inherit;
+}
+.tab-btn.active{background:linear-gradient(180deg,var(--ice),var(--neon));color:#04182b;border-color:transparent;}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+.stub-note{
+  border:1px dashed var(--ice);border-radius:12px;padding:14px 16px;font-size:13px;color:var(--ice-pale);
+  background:rgba(63,196,255,0.06);margin-bottom:16px;
+}
+.event-row{display:grid;grid-template-columns:repeat(5,1fr) auto;gap:8px;align-items:center;margin-bottom:8px;}
+.event-row input{margin-bottom:0;}
+@media(max-width:800px){.event-row{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div id="admin-login-screen">
+  <div class="login-box">
+    <div class="logo">Glacier</div>
+    <p class="eyebrow">Manager Access Only</p>
+    <div class="card">
+      <h3>Sign In</h3>
+      <p style="color:var(--silver);font-size:13px;">Enter the email address your manager account was created with. You'll get a magic link — no password.</p>
+      <form id="login-form">
+        <input type="email" id="login-email" placeholder="you@glaciericebarandkitchen.com" required>
+        <button class="btn btn-solid" type="submit" style="width:100%;">Send Magic Link</button>
+      </form>
+      <div class="msg" id="login-msg"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= NOT AUTHORIZED ================= -->
+<div id="admin-denied-screen" style="display:none;">
+  <div class="login-box">
+    <div class="logo">Glacier</div>
+    <div class="card">
+      <h3>Not Authorized</h3>
+      <p style="color:var(--silver);font-size:13px;">This account is signed in but isn't flagged as an admin yet. Ask whoever set up Supabase to run:</p>
+      <code style="display:block;background:rgba(0,0,0,0.3);padding:10px;border-radius:8px;font-size:12px;word-break:break-all;">update profiles set is_admin = true where email = 'your@email.com';</code>
+      <button class="btn btn-outline btn-sm" id="denied-signout" style="margin-top:14px;">Sign Out</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ADMIN APP ================= -->
+<div id="admin-app" style="display:none;">
+  <div class="wrap">
+    <div class="admin-header">
+      <div>
+        <div class="eyebrow">Glacier Ice Bar &amp; Kitchen</div>
+        <h1>Manager Dashboard</h1>
+      </div>
+      <button class="btn btn-outline btn-sm" id="app-signout">Sign Out</button>
+    </div>
+
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="code">Daily Code</button>
+      <button class="tab-btn" data-tab="members">Members</button>
+      <button class="tab-btn" data-tab="announcement">Live Banner</button>
+      <button class="tab-btn" data-tab="events">Game Calendar</button>
+      <button class="tab-btn" data-tab="hours">Hours</button>
+      <button class="tab-btn" data-tab="campaigns">Campaigns</button>
+    </div>
+
+    <!-- DAILY CODE -->
+    <div class="tab-panel active" id="tab-code">
+      <div class="card">
+        <h3>Today's Loyalty Code</h3>
+        <p style="color:var(--silver);font-size:13px;">Give this code to guests after they pay. It resets automatically each day you set a new one — one stamp per guest per day, enforced by the database.</p>
+        <div style="font-size:32px;font-weight:900;letter-spacing:4px;margin:14px 0;color:var(--neon2);" id="current-code-display">——</div>
+        <label>Set New Code</label>
+        <form id="code-form" style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input type="text" id="new-code-input" placeholder="e.g. GLACIER26" style="flex:1;min-width:180px;margin-bottom:0;">
+          <button class="btn btn-solid" type="submit">Update Code</button>
+        </form>
+        <div class="msg" id="code-msg"></div>
+      </div>
+      <div class="card">
+        <h3>Confirm a Reward Redemption</h3>
+        <p style="color:var(--silver);font-size:13px;">A guest unlocks a Glacier Points reward (Soft Drink, Dessert, Appetizer, Cocktail, or Entrée) and shows you a 6-character code + QR on their phone. Enter that code here to deduct their points and mark it used — points are only ever spent at this step.</p>
+        <form id="redemption-confirm-form" style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input type="text" id="redemption-code-input" placeholder="e.g. A1B2C3" style="flex:1;min-width:180px;margin-bottom:0;text-transform:uppercase;">
+          <button class="btn btn-solid" type="submit">Confirm Redemption</button>
+        </form>
+        <div class="msg" id="redemption-confirm-msg"></div>
+      </div>
+    </div>
+
+    <!-- MEMBERS -->
+    <div class="tab-panel" id="tab-members">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <h3 style="margin:0;">Members</h3>
+          <button class="btn btn-outline btn-sm" id="export-csv">Export CSV (emails + phones)</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Points</th><th>Lifetime Visits</th><th>Cube Card</th><th>Status</th><th>Birthday</th><th></th></tr></thead>
+            <tbody id="members-table-body"><tr><td colspan="9" style="color:var(--silver);">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE BANNER / ANNOUNCEMENT -->
+    <div class="tab-panel" id="tab-announcement">
+      <div class="card">
+        <h3>"Live at Glacier" Homepage Banner</h3>
+        <p style="color:var(--silver);font-size:13px;">This message shows in the banner at the top of the homepage the moment you save it — no code edits, no redeploy.</p>
+        <form id="announcement-form">
+          <label>Icon (emoji)</label>
+          <input type="text" id="ann-icon" placeholder="🧊" maxlength="4">
+          <label>Message</label>
+          <input type="text" id="ann-message" placeholder="e.g. World Cup Final is on THIS Sunday — reserve your table!">
+          <label style="display:flex;align-items:center;gap:8px;flex-direction:row;text-transform:none;font-size:13px;">
+            <input type="checkbox" id="ann-active" style="width:16px;height:16px;margin:0;"> Show this banner on the homepage
+          </label>
+          <button class="btn btn-solid" type="submit" style="margin-top:6px;">Save Banner</button>
+        </form>
+        <div class="msg" id="announcement-msg"></div>
+      </div>
+    </div>
+
+    <!-- EVENTS / GAME CALENDAR -->
+    <div class="tab-panel" id="tab-events">
+      <div class="card">
+        <h3>Game Calendar</h3>
+        <p style="color:var(--silver);font-size:13px;">Add or remove games — these show on the homepage calendar automatically, grouped by date.</p>
+        <div id="events-list"></div>
+        <button class="btn btn-outline btn-sm" id="add-event-row" style="margin-top:8px;">+ Add Game</button>
+        <div style="margin-top:14px;">
+          <button class="btn btn-solid" id="save-events">Save All Changes</button>
+        </div>
+        <div class="msg" id="events-msg"></div>
+      </div>
+    </div>
+
+    <!-- HOURS -->
+    <div class="tab-panel" id="tab-hours">
+      <div class="card">
+        <h3>Business Hours</h3>
+        <form id="hours-form">
+          <label>Hours Text</label>
+          <textarea id="hours-text" rows="3" placeholder="Mon-Fri 11am-2am, Sat 10am-2am, Sun 10am-12am"></textarea>
+          <label>Brunch Text</label>
+          <textarea id="brunch-text" rows="2" placeholder="Weekend Brunch: Sat & Sun 10am-3:30pm"></textarea>
+          <button class="btn btn-solid" type="submit">Save Hours</button>
+        </form>
+        <div class="msg" id="hours-msg"></div>
+      </div>
+    </div>
+
+    <!-- CAMPAIGNS -->
+    <div class="tab-panel" id="tab-campaigns">
+      <div class="card">
+        <h3>SMS &amp; Email Campaigns</h3>
+        <div class="stub-note">
+          Sending isn't wired up yet. Composing and sending real messages requires a Twilio (SMS) or Resend (email) account
+          connected through a Supabase Edge Function — that keeps your API keys off this page and off guests' browsers.
+          The audience counts below are real and pull live from your members table; the "Send" button is disabled until
+          that Edge Function is set up.
+        </div>
+        <p style="font-size:13px;color:var(--silver);">
+          Opted in to SMS: <strong id="sms-opt-count" style="color:var(--white);">—</strong> ·
+          Opted in to Email: <strong id="email-opt-count" style="color:var(--white);">—</strong>
+        </p>
+        <label>Message</label>
+        <textarea id="campaign-message" rows="3" placeholder="e.g. World Cup Final watch party this Sunday! Reserve your table."></textarea>
+        <button class="btn btn-outline" disabled title="Requires Twilio/Resend Edge Function setup">Send (not yet connected)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+/* ============================================================
+   Paste the SAME Project URL + anon key you used in glacier-hub.html.
+   Admin-only actions are protected by Postgres Row Level Security
+   (is_admin = true), not by anything in this file — so this page is
+   safe to leave at a guessable URL like /admin.html.
+   ============================================================ */
+const SUPABASE_CONFIG = {
+  url:     "https://lwjtyzmeomlqegebwinn.supabase.co",
+  anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx3anR5em1lb21scWVnZWJ3aW5uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM1MzA5NzUsImV4cCI6MjA5OTEwNjk3NX0.hHNp7Uvfb0EFQ35rOX1Pa8XPMU9_ZVQw7fQwBts76IM", // anon public key (role: anon — safe for client-side)
+};
+
+const supabaseReady = !!(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey && window.supabase);
+const supabaseClient = supabaseReady
+  ? window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey)
+  : null;
+
+// Same file:// safety net as the main site — never hands Supabase a
+// non-http(s) redirect target. Remember to add both this page's
+// production URL and any local dev URL to Supabase's Authentication ->
+// URL Configuration -> Redirect URLs allow-list.
+function getAuthRedirectUrl(){
+  return (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+    ? window.location.href
+    : "https://hub.glaciericebarandkitchen.com/admin.html";
+}
+
+const loginScreen = document.getElementById('admin-login-screen');
+const deniedScreen = document.getElementById('admin-denied-screen');
+const appScreen = document.getElementById('admin-app');
+
+function showScreen(name){
+  loginScreen.style.display = name === 'login' ? 'flex' : 'none';
+  deniedScreen.style.display = name === 'denied' ? 'flex' : 'none';
+  appScreen.style.display = name === 'app' ? 'block' : 'none';
+}
+
+if(!supabaseReady){
+  document.getElementById('login-msg').className = 'msg err';
+  document.getElementById('login-msg').textContent = 'Supabase isn\'t connected yet — add SUPABASE_CONFIG at the top of this file.';
+  showScreen('login');
+} else {
+
+  document.getElementById('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('login-email').value.trim();
+    const msg = document.getElementById('login-msg');
+    msg.className = 'msg'; msg.textContent = 'Sending your link…';
+    const { error } = await supabaseClient.auth.signInWithOtp({ email, options: { emailRedirectTo: getAuthRedirectUrl() } });
+    if(error){ msg.className = 'msg err'; msg.textContent = error.message; }
+    else { msg.className = 'msg ok'; msg.textContent = 'Check your email for a magic link.'; }
+  });
+
+  async function checkAdminAndBoot(user){
+    const { data: profile } = await supabaseClient.from('profiles').select('*').eq('id', user.id).maybeSingle();
+    if(!profile || !profile.is_admin){
+      showScreen('denied');
+      return;
+    }
+    showScreen('app');
+    loadDailyCode();
+    loadMembers();
+    loadAnnouncement();
+    loadEvents();
+    loadHours();
+    loadCampaignCounts();
+  }
+
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    if(session && session.user){ checkAdminAndBoot(session.user); }
+    else { showScreen('login'); }
+  });
+  supabaseClient.auth.getSession().then(({ data }) => {
+    if(data.session && data.session.user){ checkAdminAndBoot(data.session.user); }
+  });
+
+  document.getElementById('denied-signout').addEventListener('click', async () => {
+    await supabaseClient.auth.signOut(); showScreen('login');
+  });
+  document.getElementById('app-signout').addEventListener('click', async () => {
+    await supabaseClient.auth.signOut(); showScreen('login');
+  });
+
+  /* ---------- tabs ---------- */
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  /* ---------- daily code ---------- */
+  async function loadDailyCode(){
+    const { data } = await supabaseClient.from('daily_codes').select('*').eq('id', 1).maybeSingle();
+    document.getElementById('current-code-display').textContent = data ? data.code : '——';
+  }
+  document.getElementById('code-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const code = document.getElementById('new-code-input').value.trim();
+    const msg = document.getElementById('code-msg');
+    if(!code) return;
+    const { error } = await supabaseClient.from('daily_codes')
+      .update({ code, code_date: new Date().toISOString().slice(0,10) }).eq('id', 1);
+    if(error){ msg.className = 'msg err'; msg.textContent = error.message; }
+    else {
+      msg.className = 'msg ok'; msg.textContent = 'Code updated.';
+      document.getElementById('new-code-input').value = '';
+      loadDailyCode();
+    }
+  });
+
+  /* ---------- reward redemption code confirmation ---------- */
+  document.getElementById('redemption-confirm-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const input = document.getElementById('redemption-code-input');
+    const code = input.value.trim();
+    const msg = document.getElementById('redemption-confirm-msg');
+    if(!code) return;
+    msg.className = 'msg'; msg.textContent = 'Checking…';
+    const { data, error } = await supabaseClient.rpc('admin_confirm_redemption', { p_code: code });
+    if(error){ msg.className = 'msg err'; msg.textContent = error.message; return; }
+    if(!data.ok){
+      const messages = {
+        not_admin: 'Not authorized.',
+        invalid_or_used_code: "That code is invalid or has already been used.",
+        insufficient_points_now: "This guest's points balance changed and is no longer enough for this reward.",
+      };
+      msg.className = 'msg err';
+      msg.textContent = messages[data.error] || 'Something went wrong.';
+      return;
+    }
+    msg.className = 'msg ok';
+    msg.textContent = `✅ Confirmed: ${data.reward_label} for ${data.guest_name} (−${data.points_cost} pts).`;
+    input.value = '';
+    loadMembers();
+  });
+
+  /* ---------- members ---------- */
+  async function loadMembers(){
+    const tbody = document.getElementById('members-table-body');
+    const { data: profiles, error } = await supabaseClient.from('profiles').select('*').order('created_at', { ascending: false });
+    if(error){ tbody.innerHTML = `<tr><td colspan="9" style="color:#ff8f8f;">${error.message}</td></tr>`; return; }
+    const { data: statuses } = await supabaseClient.from('loyalty_status').select('*');
+    const statusMap = {};
+    (statuses || []).forEach(s => { statusMap[s.user_id] = s; });
+
+    if(!profiles.length){ tbody.innerHTML = '<tr><td colspan="9" style="color:var(--silver);">No members yet.</td></tr>'; return; }
+
+    function birthdayEligible(p){
+      if(!p.birthday) return false;
+      const today = new Date(); today.setHours(0,0,0,0);
+      const b = new Date(p.birthday + 'T00:00:00');
+      const thisYear = new Date(today.getFullYear(), b.getMonth(), b.getDate());
+      const end = new Date(thisYear); end.setDate(end.getDate() + 6);
+      const alreadyRedeemed = p.last_birthday_reward_year === today.getFullYear();
+      return today >= thisYear && today <= end && !alreadyRedeemed;
+    }
+
+    tbody.innerHTML = profiles.map(p => {
+      const s = statusMap[p.id];
+      const visits = s ? s.visits_count : 0;
+      const points = s ? (s.points || 0) : 0;
+      const lifetimeVisits = s ? (s.lifetime_visits || 0) : 0;
+      const unlocked = s ? s.reward_unlocked : false;
+      const bdayReady = birthdayEligible(p);
+      const bdayText = p.birthday
+        ? new Date(p.birthday + 'T00:00:00').toLocaleDateString('en-US', { month:'short', day:'numeric' })
+        : '—';
+      return `<tr>
+        <td>${p.first_name || ''} ${p.last_name || ''}</td>
+        <td>${p.email || ''}</td>
+        <td>${p.phone || '—'}</td>
+        <td>${points}</td>
+        <td>${lifetimeVisits}</td>
+        <td>${visits} / 8</td>
+        <td><span class="tag ${unlocked ? 'unlocked' : 'progress'}">${unlocked ? 'Reward Ready' : 'In Progress'}</span></td>
+        <td>${bdayText}${bdayReady ? ' <span class="tag unlocked">🎂 Ready</span>' : ''}</td>
+        <td>
+          ${unlocked ? `<button class="btn btn-sm btn-solid" data-redeem="${p.id}">Redeem Cube Card</button>` : ''}
+          ${bdayReady ? `<button class="btn btn-sm btn-outline" data-redeem-bday="${p.id}">Redeem Birthday</button>` : ''}
+        </td>
+      </tr>`;
+    }).join('');
+
+    tbody.querySelectorAll('[data-redeem]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const { error } = await supabaseClient.rpc('admin_redeem_reward', { p_user_id: btn.dataset.redeem });
+        if(!error) loadMembers();
+      });
+    });
+    tbody.querySelectorAll('[data-redeem-bday]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const { error } = await supabaseClient.rpc('admin_redeem_birthday', { p_user_id: btn.dataset.redeemBday });
+        if(!error) loadMembers();
+      });
+    });
+
+    window.__glacierMembers = profiles;
+  }
+
+  document.getElementById('export-csv').addEventListener('click', () => {
+    const rows = window.__glacierMembers || [];
+    const csv = ['First Name,Last Name,Email,Phone,SMS Consent,Email Consent']
+      .concat(rows.map(p => [p.first_name, p.last_name, p.email, p.phone || '', p.sms_consent, p.email_consent].join(',')))
+      .join('\n');
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'glacier-members.csv';
+    a.click();
+  });
+
+  /* ---------- announcement / live banner ---------- */
+  async function loadAnnouncement(){
+    const { data } = await supabaseClient.from('announcements').select('*').eq('id', 1).maybeSingle();
+    if(data){
+      document.getElementById('ann-icon').value = data.icon || '';
+      document.getElementById('ann-message').value = data.message || '';
+      document.getElementById('ann-active').checked = !!data.active;
+    }
+  }
+  document.getElementById('announcement-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('announcement-msg');
+    const { error } = await supabaseClient.from('announcements').update({
+      icon: document.getElementById('ann-icon').value.trim(),
+      message: document.getElementById('ann-message').value.trim(),
+      active: document.getElementById('ann-active').checked,
+      updated_at: new Date().toISOString(),
+    }).eq('id', 1);
+    if(error){ msg.className = 'msg err'; msg.textContent = error.message; }
+    else { msg.className = 'msg ok'; msg.textContent = 'Banner saved — live on the homepage now.'; }
+  });
+
+  /* ---------- events / game calendar ---------- */
+  function eventRowHtml(ev){
+    ev = ev || {};
+    return `<div class="event-row" data-id="${ev.id || ''}">
+      <input placeholder="League" class="ev-league" value="${ev.league || ''}">
+      <input placeholder="Date (YYYY-MM-DD)" class="ev-date" value="${ev.event_date || ''}">
+      <input placeholder="Weekday" class="ev-weekday" value="${ev.weekday || ''}">
+      <input placeholder="Opponent / Matchup" class="ev-opponent" value="${ev.opponent || ''}">
+      <input placeholder="Kickoff time" class="ev-time" value="${ev.event_time || ''}">
+      <button class="btn btn-danger btn-sm" data-remove-event>✕</button>
+    </div>`;
+  }
+  async function loadEvents(){
+    const { data } = await supabaseClient.from('events').select('*').order('sort_order', { ascending: true });
+    const list = document.getElementById('events-list');
+    list.innerHTML = (data || []).map(eventRowHtml).join('') || eventRowHtml();
+    wireEventRemoveButtons();
+  }
+  function wireEventRemoveButtons(){
+    document.querySelectorAll('[data-remove-event]').forEach(btn => {
+      btn.addEventListener('click', () => btn.closest('.event-row').remove());
+    });
+  }
+  document.getElementById('add-event-row').addEventListener('click', () => {
+    document.getElementById('events-list').insertAdjacentHTML('beforeend', eventRowHtml());
+    wireEventRemoveButtons();
+  });
+  document.getElementById('save-events').addEventListener('click', async () => {
+    const msg = document.getElementById('events-msg');
+    const rows = Array.from(document.querySelectorAll('.event-row'));
+    const existingIds = [];
+    for(let i = 0; i < rows.length; i++){
+      const row = rows[i];
+      const payload = {
+        league: row.querySelector('.ev-league').value.trim(),
+        event_date: row.querySelector('.ev-date').value.trim(),
+        weekday: row.querySelector('.ev-weekday').value.trim(),
+        opponent: row.querySelector('.ev-opponent').value.trim(),
+        event_time: row.querySelector('.ev-time').value.trim(),
+        sort_order: i,
+      };
+      if(!payload.league || !payload.event_date) continue;
+      const id = row.dataset.id;
+      if(id){
+        await supabaseClient.from('events').update(payload).eq('id', id);
+        existingIds.push(id);
+      } else {
+        const { data } = await supabaseClient.from('events').insert(payload).select().single();
+        if(data) existingIds.push(String(data.id));
+      }
+    }
+    msg.className = 'msg ok';
+    msg.textContent = 'Game calendar saved.';
+    loadEvents();
+  });
+
+  /* ---------- business hours ---------- */
+  async function loadHours(){
+    const { data } = await supabaseClient.from('business_hours').select('*').eq('id', 1).maybeSingle();
+    if(data){
+      document.getElementById('hours-text').value = data.hours_text || '';
+      document.getElementById('brunch-text').value = data.brunch_text || '';
+    }
+  }
+  document.getElementById('hours-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('hours-msg');
+    const { error } = await supabaseClient.from('business_hours').update({
+      hours_text: document.getElementById('hours-text').value.trim(),
+      brunch_text: document.getElementById('brunch-text').value.trim(),
+      updated_at: new Date().toISOString(),
+    }).eq('id', 1);
+    if(error){ msg.className = 'msg err'; msg.textContent = error.message; }
+    else { msg.className = 'msg ok'; msg.textContent = 'Hours saved.'; }
+  });
+
+  /* ---------- campaigns (audience counts only — sending is stubbed) ---------- */
+  async function loadCampaignCounts(){
+    try{
+      const smsRes = await supabaseClient.from('profiles').select('*', { count: 'exact', head: true }).eq('sms_consent', true);
+      const emailRes = await supabaseClient.from('profiles').select('*', { count: 'exact', head: true }).eq('email_consent', true);
+      document.getElementById('sms-opt-count').textContent = smsRes.count ?? '0';
+      document.getElementById('email-opt-count').textContent = emailRes.count ?? '0';
+    } catch(_e){ /* non-fatal */ }
+  }
+}
+</script>
+</body>
+</html>
