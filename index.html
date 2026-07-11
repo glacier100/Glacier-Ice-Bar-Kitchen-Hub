@@ -1099,22 +1099,25 @@ body{padding-bottom:76px;}
   <div class="card loyalty-card" id="loyalty-signed-out">
     <div class="lp-eyebrow">Join In Seconds</div>
     <h3>Create Your Glacier Rewards Account</h3>
-    <p class="lp-sub">No password to remember. Sign in anytime with a secure email link.<br>Create your rewards account in seconds and start earning Glacier Points on your first visit.</p>
+    <p class="lp-sub">No email confirmation step — create a password and you're in immediately.<br>Create your rewards account in seconds and start earning Glacier Points on your first visit.</p>
     <form class="loyalty-form" id="signup-form">
       <input class="loyalty-input" type="text" id="signup-first" placeholder="First name" autocomplete="given-name" required>
       <input class="loyalty-input" type="text" id="signup-last" placeholder="Last name" autocomplete="family-name" required>
       <input class="loyalty-input" type="email" id="signup-email" placeholder="Email" autocomplete="email" required>
+      <input class="loyalty-input" type="password" id="signup-password" placeholder="Create a password (min 6 characters)" autocomplete="new-password" minlength="6" required>
       <input class="loyalty-input" type="tel" id="signup-phone" placeholder="Phone number" autocomplete="tel" required>
       <label class="loyalty-field-label" for="signup-birthday">Birthday</label>
       <input class="loyalty-input" type="date" id="signup-birthday" autocomplete="bday" required>
       <button class="btn btn-solid btn-sm" type="submit" id="signup-submit-btn">❄️ Create My Account</button>
     </form>
     <div class="loyalty-msg" id="signup-msg"></div>
-    <p class="lp-returning">Already a member? <a href="#" id="show-signin-toggle">Sign in with a magic link</a></p>
+    <p class="lp-returning">Already a member? <a href="#" id="show-signin-toggle">Log in</a></p>
     <form class="loyalty-form loyalty-form-inline" id="loyalty-login-form" style="display:none;margin-top:8px;">
       <input class="loyalty-input" type="email" id="loyalty-email" placeholder="you@email.com" autocomplete="email" required>
-      <button class="btn btn-outline btn-sm" type="submit" id="login-submit-btn">Send Magic Link</button>
+      <input class="loyalty-input" type="password" id="loyalty-password" placeholder="Password" autocomplete="current-password" required>
+      <button class="btn btn-outline btn-sm" type="submit" id="login-submit-btn">Log In</button>
     </form>
+    <p class="lp-returning" id="forgot-password-row" style="display:none;"><a href="#" id="forgot-password-toggle">Forgot password?</a></p>
     <div class="loyalty-msg" id="loyalty-login-msg"></div>
   </div>
 
@@ -1602,8 +1605,10 @@ lightbox.addEventListener('click', e=>{ if(e.target===lightbox) lightbox.classLi
       "Confirm email". This lets a brand-new guest's account become
       active (and instantly signed in) the moment they submit the
       signup form on this page, with no confirmation click required.
-      Magic links (passwordless) remain fully available for returning
-      guests via the "Sign in with a magic link" option.
+      Guests create a real password at signup and log back in with
+      email + password (via "Log In" below). "Forgot password?" sends
+      a real reset-link email — this requires the "Reset Password"
+      template under Authentication -> Emails -> Templates.
    Every verified visit (via Today's Glacier Code) awards 100 Glacier
    Points and freezes one cube on the 8-cube loyalty card. Points
    unlock reward tiers (100/250/500/750/1000); guests generate a
@@ -1874,7 +1879,7 @@ if(!supabaseReady){
     if(data.session && data.session.user){ loadMemberDashboard(data.session.user); }
   });
 
-  /* ---------- primary path: instant signup, no email confirmation ---------- */
+  /* ---------- primary path: instant signup, no email confirmation, real password ---------- */
   document.getElementById('signup-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = document.getElementById('signup-submit-btn');
@@ -1886,6 +1891,7 @@ if(!supabaseReady){
       const first = document.getElementById('signup-first').value.trim();
       const last = document.getElementById('signup-last').value.trim();
       const email = document.getElementById('signup-email').value.trim();
+      const password = document.getElementById('signup-password').value;
       const phone = document.getElementById('signup-phone').value.trim();
       const birthday = document.getElementById('signup-birthday').value; // native date input -> "YYYY-MM-DD"
       if(!birthday){
@@ -1893,32 +1899,33 @@ if(!supabaseReady){
         msg.textContent = 'Please choose your birthday.';
         return;
       }
+      if(!password || password.length < 6){
+        msg.className = 'loyalty-msg err';
+        msg.textContent = 'Please choose a password with at least 6 characters.';
+        return;
+      }
 
       signupInProgress = true;
       try{
-        // No password is ever shown to the guest — this is generated
-        // invisibly purely so Supabase can create the account. Return
-        // visits use the magic-link (passwordless) flow instead.
-        const randomPassword = (window.crypto && crypto.randomUUID)
-          ? crypto.randomUUID() + crypto.randomUUID()
-          : Math.random().toString(36).slice(2) + Date.now();
-
+        // Guest-chosen password — the same password they'll use to log
+        // back in going forward via the "Log In" form below.
         const { data, error } = await supabaseClient.auth.signUp({
-          email, password: randomPassword,
+          email, password,
           options: { emailRedirectTo: getAuthRedirectUrl(), data: { first_name: first, last_name: last } }
         });
 
-        const alreadyRegisteredMsg = "Looks like you already have a Glacier Rewards account with this email. Use “Sign in with a magic link” below instead.";
-        function directToMagicLink(){
+        const alreadyRegisteredMsg = "Looks like you already have a Glacier Rewards account with this email. Please log in below instead.";
+        function directToLogin(){
           msg.className = 'loyalty-msg err';
           msg.textContent = alreadyRegisteredMsg;
           document.getElementById('loyalty-login-form').style.display = 'flex';
+          document.getElementById('forgot-password-row').style.display = 'block';
           document.getElementById('loyalty-email').value = email;
         }
 
         if(error){
           if(/already registered|already exists|user already/i.test(error.message || '')){
-            directToMagicLink();
+            directToLogin();
           } else {
             msg.className = 'loyalty-msg err';
             msg.textContent = friendlyError(error, "We couldn't create your account. Please try again.");
@@ -1932,14 +1939,15 @@ if(!supabaseReady){
         // explicit "already registered" error rather than continuing on
         // to create a profile for someone else's account.
         if(data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0){
-          directToMagicLink();
+          directToLogin();
           return;
         }
 
         if(!data.session){
-          // "Confirm email" is still ON in the Supabase dashboard for this project.
+          // "Confirm email" is still ON in the Supabase dashboard for this project —
+          // turn it off (Authentication -> Providers -> Email) for instant sign-in.
           msg.className = 'loyalty-msg err';
-          msg.textContent = 'Account created — check your email to confirm, then come back and use "Sign in with a magic link" below.';
+          msg.textContent = 'Account created — check your email to confirm, then come back and log in with your password below.';
           return;
         }
 
@@ -2066,27 +2074,52 @@ if(!supabaseReady){
     });
   });
 
-  /* ---------- toggle + fallback path: magic link for returning guests ---------- */
+  /* ---------- toggle + returning-guest path: real email + password login ---------- */
   document.getElementById('show-signin-toggle').addEventListener('click', (e) => {
     e.preventDefault();
     const f = document.getElementById('loyalty-login-form');
-    f.style.display = f.style.display === 'none' ? 'flex' : 'none';
+    const showing = f.style.display === 'none';
+    f.style.display = showing ? 'flex' : 'none';
+    document.getElementById('forgot-password-row').style.display = showing ? 'block' : 'none';
   });
 
   document.getElementById('loyalty-login-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = document.getElementById('login-submit-btn');
-    await withButtonLoading(btn, 'Sending...', async () => {
+    await withButtonLoading(btn, 'Logging in...', async () => {
       const email = document.getElementById('loyalty-email').value.trim();
+      const password = document.getElementById('loyalty-password').value;
       const msg = document.getElementById('loyalty-login-msg');
       msg.className = 'loyalty-msg';
       msg.textContent = '';
-      const { error } = await supabaseClient.auth.signInWithOtp({
-        email, options: { emailRedirectTo: getAuthRedirectUrl() }
-      });
-      if(error){ msg.className = 'loyalty-msg err'; msg.textContent = friendlyError(error, "We couldn't send your sign-in link. Please try again."); }
-      else { msg.className = 'loyalty-msg ok'; msg.textContent = 'Check your email for a magic link to sign in!'; }
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if(error){
+        msg.className = 'loyalty-msg err';
+        msg.textContent = /invalid login credentials/i.test(error.message || '')
+          ? friendlyError(error, 'Incorrect email or password. Please try again.')
+          : friendlyError(error, "We couldn't log you in. Please try again.");
+        return;
+      }
+      // onAuthStateChange picks up the new session and loads the dashboard —
+      // nothing else to do here on success.
+      document.getElementById('loyalty-password').value = '';
     });
+  });
+
+  /* ---------- forgot password: real reset-link email ---------- */
+  document.getElementById('forgot-password-toggle').addEventListener('click', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('loyalty-email').value.trim();
+    const msg = document.getElementById('loyalty-login-msg');
+    msg.className = 'loyalty-msg';
+    if(!email){
+      msg.className = 'loyalty-msg err';
+      msg.textContent = 'Enter your email above first, then tap "Forgot password?" again.';
+      return;
+    }
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: getAuthRedirectUrl() });
+    if(error){ msg.className = 'loyalty-msg err'; msg.textContent = friendlyError(error, "We couldn't send a reset link. Please try again."); }
+    else { msg.className = 'loyalty-msg ok'; msg.textContent = 'Check your email for a password reset link.'; }
   });
 
   /* ---------- Today's Glacier Code: staff-verified visit + 100 points ---------- */
