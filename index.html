@@ -1099,32 +1099,33 @@ body{padding-bottom:76px;}
   <div class="card loyalty-card" id="loyalty-signed-out">
     <div class="lp-eyebrow">Join In Seconds</div>
     <h3>Create Your Glacier Rewards Account</h3>
-    <p class="lp-sub">No email confirmation step — create a password and you're in immediately.<br>Create your rewards account in seconds and start earning Glacier Points on your first visit.</p>
+    <p class="lp-sub">No password to remember. Sign in anytime with a secure email link.<br>Create your rewards account in seconds and start earning Glacier Points on your first visit.</p>
     <form class="loyalty-form" id="signup-form">
       <input class="loyalty-input" type="text" id="signup-first" placeholder="First name" autocomplete="given-name" required>
       <input class="loyalty-input" type="text" id="signup-last" placeholder="Last name" autocomplete="family-name" required>
       <input class="loyalty-input" type="email" id="signup-email" placeholder="Email" autocomplete="email" required>
-      <input class="loyalty-input" type="password" id="signup-password" placeholder="Create a password (min 6 characters)" autocomplete="new-password" minlength="6" required>
       <input class="loyalty-input" type="tel" id="signup-phone" placeholder="Phone number" autocomplete="tel" required>
       <label class="loyalty-field-label" for="signup-birthday">Birthday</label>
       <input class="loyalty-input" type="date" id="signup-birthday" autocomplete="bday" required>
+      <input class="loyalty-input" type="text" id="signup-team" placeholder="Favorite team (optional)">
+      <label class="loyalty-check"><input type="checkbox" id="signup-sms"> Text me about events &amp; rewards</label>
+      <label class="loyalty-check"><input type="checkbox" id="signup-email-opt" checked> Email me about events &amp; rewards</label>
       <button class="btn btn-solid btn-sm" type="submit" id="signup-submit-btn">❄️ Create My Account</button>
     </form>
     <div class="loyalty-msg" id="signup-msg"></div>
-    <p class="lp-returning">Already a member? <a href="#" id="show-signin-toggle">Log in</a></p>
+    <p class="lp-returning">Already a member? <a href="#" id="show-signin-toggle">Sign in with a magic link</a></p>
     <form class="loyalty-form loyalty-form-inline" id="loyalty-login-form" style="display:none;margin-top:8px;">
       <input class="loyalty-input" type="email" id="loyalty-email" placeholder="you@email.com" autocomplete="email" required>
-      <input class="loyalty-input" type="password" id="loyalty-password" placeholder="Password" autocomplete="current-password" required>
-      <button class="btn btn-outline btn-sm" type="submit" id="login-submit-btn">Log In</button>
+      <button class="btn btn-outline btn-sm" type="submit" id="login-submit-btn">Send Magic Link</button>
     </form>
-    <p class="lp-returning" id="forgot-password-row" style="display:none;"><a href="#" id="forgot-password-toggle">Forgot password?</a></p>
     <div class="loyalty-msg" id="loyalty-login-msg"></div>
   </div>
 
   <!-- STATE: signed in, but no profile row exists yet (only reachable for a
        legacy/orphaned account from before this flow existed — normal signups
-       never see this, since screen 1 always saves first/last/phone/birthday
-       before a session is ever considered "complete"). -->
+       never see this, since the one signup screen always saves the full
+       profile — name, phone, birthday, and preferences — before a session
+       is ever considered "complete"). -->
   <div class="card loyalty-card" id="loyalty-finish-profile" style="display:none;">
     <div class="lp-eyebrow">Almost There</div>
     <h3>Finish Your Profile</h3>
@@ -1138,20 +1139,6 @@ body{padding-bottom:76px;}
       <button class="btn btn-solid btn-sm" type="submit" id="finish-profile-submit-btn">Continue</button>
     </form>
     <div class="loyalty-msg" id="finish-profile-msg"></div>
-  </div>
-
-  <!-- STATE: signed in, one-time "Rewards Preferences" step (optional fields only) -->
-  <div class="card loyalty-card" id="loyalty-preferences-form" style="display:none;">
-    <div class="lp-eyebrow">Almost There</div>
-    <h3>Rewards Preferences</h3>
-    <p class="lp-sub">Optional — takes 5 seconds.</p>
-    <form class="loyalty-form" id="preferences-form">
-      <input class="loyalty-input" type="text" id="pref-team" placeholder="Favorite team (optional)">
-      <label class="loyalty-check"><input type="checkbox" id="pref-sms"> Text me about events &amp; rewards</label>
-      <label class="loyalty-check"><input type="checkbox" id="pref-email" checked> Email me about events &amp; rewards</label>
-      <button class="btn btn-solid btn-sm" type="submit" id="preferences-submit-btn">Save &amp; Continue</button>
-    </form>
-    <div class="loyalty-msg" id="preferences-msg"></div>
   </div>
 
   <!-- STATE: signed in, full member dashboard -->
@@ -1605,10 +1592,9 @@ lightbox.addEventListener('click', e=>{ if(e.target===lightbox) lightbox.classLi
       "Confirm email". This lets a brand-new guest's account become
       active (and instantly signed in) the moment they submit the
       signup form on this page, with no confirmation click required.
-      Guests create a real password at signup and log back in with
-      email + password (via "Log In" below). "Forgot password?" sends
-      a real reset-link email — this requires the "Reset Password"
-      template under Authentication -> Emails -> Templates.
+      No password is ever shown to the guest — one is generated
+      invisibly purely so Supabase can create the account. Returning
+      guests sign back in with a passwordless magic link instead.
    Every verified visit (via Today's Glacier Code) awards 100 Glacier
    Points and freezes one cube on the 8-cube loyalty card. Points
    unlock reward tiers (100/250/500/750/1000); guests generate a
@@ -1650,7 +1636,6 @@ function getAuthRedirectUrl(){
 
 const loyaltySignedOut = document.getElementById('loyalty-signed-out');
 const loyaltyFinishProfile = document.getElementById('loyalty-finish-profile');
-const loyaltyPreferencesForm = document.getElementById('loyalty-preferences-form');
 const loyaltyDashboard = document.getElementById('loyalty-dashboard');
 const loyaltyConfigBadge = document.getElementById('loyalty-config-badge');
 const memberChip = document.getElementById('member-chip');
@@ -1776,7 +1761,6 @@ function updateMemberChip(points, lifetimeVisits){
 function showLoyaltyState(state){
   loyaltySignedOut.style.display = state === 'signed-out' ? 'block' : 'none';
   loyaltyFinishProfile.style.display = state === 'finish-profile' ? 'block' : 'none';
-  loyaltyPreferencesForm.style.display = state === 'preferences' ? 'block' : 'none';
   loyaltyDashboard.style.display = state === 'dashboard' ? 'block' : 'none';
   if(state !== 'dashboard') memberChip.style.display = 'none';
 }
@@ -1879,7 +1863,7 @@ if(!supabaseReady){
     if(data.session && data.session.user){ loadMemberDashboard(data.session.user); }
   });
 
-  /* ---------- primary path: instant signup, no email confirmation, real password ---------- */
+  /* ---------- primary path: one-screen instant signup, no email confirmation, no password ---------- */
   document.getElementById('signup-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = document.getElementById('signup-submit-btn');
@@ -1891,41 +1875,42 @@ if(!supabaseReady){
       const first = document.getElementById('signup-first').value.trim();
       const last = document.getElementById('signup-last').value.trim();
       const email = document.getElementById('signup-email').value.trim();
-      const password = document.getElementById('signup-password').value;
       const phone = document.getElementById('signup-phone').value.trim();
       const birthday = document.getElementById('signup-birthday').value; // native date input -> "YYYY-MM-DD"
+      const favoriteTeam = document.getElementById('signup-team').value.trim() || null;
+      const smsConsent = document.getElementById('signup-sms').checked;
+      const emailConsent = document.getElementById('signup-email-opt').checked;
       if(!birthday){
         msg.className = 'loyalty-msg err';
         msg.textContent = 'Please choose your birthday.';
         return;
       }
-      if(!password || password.length < 6){
-        msg.className = 'loyalty-msg err';
-        msg.textContent = 'Please choose a password with at least 6 characters.';
-        return;
-      }
 
       signupInProgress = true;
       try{
-        // Guest-chosen password — the same password they'll use to log
-        // back in going forward via the "Log In" form below.
+        // No password is ever shown to the guest — this is generated
+        // invisibly purely so Supabase can create the account. Return
+        // visits use the magic-link (passwordless) flow instead.
+        const randomPassword = (window.crypto && crypto.randomUUID)
+          ? crypto.randomUUID() + crypto.randomUUID()
+          : Math.random().toString(36).slice(2) + Date.now();
+
         const { data, error } = await supabaseClient.auth.signUp({
-          email, password,
+          email, password: randomPassword,
           options: { emailRedirectTo: getAuthRedirectUrl(), data: { first_name: first, last_name: last } }
         });
 
-        const alreadyRegisteredMsg = "Looks like you already have a Glacier Rewards account with this email. Please log in below instead.";
-        function directToLogin(){
+        const alreadyRegisteredMsg = "Looks like you already have a Glacier Rewards account with this email. Use “Sign in with a magic link” below instead.";
+        function directToMagicLink(){
           msg.className = 'loyalty-msg err';
           msg.textContent = alreadyRegisteredMsg;
           document.getElementById('loyalty-login-form').style.display = 'flex';
-          document.getElementById('forgot-password-row').style.display = 'block';
           document.getElementById('loyalty-email').value = email;
         }
 
         if(error){
           if(/already registered|already exists|user already/i.test(error.message || '')){
-            directToLogin();
+            directToMagicLink();
           } else {
             msg.className = 'loyalty-msg err';
             msg.textContent = friendlyError(error, "We couldn't create your account. Please try again.");
@@ -1939,15 +1924,14 @@ if(!supabaseReady){
         // explicit "already registered" error rather than continuing on
         // to create a profile for someone else's account.
         if(data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0){
-          directToLogin();
+          directToMagicLink();
           return;
         }
 
         if(!data.session){
-          // "Confirm email" is still ON in the Supabase dashboard for this project —
-          // turn it off (Authentication -> Providers -> Email) for instant sign-in.
+          // "Confirm email" is still ON in the Supabase dashboard for this project.
           msg.className = 'loyalty-msg err';
-          msg.textContent = 'Account created — check your email to confirm, then come back and log in with your password below.';
+          msg.textContent = 'Account created — check your email to confirm, then come back and use "Sign in with a magic link" below.';
           return;
         }
 
@@ -1961,6 +1945,12 @@ if(!supabaseReady){
           return;
         }
 
+        // Everything the guest entered — required fields AND preferences —
+        // is saved in this single upsert. There is no second "preferences"
+        // screen and nothing is ever asked twice. onConflict:'id' means a
+        // retried or duplicate submit updates this same row instead of
+        // ever attempting a second insert (the old source of the
+        // "duplicate key value violates unique constraint profiles_pkey" error).
         const profileData = {
           id: user.id,
           email: user.email,
@@ -1968,6 +1958,9 @@ if(!supabaseReady){
           last_name: last,
           birthday,
           phone,
+          favorite_team: favoriteTeam,
+          sms_consent: smsConsent,
+          email_consent: emailConsent,
         };
         const { error: profileError } = await supabaseClient
           .from('profiles')
@@ -1978,53 +1971,12 @@ if(!supabaseReady){
           return;
         }
 
-        // Signup + the required-fields profile save both succeeded — only
-        // now do we move to the optional preferences step.
-        document.getElementById('pref-team').value = '';
-        document.getElementById('pref-sms').checked = false;
-        document.getElementById('pref-email').checked = true;
         msg.className = 'loyalty-msg ok';
         msg.textContent = '❄️ Account created!';
-        showLoyaltyState('preferences');
+        loadMemberDashboard(user);
       } finally {
         signupInProgress = false;
       }
-    });
-  });
-
-  /* ---------- screen 2: optional rewards preferences (update via upsert, never a second insert) ---------- */
-  document.getElementById('preferences-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = document.getElementById('preferences-submit-btn');
-    await withButtonLoading(btn, 'Saving...', async () => {
-      const msg = document.getElementById('preferences-msg');
-      msg.className = 'loyalty-msg';
-      msg.textContent = '';
-
-      const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
-      if(userError || !user){
-        msg.className = 'loyalty-msg err';
-        msg.textContent = friendlyError(userError || new Error('no user'), 'Please sign in again.');
-        return;
-      }
-
-      const payload = {
-        id: user.id,
-        email: user.email,
-        favorite_team: document.getElementById('pref-team').value.trim() || null,
-        sms_consent: document.getElementById('pref-sms').checked,
-        email_consent: document.getElementById('pref-email').checked,
-      };
-      const { error: profileError } = await supabaseClient
-        .from('profiles')
-        .upsert(payload, { onConflict: 'id' });
-      if(profileError){
-        msg.className = 'loyalty-msg err';
-        msg.textContent = friendlyError(profileError, "We couldn't save your preferences. Please try again.");
-        return;
-      }
-
-      loadMemberDashboard(user);
     });
   });
 
@@ -2067,59 +2019,31 @@ if(!supabaseReady){
         return;
       }
 
-      document.getElementById('pref-team').value = '';
-      document.getElementById('pref-sms').checked = false;
-      document.getElementById('pref-email').checked = true;
-      showLoyaltyState('preferences');
+      loadMemberDashboard(user);
     });
   });
 
-  /* ---------- toggle + returning-guest path: real email + password login ---------- */
+  /* ---------- toggle + fallback path: magic link for returning guests ---------- */
   document.getElementById('show-signin-toggle').addEventListener('click', (e) => {
     e.preventDefault();
     const f = document.getElementById('loyalty-login-form');
-    const showing = f.style.display === 'none';
-    f.style.display = showing ? 'flex' : 'none';
-    document.getElementById('forgot-password-row').style.display = showing ? 'block' : 'none';
+    f.style.display = f.style.display === 'none' ? 'flex' : 'none';
   });
 
   document.getElementById('loyalty-login-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = document.getElementById('login-submit-btn');
-    await withButtonLoading(btn, 'Logging in...', async () => {
+    await withButtonLoading(btn, 'Sending...', async () => {
       const email = document.getElementById('loyalty-email').value.trim();
-      const password = document.getElementById('loyalty-password').value;
       const msg = document.getElementById('loyalty-login-msg');
       msg.className = 'loyalty-msg';
       msg.textContent = '';
-      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
-      if(error){
-        msg.className = 'loyalty-msg err';
-        msg.textContent = /invalid login credentials/i.test(error.message || '')
-          ? friendlyError(error, 'Incorrect email or password. Please try again.')
-          : friendlyError(error, "We couldn't log you in. Please try again.");
-        return;
-      }
-      // onAuthStateChange picks up the new session and loads the dashboard —
-      // nothing else to do here on success.
-      document.getElementById('loyalty-password').value = '';
+      const { error } = await supabaseClient.auth.signInWithOtp({
+        email, options: { emailRedirectTo: getAuthRedirectUrl() }
+      });
+      if(error){ msg.className = 'loyalty-msg err'; msg.textContent = friendlyError(error, "We couldn't send your sign-in link. Please try again."); }
+      else { msg.className = 'loyalty-msg ok'; msg.textContent = 'Check your email for a magic link to sign in!'; }
     });
-  });
-
-  /* ---------- forgot password: real reset-link email ---------- */
-  document.getElementById('forgot-password-toggle').addEventListener('click', async (e) => {
-    e.preventDefault();
-    const email = document.getElementById('loyalty-email').value.trim();
-    const msg = document.getElementById('loyalty-login-msg');
-    msg.className = 'loyalty-msg';
-    if(!email){
-      msg.className = 'loyalty-msg err';
-      msg.textContent = 'Enter your email above first, then tap "Forgot password?" again.';
-      return;
-    }
-    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: getAuthRedirectUrl() });
-    if(error){ msg.className = 'loyalty-msg err'; msg.textContent = friendlyError(error, "We couldn't send a reset link. Please try again."); }
-    else { msg.className = 'loyalty-msg ok'; msg.textContent = 'Check your email for a password reset link.'; }
   });
 
   /* ---------- Today's Glacier Code: staff-verified visit + 100 points ---------- */
