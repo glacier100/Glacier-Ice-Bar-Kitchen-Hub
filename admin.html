@@ -493,9 +493,18 @@ if(!supabaseReady){
     list.innerHTML = (data || []).map(eventRowHtml).join('') || eventRowHtml();
     wireEventRemoveButtons();
   }
+  // Rows removed with the ✕ button are only taken out of the DOM immediately —
+  // the actual Supabase delete happens on "Save All Changes" (below), via
+  // removedEventIds. Without this, a removed game would silently reappear
+  // after the next load since it was never actually deleted from the table.
+  let removedEventIds = [];
   function wireEventRemoveButtons(){
     document.querySelectorAll('[data-remove-event]').forEach(btn => {
-      btn.addEventListener('click', () => btn.closest('.event-row').remove());
+      btn.addEventListener('click', () => {
+        const row = btn.closest('.event-row');
+        if(row.dataset.id) removedEventIds.push(row.dataset.id);
+        row.remove();
+      });
     });
   }
   document.getElementById('add-event-row').addEventListener('click', () => {
@@ -525,6 +534,11 @@ if(!supabaseReady){
         const { data } = await supabaseClient.from('events').insert(payload).select().single();
         if(data) existingIds.push(String(data.id));
       }
+    }
+    if(removedEventIds.length){
+      const { error: delError } = await supabaseClient.from('events').delete().in('id', removedEventIds);
+      if(delError) console.error('[Glacier Admin] event delete error:', delError);
+      removedEventIds = [];
     }
     msg.className = 'msg ok';
     msg.textContent = 'Game calendar saved.';

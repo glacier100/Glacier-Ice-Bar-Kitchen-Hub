@@ -130,6 +130,7 @@ section{position:relative;padding:64px 0;}
 .icon-nav::-webkit-scrollbar{display:none;}
 .icon-nav-inner{
   display:flex;gap:4px;padding:10px 12px;min-width:max-content;margin:0 auto;max-width:1080px;
+  justify-content:center;width:100%;
 }
 .icon-nav a{
   display:flex;flex-direction:column;align-items:center;gap:3px;
@@ -154,13 +155,16 @@ section{position:relative;padding:64px 0;}
 .member-chip:hover{transform:translateY(-1px);}
 .member-chip .mc-icon{
   width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(circle,rgba(127,212,255,0.5),rgba(63,196,255,0.2));font-size:14px;
+  background:radial-gradient(circle,rgba(127,212,255,0.5),rgba(63,196,255,0.2));font-size:14px;flex:0 0 auto;
 }
-.member-chip .mc-points{font-size:12px;font-weight:800;color:var(--white);letter-spacing:0.3px;}
-.member-chip .mc-visits{font-size:10px;color:var(--ice-pale);}
+.member-chip .mc-text{
+  font-size:12px;font-weight:800;color:var(--white);letter-spacing:0.2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44vw;
+}
+.member-chip .mc-text .mc-sep{color:var(--ice-pale);font-weight:600;margin:0 3px;}
 @media(max-width:560px){
-  .member-chip{top:8px;right:8px;padding:5px 10px 5px 5px;}
-  .member-chip .mc-visits{display:none;}
+  .member-chip{top:8px;right:8px;padding:5px 12px 5px 5px;}
+  .member-chip .mc-text{font-size:11px;max-width:52vw;}
 }
 
 /* ---------- scroll-in reveal + button glow ---------- */
@@ -298,50 +302,6 @@ p.subhead{
   backdrop-filter:blur(10px);
   -webkit-backdrop-filter:blur(10px);
   padding:26px;
-}
-
-/* ---------- quick link hub ---------- */
-.hub-grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;
-}
-.hub-card{
-  display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;
-  text-decoration:none;color:var(--white);padding:22px 10px;
-  background:linear-gradient(160deg, rgba(255,255,255,0.06), rgba(127,212,255,0.02));
-  border:1px solid var(--panel-border);border-radius:16px;
-  transition:transform .15s ease, border-color .15s ease, background .15s ease;
-}
-.hub-card:hover{transform:translateY(-4px);border-color:var(--neon);background:rgba(63,196,255,0.12);}
-.hub-card .ic{font-size:26px;}
-.hub-card .lb{font-size:11.5px;letter-spacing:0.5px;text-transform:uppercase;font-weight:700;}
-
-/* ---------- floating glass "Glacier Hub" card (left of hero) ---------- */
-.hero-hub-float{
-  position:relative;z-index:3;width:100%;max-width:380px;margin:8px auto 0;
-  background:linear-gradient(160deg, rgba(255,255,255,0.09), rgba(10,22,51,0.55));
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  border:1px solid var(--panel-border);border-radius:20px;padding:20px;
-  box-shadow:0 20px 50px rgba(0,0,0,0.35);
-}
-.hero-hub-float .hhf-eyebrow{
-  text-align:center;letter-spacing:3px;font-size:10px;text-transform:uppercase;
-  color:var(--ice);font-weight:700;margin-bottom:4px;
-}
-.hero-hub-float .hhf-title{
-  text-align:center;font-size:19px;text-transform:uppercase;letter-spacing:0.5px;
-  font-weight:900;margin-bottom:14px;
-  background:linear-gradient(180deg,#ffffff,var(--ice));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.hub-grid-float{grid-template-columns:repeat(3,1fr);gap:8px;}
-.hub-grid-float .hub-card{padding:14px 4px;border-radius:12px;}
-.hub-grid-float .hub-card .ic{font-size:19px;}
-.hub-grid-float .hub-card .lb{font-size:9px;}
-@media(min-width:1150px){
-  .hero-hub-float{
-    position:absolute;left:28px;top:50%;transform:translateY(-50%);
-    width:260px;margin:0;
-  }
 }
 
 /* ---------- menu tabs ---------- */
@@ -569,27 +529,64 @@ p.subhead{
 }
 .ice-cube-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
 .ice-cube{
-  aspect-ratio:1;border-radius:10px;position:relative;overflow:hidden;
-  border:2px solid rgba(127,212,255,0.25);
-  background:rgba(255,255,255,0.03);
+  aspect-ratio:1;border-radius:12px;position:relative;overflow:hidden;
+  border:1.5px solid rgba(127,212,255,0.32);
+  /* frosted, cracked-glass ice block: diagonal crack lines (repeating
+     gradients) + a soft top-left highlight + a faint icy base tint,
+     all pure CSS — no image assets */
+  background:
+    radial-gradient(circle at 28% 22%, rgba(255,255,255,0.22) 0%, transparent 42%),
+    repeating-linear-gradient(115deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 1px, transparent 1px, transparent 9px),
+    repeating-linear-gradient(25deg, rgba(127,212,255,0.07) 0px, rgba(127,212,255,0.07) 1px, transparent 1px, transparent 13px),
+    linear-gradient(160deg, rgba(127,212,255,0.12), rgba(10,22,51,0.4));
+  box-shadow:inset 0 0 10px rgba(127,212,255,0.18), inset 0 1px 1px rgba(255,255,255,0.3);
+  transition:all .3s ease;
+}
+.ice-cube::before{
+  /* centered lock glyph for a not-yet-earned visit — swaps to a
+     snowflake once frozen (below) */
+  content:'🔒';
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:clamp(13px,4.2vw,19px);
+  opacity:0.5;filter:grayscale(0.4) brightness(0.85);
   transition:all .3s ease;
 }
 .ice-cube::after{
   content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg, rgba(255,255,255,0.5) 0%, transparent 40%);
-  opacity:0;transition:opacity .3s ease;
+  background:linear-gradient(135deg, rgba(255,255,255,0.45) 0%, transparent 40%);
+  opacity:0.45;transition:opacity .3s ease;pointer-events:none;
 }
 .ice-cube.frozen{
   border-color:var(--neon);
-  background:linear-gradient(160deg, rgba(127,212,255,0.55), rgba(63,196,255,0.25));
-  box-shadow:0 0 16px rgba(63,196,255,0.55);
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255,255,255,0.6) 0%, transparent 45%),
+    repeating-linear-gradient(115deg, rgba(255,255,255,0.12) 0px, rgba(255,255,255,0.12) 1px, transparent 1px, transparent 9px),
+    repeating-linear-gradient(25deg, rgba(255,255,255,0.09) 0px, rgba(255,255,255,0.09) 1px, transparent 1px, transparent 13px),
+    linear-gradient(160deg, rgba(127,212,255,0.65), rgba(63,196,255,0.32));
+  box-shadow:0 0 16px rgba(63,196,255,0.55), inset 0 0 14px rgba(255,255,255,0.35);
   animation:cubeFreeze .5s ease;
 }
-.ice-cube.frozen::after{opacity:1;}
+.ice-cube.frozen::before{
+  content:'❄️';
+  opacity:1;filter:none;
+  text-shadow:0 0 8px rgba(255,255,255,0.9), 0 0 14px rgba(93,241,255,0.6);
+  animation:cubePop .4s ease;
+}
+.ice-cube.frozen::after{opacity:0.85;}
 @keyframes cubeFreeze{
   0%{transform:scale(0.6) rotate(-8deg);opacity:0.2;}
   60%{transform:scale(1.1) rotate(2deg);opacity:1;}
   100%{transform:scale(1) rotate(0deg);}
+}
+@keyframes cubePop{
+  0%{transform:scale(0.4);opacity:0;}
+  70%{transform:scale(1.25);}
+  100%{transform:scale(1);opacity:1;}
+}
+@media(max-width:420px){
+  .ice-cube-grid{gap:7px;}
+  .ice-cube{border-radius:9px;}
+  .ice-cube::before{font-size:14px;}
 }
 .ice-cube-caption{font-size:12.5px;color:var(--ice-pale);text-align:center;}
 
@@ -630,6 +627,49 @@ p.subhead{
 .reward-tier .rt-points{font-size:11px;color:var(--silver);}
 .reward-tier .rt-locked{font-size:15px;opacity:0.6;}
 .reward-tier .rt-redeem-btn{padding:9px 16px;font-size:11.5px;}
+
+/* ---------- birthday special reward (below the points tiers, above the
+   daily code section) — styled distinctly from the points-based rewards:
+   icy-silver metallic tone + a slow diagonal shimmer sweep, pure CSS. ---------- */
+.birthday-reward-card{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;
+  position:relative;overflow:hidden;margin-top:2px;
+  border:1px solid rgba(205,220,232,0.35);
+  background:linear-gradient(135deg, rgba(215,228,238,0.14), rgba(150,168,185,0.06));
+}
+.birthday-reward-card::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.35) 48%, transparent 72%);
+  background-size:250% 100%;background-position:150% 0;
+  animation:birthdayShimmer 5.5s ease-in-out infinite;opacity:0.5;
+}
+@keyframes birthdayShimmer{
+  0%{background-position:150% 0;} 100%{background-position:-150% 0;}
+}
+.birthday-reward-card .rt-icon,
+.birthday-reward-card .rt-info,
+.birthday-reward-card .rt-locked{position:relative;z-index:1;}
+.birthday-reward-card .rt-icon{font-size:22px;flex:0 0 auto;}
+.birthday-reward-card .rt-info{flex:1;min-width:0;}
+.birthday-reward-card .rt-badge{
+  display:inline-block;font-size:9px;letter-spacing:1px;text-transform:uppercase;font-weight:800;
+  color:#0a1633;background:linear-gradient(180deg,#f5faff,#c7d6e4);
+  padding:2px 8px;border-radius:20px;margin-bottom:3px;
+}
+.birthday-reward-card .rt-label{font-size:13.5px;font-weight:700;color:var(--white);}
+.birthday-reward-card .rt-points{font-size:11px;color:var(--silver);}
+.birthday-reward-card .rt-status{font-size:11px;color:var(--ice-pale);margin-top:2px;}
+.birthday-reward-card .rt-locked{font-size:15px;opacity:0.6;}
+.birthday-reward-card.active{
+  border-color:rgba(232,242,251,0.75);
+  background:linear-gradient(135deg, rgba(232,242,251,0.24), rgba(185,205,220,0.1));
+  box-shadow:0 0 20px rgba(222,236,248,0.4), inset 0 0 14px rgba(255,255,255,0.18);
+}
+.birthday-reward-card.active::before{opacity:0.9;}
+.birthday-reward-card.missing{
+  font-size:12.5px;color:var(--silver);opacity:0.75;background:rgba(255,255,255,0.02);
+}
+.birthday-reward-card.missing::before{display:none;}
 
 /* ---------- redemption code display ---------- */
 .redeem-code-display{margin:16px 0;}
@@ -741,10 +781,7 @@ body{padding-bottom:76px;}
 
 <a class="member-chip" id="member-chip" href="#loyalty" style="display:none;">
   <span class="mc-icon">❄️</span>
-  <span>
-    <span class="mc-points" id="mc-points">0 pts</span><br>
-    <span class="mc-visits" id="mc-visits">0 visits</span>
-  </span>
+  <span class="mc-text">Hello, <span id="mc-name">Guest</span><span class="mc-sep">•</span><span id="mc-points">0 Points</span></span>
 </a>
 
 <canvas id="snow"></canvas>
@@ -821,23 +858,6 @@ body{padding-bottom:76px;}
       <div class="value-item"><span class="ic">🍔</span>Scratch Kitchen</div>
       <div class="value-item"><span class="ic">❄️</span>Guest Rewards</div>
       <div class="value-item"><span class="ic">🎉</span>Private Events</div>
-    </div>
-  </div>
-
-  <!-- floating glass "Glacier Hub" quick-link card -->
-  <div class="hero-hub-float">
-    <div class="hhf-eyebrow">One Scan. Everything Glacier.</div>
-    <div class="hhf-title">The Glacier Hub</div>
-    <div class="hub-grid hub-grid-float">
-      <a class="hub-card" href="#menu"><span class="ic">📖</span><span class="lb">Menus</span></a>
-      <a class="hub-card" id="hub-reserve" href="#" target="_blank" rel="noopener"><span class="ic">📅</span><span class="lb">Reservations</span></a>
-      <a class="hub-card" href="#events"><span class="ic">🏈</span><span class="lb">Today's Games</span></a>
-      <a class="hub-card" href="#gallery"><span class="ic">📸</span><span class="lb">Gallery</span></a>
-      <a class="hub-card" href="#private-events"><span class="ic">🎉</span><span class="lb">Private Events</span></a>
-      <a class="hub-card" id="hub-review" href="#" target="_blank" rel="noopener"><span class="ic">⭐</span><span class="lb">Leave a Review</span></a>
-      <a class="hub-card" id="hub-directions" href="#" target="_blank" rel="noopener"><span class="ic">📍</span><span class="lb">Directions</span></a>
-      <a class="hub-card" id="hub-call" href="#"><span class="ic">📞</span><span class="lb">Call</span></a>
-      <a class="hub-card" href="#social"><span class="ic">📲</span><span class="lb">Social Media</span></a>
     </div>
   </div>
 </header>
@@ -1049,7 +1069,7 @@ body{padding-bottom:76px;}
 <section class="wrap" id="events">
   <div class="section-eyebrow">360° Panoramic Screens</div>
   <div class="section-title">Game Day Calendar</div>
-  <div class="event-list" id="event-list"><!-- injected by JS from UPCOMING_GAMES, grouped by date --></div>
+  <div class="event-list" id="event-list"><!-- loaded live from Supabase (public.events) by loadUpcomingGames(), grouped by date, past games filtered out --></div>
   <p class="menu-note" style="text-align:center;">Later rounds are added as soon as matchups are confirmed — follow us on social for game-day specials.</p>
 </section>
 
@@ -1327,19 +1347,11 @@ const HOLIDAY_CLOSURES = [
   { date:"Friday, December 25, 2026", note:"Closed" },
 ];
 
-// Upcoming games calendar — grouped by date automatically (see render code below).
-// FIFA World Cup 2026 remaining rounds: round dates are FIFA-confirmed
-// (Quarterfinals Jul 9-11, Semifinals Jul 14-15, Third Place Jul 18, Final
-// Jul 19 at MetLife Stadium), but exact matchups/kickoff times depend on
-// results still being decided — update "opponent" and "time" as soon as
-// FIFA confirms them. Add your own non-World-Cup games (NBA, NFL, etc.)
-// to this same list any time.
-const UPCOMING_GAMES = [
-  { league:"FIFA World Cup", date:"JUL 9", weekday:"Thursday", opponent:"🇫🇷 France vs. 🇲🇦 Morocco", time:"4:00 PM" },
-  { league:"FIFA World Cup", date:"JUL 10", weekday:"Friday", opponent:"🇪🇸 Spain vs. 🇧🇪 Belgium", time:"3:00 PM" },
-  { league:"FIFA World Cup", date:"JUL 11", weekday:"Saturday", opponent:"🇳🇴 Norway vs. 🏴󠁧󠁢󠁥󠁮󠁧󠁿 England", time:"5:00 PM" },
-  { league:"FIFA World Cup", date:"JUL 11", weekday:"Saturday", opponent:"🇦🇷 Argentina vs. 🇨🇭 Switzerland", time:"9:00 PM" },
-];
+// Upcoming games calendar is now data-driven from Supabase's public.events
+// table (not hard-coded here) — see loadUpcomingGames() further down, which
+// runs once Supabase is configured. Staff add/edit/delete rows from the
+// admin dashboard; the homepage always fetches fresh on every page load and
+// only ever shows today-or-later games, soonest first.
 
 // Gallery — 15 real venue photos, auto-loaded from assets/gallery/. To swap
 // or add photos later, just replace the file at the matching path (or add a
@@ -1455,32 +1467,73 @@ document.querySelectorAll('.tab-btn[data-tab]').forEach(btn=>{
   });
 });
 
-/* ---------- events calendar: grouped by date ---------- */
+/* ---------- events calendar: data-driven from Supabase, grouped by date ----------
+   Defined here as a function (hoisted), actually invoked further down once
+   supabaseClient exists. Always fetches fresh on page load, filters out any
+   game whose date has already passed, and sorts soonest-first — never reads
+   from a hard-coded list. Staff manage rows (add/edit/delete) from admin.html. */
 const eventList = document.getElementById('event-list');
-let lastEventDate = null;
-UPCOMING_GAMES.forEach(g=>{
-  const [mon, day] = g.date.split(' ');
-  if(g.date !== lastEventDate){
-    const heading = document.createElement('div');
-    heading.className = 'event-date-heading';
-    heading.textContent = (g.weekday ? g.weekday + ', ' : '') + mon + ' ' + day;
-    eventList.appendChild(heading);
-    lastEventDate = g.date;
+async function loadUpcomingGames(){
+  if(!eventList) return;
+  if(!supabaseReady){
+    eventList.innerHTML = '';
+    return;
   }
-  const card = document.createElement('div');
-  card.className = 'card event-card';
-  card.innerHTML = `
-    <div class="event-date"><div class="d">${day}</div><div class="m">${mon}</div></div>
-    <div class="event-info">
-      <div class="league">${g.league}</div>
-      <div class="opponent">${g.opponent}</div>
-      <div class="time">${g.time}</div>
-    </div>
-    <div class="event-actions">
-      <a class="btn btn-solid btn-sm" href="${CONFIG.reservations}" target="_blank" rel="noopener">Reserve</a>
-    </div>`;
-  eventList.appendChild(card);
-});
+  // Local YYYY-MM-DD for "today" so a game scheduled for today still shows
+  // (only strictly-past dates are excluded), matching the "date" column type.
+  const now = new Date();
+  const todayStr = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+
+  const { data: games, error } = await supabaseClient
+    .from('events')
+    .select('*')
+    .gte('event_date', todayStr)
+    .order('event_date', { ascending: true })
+    .order('sort_order', { ascending: true });
+
+  if(error){
+    console.error('[Glacier Events]', error);
+    eventList.innerHTML = '<p class="menu-note" style="text-align:center;">Game schedule unavailable right now.</p>';
+    return;
+  }
+  if(!games || !games.length){
+    eventList.innerHTML = '<p class="menu-note" style="text-align:center;">No upcoming games scheduled — check back soon.</p>';
+    return;
+  }
+
+  eventList.innerHTML = '';
+  let lastDate = null;
+  games.forEach(g=>{
+    const d = new Date(g.event_date + 'T00:00:00');
+    const mon = d.toLocaleDateString('en-US',{month:'short'}).toUpperCase();
+    const day = d.getDate();
+    // Weekday is always computed fresh from the real date rather than
+    // trusting a separately-stored label, so it can never drift out of
+    // sync with the actual calendar date.
+    const weekday = d.toLocaleDateString('en-US',{weekday:'long'});
+
+    if(g.event_date !== lastDate){
+      const heading = document.createElement('div');
+      heading.className = 'event-date-heading';
+      heading.textContent = weekday + ', ' + mon + ' ' + day;
+      eventList.appendChild(heading);
+      lastDate = g.event_date;
+    }
+    const card = document.createElement('div');
+    card.className = 'card event-card';
+    card.innerHTML = `
+      <div class="event-date"><div class="d">${day}</div><div class="m">${mon}</div></div>
+      <div class="event-info">
+        <div class="league">${g.league || ''}</div>
+        <div class="opponent">${g.opponent || 'To Be Determined'}</div>
+        <div class="time">${g.event_time || ''}</div>
+      </div>
+      <div class="event-actions">
+        <a class="btn btn-solid btn-sm" href="${CONFIG.reservations}" target="_blank" rel="noopener">Reserve</a>
+      </div>`;
+    eventList.appendChild(card);
+  });
+}
 
 /* ---------- gallery & videos: one flip album ---------- */
 const flipStage = document.getElementById('flip-stage');
@@ -1607,7 +1660,7 @@ const SUPABASE_CONFIG = {
 };
 
 const REWARD_TIERS = [
-  { points:100,  label:'Free Soft Drink',        icon:'🥤' },
+  { points:100,  label:'Free Soft Slushy',       icon:'🥤' },
   { points:250,  label:'Free Dessert',           icon:'🍰' },
   { points:500,  label:'Free Appetizer',         icon:'🍤' },
   { points:750,  label:'Free Signature Cocktail',icon:'🍸' },
@@ -1618,6 +1671,14 @@ const supabaseReady = !!(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey && windo
 const supabaseClient = supabaseReady
   ? window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey)
   : null;
+
+// Loads the games calendar from Supabase now that the client exists. Also
+// re-runs any time the tab regains focus, so a calendar left open overnight
+// won't keep showing yesterday's game as "upcoming".
+loadUpcomingGames();
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState === 'visible') loadUpcomingGames();
+});
 
 // Magic-link / signup emails need a real http(s) URL to redirect back to.
 // If this page is opened locally as a file:// (e.g. double-clicked from
@@ -1643,7 +1704,15 @@ const memberChip = document.getElementById('member-chip');
 // Friendly, non-technical error copy shown to guests. The real Supabase
 // error is always still logged to the console for debugging.
 function friendlyError(error, fallback){
-  console.error('[Glacier Rewards]', error);
+  // Full technical detail always goes to the console (never to the guest),
+  // broken out explicitly so Postgres/PostgREST error shape (code, message,
+  // details, hint) is easy to read during debugging instead of a collapsed
+  // object.
+  console.error('[Glacier Rewards] error code:', error && error.code);
+  console.error('[Glacier Rewards] message:', error && error.message);
+  console.error('[Glacier Rewards] details:', error && error.details);
+  console.error('[Glacier Rewards] hint:', error && error.hint);
+  console.error('[Glacier Rewards] full error object:', error);
   return fallback || "Something went wrong. Please try again.";
 }
 
@@ -1710,7 +1779,7 @@ function renderPointsProgress(points){
 
 function renderRewardTiers(points){
   const list = document.getElementById('reward-tier-list');
-  list.innerHTML = REWARD_TIERS.map(t => {
+  const tiersHtml = REWARD_TIERS.map(t => {
     const unlocked = points >= t.points;
     return `
       <div class="reward-tier${unlocked ? ' unlocked' : ''}">
@@ -1724,9 +1793,39 @@ function renderRewardTiers(points){
           : `<div class="rt-locked">🔒</div>`}
       </div>`;
   }).join('');
+  // Birthday reward sits directly below the 1000-point entrée tier, above
+  // the daily-code section — see renderBirthdayCard() below.
+  list.innerHTML = tiersHtml + renderBirthdayCard();
   list.querySelectorAll('.rt-redeem-btn').forEach(btn=>{
     btn.addEventListener('click', ()=> requestRedemption(btn.dataset.label, parseInt(btn.dataset.points,10)));
   });
+}
+
+// Birthday reward card — separate from the points-based tiers above (it
+// costs 0 Glacier Points and unlocks by date, not by points). Uses the
+// birthday already saved on the guest's profile at signup; never asks for
+// it again here. Legacy accounts with no birthday on file get a prompt to
+// update their profile instead of a normal reward card.
+function renderBirthdayCard(){
+  if(!currentProfile) return '';
+  if(!currentProfile.birthday){
+    return `
+      <div class="birthday-reward-card missing">
+        🎂 Add your birthday to your profile to unlock your free birthday dessert — contact us and we'll update it for you.
+      </div>`;
+  }
+  const bday = computeBirthdayReward(currentProfile);
+  return `
+    <div class="birthday-reward-card${bday.eligible ? ' active' : ''}">
+      <div class="rt-icon">🎂</div>
+      <div class="rt-info">
+        <div class="rt-badge">Birthday Special</div>
+        <div class="rt-label">Birthday Reward — Free Dessert</div>
+        <div class="rt-points">0 Glacier Points</div>
+        <div class="rt-status">${bday.label}</div>
+      </div>
+      ${bday.eligible ? '' : '<div class="rt-locked">🔒</div>'}
+    </div>`;
 }
 
 async function requestRedemption(label, cost){
@@ -1752,10 +1851,17 @@ async function requestRedemption(label, cost){
     </div>`;
 }
 
-function updateMemberChip(points, lifetimeVisits){
+// The signed-in guest's real Supabase profile row, set once per dashboard
+// load (loadMemberDashboard) — never hard-coded. Both updateMemberChip() and
+// renderRewardTiers() re-read this on every call (e.g. after a redemption
+// changes the point total) so the name/birthday never have to be re-passed
+// around through every call site.
+let currentProfile = null;
+function updateMemberChip(points){
   memberChip.style.display = 'flex';
-  document.getElementById('mc-points').textContent = points + ' pts';
-  document.getElementById('mc-visits').textContent = lifetimeVisits + (lifetimeVisits === 1 ? ' visit' : ' visits');
+  // textContent (not innerHTML) so a guest's name can never be interpreted as markup.
+  document.getElementById('mc-name').textContent = (currentProfile && currentProfile.first_name) || 'Guest';
+  document.getElementById('mc-points').textContent = points + ' Points';
 }
 
 function showLoyaltyState(state){
@@ -1784,7 +1890,7 @@ function computeBirthdayReward(profile){
   if(alreadyRedeemed){
     return { label:'Redeemed for ' + today.getFullYear() + ' — see you next year!', eligible:false };
   }
-  return { label:'Free dessert, valid the week of your birthday', eligible:false };
+  return { label:'Available during your birthday week', eligible:false };
 }
 
 if(!supabaseReady){
@@ -1817,6 +1923,7 @@ if(!supabaseReady){
       return;
     }
     document.getElementById('dash-welcome').textContent = '❄️ Welcome back, ' + profile.first_name;
+    currentProfile = profile;
 
     const { data: status } = await supabaseClient.from('loyalty_status').select('*').eq('user_id', user.id).maybeSingle();
     const cubes = status ? Math.min(status.visits_count || 0, 8) : 0;
@@ -1827,27 +1934,20 @@ if(!supabaseReady){
     renderIceCubeGrid(cubes, false);
     renderPointsProgress(points);
     renderRewardTiers(points);
-    updateMemberChip(points, lifetimeVisits);
+    updateMemberChip(points);
 
-    let nextEvent = null;
-    try{
-      const { data: events } = await supabaseClient
-        .from('events').select('*').order('sort_order', { ascending: true }).limit(1);
-      nextEvent = events && events.length ? events[0] : null;
-    } catch(_e){ /* events table optional */ }
-
+    // Birthday comes straight from the profile saved at signup — the guest
+    // is never asked to enter it again here. Legacy accounts saved before
+    // birthday was required are directed to update their profile instead of
+    // a blank/placeholder value.
     const birthdayText = profile.birthday
-      ? new Date(profile.birthday + 'T00:00:00').toLocaleDateString('en-US', { month:'short', day:'numeric' })
-      : 'Not set';
-
-    const bday = computeBirthdayReward(profile);
+      ? new Date(profile.birthday + 'T00:00:00').toLocaleDateString('en-US', { month:'long', day:'numeric' })
+      : 'Update your profile to add this';
 
     document.getElementById('member-dash-grid').innerHTML = `
       <div class="member-dash-item"><div class="md-label">Lifetime Visits</div><div class="md-value">${lifetimeVisits}</div></div>
       <div class="member-dash-item"><div class="md-label">Birthday</div><div class="md-value">${birthdayText}</div></div>
       <div class="member-dash-item"><div class="md-label">Favorite Team</div><div class="md-value">${profile.favorite_team || 'Not set'}</div></div>
-      <div class="member-dash-item"><div class="md-label">Next Event</div><div class="md-value">${nextEvent ? nextEvent.opponent : 'See calendar'}</div></div>
-      <div class="member-dash-item${bday.eligible ? ' md-highlight' : ''}"><div class="md-label">Birthday Reward</div><div class="md-value">${bday.label}</div></div>
     `;
     showLoyaltyState('dashboard');
   }
@@ -2076,12 +2176,13 @@ if(!supabaseReady){
       renderIceCubeGrid(newCubes, justUnlocked);
       renderPointsProgress(data.points || 0);
       renderRewardTiers(data.points || 0);
-      updateMemberChip(data.points || 0, data.lifetime_visits || 0);
+      updateMemberChip(data.points || 0);
     });
   });
 
   document.getElementById('loyalty-signout').addEventListener('click', async () => {
     await supabaseClient.auth.signOut();
+    currentProfile = null; // clear so a different guest never briefly sees a stale name
     showLoyaltyState('signed-out');
   });
 }
