@@ -1,0 +1,3363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Glacier Ice Bar & Kitchen — Atlanta | The Glacier Hub</title>
+<meta name="description" content="Atlanta's Luxury Sports Theatre. Menus, reservations, happy hour, brunch, events, loyalty & more — all in one place.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0c1f5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Glacier">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Dancing+Script:wght@600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   GLACIER HUB — single-file build
+   To add your REAL LOGO everywhere: create a folder named
+   "assets" next to this HTML file and drop in:
+     assets/glacier-logo-white.png   (logo on dark ice background)
+     assets/glacier-logo-color.png   (logo on light backgrounds)
+   The page auto-detects them — no code edits needed. Until then
+   a styled text logo is shown as a placeholder.
+   ============================================================ */
+:root{
+  --deep:#030a1c;
+  --navy:#0c1f5c;
+  --mid:#173d99;
+  --royal:#1e3fc4;
+  --panel:rgba(255,255,255,0.055);
+  --panel-border:rgba(180,205,255,0.16);
+  --ice:#7fd4ff;
+  --ice-pale:#d9edff;
+  --neon:#2f9dff;
+  --neon2:#5bd8ff;
+  --white:#f6fbff;
+  --silver:#d3ddef;
+  --black:#000000;
+  --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:-apple-system,'Segoe UI',Arial,sans-serif;
+  background:var(--deep);
+  color:var(--white);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:contain;
+}
+a, button{touch-action:manipulation;}
+.icon-nav, .flip-album, .flip-stage{-webkit-overflow-scrolling:touch;}
+@media(max-width:600px){
+  .btn{min-height:48px;}
+  .btn-sm{min-height:40px;}
+  .hub-card, .fab-btn{min-height:44px;}
+}
+a{color:inherit;}
+img{max-width:100%;display:block;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
+section{position:relative;padding:44px 0;}
+/* app-like "one screen at a time" scroll feel — CSS only, no JS routing,
+   so none of the working auth/points/RLS logic changes. Sections snap
+   gently into place as the guest scrolls instead of stopping mid-section. */
+html{scroll-snap-type:y proximity;}
+.hero, #menu, #events, #gallery, #private-events, #loyalty, #about, #contact{
+  scroll-snap-align:start;
+}
+
+/* ---------- per-section background identity — each major screen gets
+   its own distinct tone so the app doesn't feel like the same texture
+   repeated everywhere (pure CSS gradients, no extra image assets). ---------- */
+#loyalty{
+  /* Glacier Vault: crystal blue glacier */
+  background:
+    radial-gradient(circle at 15% 10%, rgba(127,212,255,0.16), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(93,241,255,0.12), transparent 50%),
+    repeating-linear-gradient(115deg, rgba(190,235,255,0.02) 0px, rgba(190,235,255,0.02) 1px, transparent 1px, transparent 40px);
+}
+#events{
+  /* Games: stadium floodlight cones over the dark base */
+  background:
+    radial-gradient(ellipse 60% 40% at 10% 0%, rgba(255,255,255,0.10), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 90% 0%, rgba(255,255,255,0.10), transparent 55%),
+    radial-gradient(circle at 50% 100%, rgba(63,196,255,0.08), transparent 60%);
+}
+#gallery{
+  /* dark luxury blue — minimal, elegant */
+  background:linear-gradient(180deg, var(--deep) 0%, #050e24 100%);
+}
+#private-events{
+  /* dark navy with a soft warm/gold accent light, distinct from Games'
+     white stadium lighting */
+  background:
+    radial-gradient(ellipse 50% 35% at 80% 0%, rgba(230,190,120,0.10), transparent 60%),
+    radial-gradient(circle at 10% 100%, rgba(30,63,196,0.16), transparent 55%);
+}
+
+/* ---------- home dashboard: personalized quick-access strip ---------- */
+.home-dashboard{position:relative;z-index:1;margin-top:-8px;padding-bottom:8px;}
+.hd-greeting{
+  text-align:center;font-size:clamp(17px,3.4vw,22px);font-weight:800;color:var(--white);
+  margin-bottom:16px;text-shadow:0 2px 14px rgba(3,10,28,0.6);
+}
+.my-glacier-summary{
+  max-width:420px;margin:0 auto 20px;padding:16px 18px;border-radius:18px;
+  background:linear-gradient(160deg, rgba(30,63,196,0.35), rgba(6,14,34,0.55));
+  border:1px solid rgba(190,225,255,0.22);backdrop-filter:blur(10px);
+  display:flex;flex-direction:column;gap:9px;
+}
+.mgs-row{font-size:13.5px;font-weight:700;color:var(--ice-pale);}
+.hd-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;}
+.hd-card{
+  display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px;
+  border-radius:16px;text-decoration:none;color:var(--white);text-align:center;
+  font-size:11px;font-weight:700;letter-spacing:0.2px;
+  background:linear-gradient(160deg, rgba(255,255,255,0.09), rgba(127,212,255,0.03));
+  border:1px solid rgba(190,225,255,0.18);backdrop-filter:blur(8px);
+  box-shadow:0 8px 20px rgba(2,6,18,0.3);
+  animation:hdFloat 5s ease-in-out infinite;
+}
+.hd-card:nth-child(2){animation-delay:.3s;}
+.hd-card:nth-child(3){animation-delay:.6s;}
+.hd-card:nth-child(4){animation-delay:.9s;}
+.hd-card:nth-child(5){animation-delay:1.2s;}
+.hd-ic{font-size:22px;}
+@keyframes hdFloat{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-4px);}
+}
+
+/* ---------- menu section: full-bleed icy background photo, faded/extended
+   with a matching gradient so it blends into the page's normal dark
+   background well past the photo's own edge — "cracked cold icy" backdrop
+   behind the menu without needing the image to literally be that tall. ---------- */
+#menu{isolation:isolate;padding-top:24px;}
+#menu::before,
+#menu::after{
+  content:'';position:absolute;top:0;left:50%;width:100vw;
+  transform:translateX(-50%);height:clamp(360px,54vw,640px);
+  z-index:0;pointer-events:none;
+}
+#menu::before{
+  background-image:url('assets/menu-bg-dark.jpg');
+  background-size:cover;background-position:top center;background-repeat:no-repeat;
+  filter:saturate(1.15) contrast(1.05);
+}
+#menu::after{
+  /* darker crop of the same frozen lake as the homepage — continues the
+     environment instead of a separate bright texture. Fades to the site's
+     own background color well before the photo's bottom edge. */
+  background:linear-gradient(180deg,
+    rgba(5,11,26,0.45) 0%,
+    rgba(5,11,26,0.15) 22%,
+    rgba(5,11,26,0.25) 55%,
+    rgba(8,20,36,0.7) 82%,
+    var(--deep) 100%);
+}
+#menu > *{position:relative;z-index:1;}
+.section-eyebrow{
+  text-align:center;letter-spacing:4px;font-size:12px;text-transform:uppercase;
+  color:var(--ice);margin-bottom:8px;font-weight:700;
+}
+.section-title{
+  text-align:center;font-size:clamp(26px,5vw,40px);text-transform:uppercase;
+  letter-spacing:1px;margin:0 0 36px;font-weight:900;
+  background:linear-gradient(180deg,#ffffff,var(--ice));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+/* ---------- snow canvas ---------- */
+#snow{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.55;}
+
+/* ---------- logo (auto-swap) ---------- */
+.logo-slot{position:relative;display:inline-block;}
+.logo-slot img{display:none;}
+.logo-slot img.loaded{display:block;}
+.logo-text{
+  font-weight:900;text-transform:uppercase;letter-spacing:2px;
+  background:linear-gradient(180deg,#ffffff 0%,var(--ice) 55%,#1c5f8a 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  line-height:0.95;
+}
+
+/* ---------- flashing top banner ---------- */
+.flash-banner{
+  position:relative;z-index:60;text-align:center;
+  padding:8px 12px;font-weight:900;letter-spacing:1px;font-size:12.5px;
+  text-transform:uppercase;
+  animation:flashPulse 1.3s ease-in-out infinite;
+}
+@keyframes flashPulse{
+  0%,100%{background:var(--neon);color:#03182b;}
+  50%{background:#ffffff;color:#03182b;}
+}
+
+/* ---------- live at glacier banner ---------- */
+.live-banner{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  padding:9px 16px;font-size:12.5px;letter-spacing:0.3px;text-align:center;
+  background:linear-gradient(90deg, rgba(63,196,255,0.16), rgba(127,212,255,0.08));
+  border-bottom:1px solid var(--panel-border);color:var(--ice-pale);position:relative;z-index:51;
+}
+.live-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--neon2);flex:0 0 auto;
+  box-shadow:0 0 0 0 rgba(93,241,255,0.6);animation:liveDotPulse 1.8s ease-out infinite;
+}
+@keyframes liveDotPulse{
+  0%{box-shadow:0 0 0 0 rgba(93,241,255,0.55);}
+  70%{box-shadow:0 0 0 8px rgba(93,241,255,0);}
+  100%{box-shadow:0 0 0 0 rgba(93,241,255,0);}
+}
+
+/* ---------- sticky icon nav ---------- */
+.icon-nav{
+  position:sticky;top:0;z-index:50;
+  background:linear-gradient(180deg, rgba(20,45,110,0.42), rgba(6,14,34,0.38));
+  backdrop-filter:blur(18px) saturate(1.4);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border-bottom:1px solid rgba(190,225,255,0.22);
+  box-shadow:0 1px 0 rgba(255,255,255,0.12) inset, 0 8px 30px rgba(3,10,28,0.35);
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.icon-nav::-webkit-scrollbar{display:none;}
+.icon-nav-inner{
+  display:flex;gap:4px;padding:10px 12px;min-width:max-content;margin:0 auto;max-width:1080px;
+  justify-content:center;width:100%;
+}
+.icon-nav a{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  text-decoration:none;color:var(--silver);font-size:10px;letter-spacing:0.5px;
+  text-transform:uppercase;padding:8px 12px;border-radius:12px;white-space:nowrap;
+  transition:background .15s, color .15s;
+}
+.icon-nav a:hover{background:rgba(127,212,255,0.12);color:var(--white);}
+.icon-nav a.active{background:rgba(63,196,255,0.18);color:var(--white);box-shadow:inset 0 -2px 0 var(--neon2);}
+.icon-nav a .ic{font-size:18px;}
+
+/* ---------- member chip (top-right, shows when signed in) ---------- */
+.member-chip{
+  position:fixed;top:14px;right:14px;z-index:70;
+  display:flex;align-items:center;gap:8px;
+  background:rgba(10,22,51,0.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--panel-border);border-radius:30px;
+  padding:7px 14px 7px 7px;cursor:pointer;text-decoration:none;
+  box-shadow:0 6px 20px rgba(0,0,0,0.35);
+  transition:transform .15s ease;
+}
+.member-chip:hover{transform:translateY(-1px);}
+.member-chip .mc-icon{
+  width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle,rgba(127,212,255,0.5),rgba(63,196,255,0.2));font-size:14px;flex:0 0 auto;
+}
+.member-chip .mc-text{
+  font-size:12px;font-weight:800;color:var(--white);letter-spacing:0.2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44vw;
+}
+.member-chip .mc-text .mc-sep{color:var(--ice-pale);font-weight:600;margin:0 3px;}
+@media(max-width:560px){
+  .member-chip{top:8px;right:8px;padding:5px 12px 5px 5px;}
+  .member-chip .mc-text{font-size:11px;max-width:52vw;}
+}
+
+/* ---------- scroll-in reveal + button glow ---------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s ease;}
+.reveal.in-view{opacity:1;transform:translateY(0);}
+.btn-solid:hover{box-shadow:0 8px 30px rgba(63,196,255,0.55);}
+
+/* ---------- hero ---------- */
+.hero{
+  min-height:88vh;display:flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;row-gap:24px;
+  text-align:center;position:relative;padding:60px 20px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(127,212,255,0.16), transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(63,196,255,0.14), transparent 45%),
+    radial-gradient(circle at 50% 100%, rgba(127,212,255,0.10), transparent 55%),
+    linear-gradient(180deg,var(--deep) 0%, var(--navy) 60%, var(--mid) 100%);
+}
+.hero-bg{position:absolute;inset:0;overflow:hidden;z-index:0;}
+.hero-photo{
+  position:absolute;top:-6%;left:-6%;right:-6%;bottom:-6%;
+  background-image:url('assets/hero-icy-skyline.jpg');
+  background-size:cover;background-position:center 32%;background-repeat:no-repeat;
+  filter:saturate(1.35) contrast(1.16) brightness(1.04) hue-rotate(-3deg);
+  animation:heroKenBurns 42s ease-in-out infinite alternate;
+}
+@keyframes heroKenBurns{
+  0%{transform:scale(1) translate(0,0);}
+  100%{transform:scale(1.12) translate(-1.5%,-1%);}
+}
+.hero-duotone{
+  position:absolute;inset:0;mix-blend-mode:color;background:var(--royal);opacity:0.22;pointer-events:none;
+}
+.hero-skyglow{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 70% 45% at 62% 38%, rgba(190,225,255,0.30), transparent 65%);
+  mix-blend-mode:screen;
+}
+.hero-shimmer-sweep{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+}
+.hero-shimmer-sweep::before{
+  content:'';position:absolute;top:0;bottom:0;left:-40%;width:35%;
+  background:linear-gradient(100deg, transparent 0%, rgba(255,255,255,0.16) 45%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0.16) 55%, transparent 100%);
+  animation:heroShimmerCycle 18s ease-in-out infinite;
+}
+@keyframes heroShimmerCycle{
+  0%{left:-40%;}
+  8%{left:130%;}
+  100%{left:130%;}
+}
+
+/* ---------- animated glacier scene ---------- */
+.hero-aurora{
+  position:absolute;top:-15%;width:70%;height:65%;border-radius:50%;
+  filter:blur(70px);mix-blend-mode:screen;pointer-events:none;
+}
+.hero-aurora.a1{
+  left:-10%;background:radial-gradient(ellipse at center, rgba(93,241,255,0.45), transparent 70%);
+  animation:auroraDrift1 16s ease-in-out infinite;
+}
+.hero-aurora.a2{
+  right:-15%;top:-20%;background:radial-gradient(ellipse at center, rgba(127,212,255,0.35), transparent 70%);
+  animation:auroraDrift2 20s ease-in-out infinite;
+}
+.hero-aurora.a3{
+  left:25%;top:-25%;background:radial-gradient(ellipse at center, rgba(63,196,255,0.3), transparent 70%);
+  animation:auroraDrift3 24s ease-in-out infinite;
+}
+@keyframes auroraDrift1{
+  0%,100%{transform:translate(0,0) scale(1);opacity:0.6;}
+  50%{transform:translate(6%,4%) scale(1.15);opacity:0.9;}
+}
+@keyframes auroraDrift2{
+  0%,100%{transform:translate(0,0) scale(1);opacity:0.5;}
+  50%{transform:translate(-8%,3%) scale(1.1);opacity:0.85;}
+}
+@keyframes auroraDrift3{
+  0%,100%{transform:translate(0,0) scale(1);opacity:0.4;}
+  50%{transform:translate(5%,-3%) scale(1.2);opacity:0.7;}
+}
+
+.hero-fog{
+  position:absolute;bottom:0;width:160%;height:40%;
+  background:radial-gradient(ellipse at center, rgba(255,255,255,0.16), transparent 70%);
+  filter:blur(40px);pointer-events:none;
+}
+.hero-fog.f1{left:-30%;animation:fogDrift1 34s linear infinite;}
+.hero-fog.f2{left:-50%;bottom:-6%;animation:fogDrift2 46s linear infinite;opacity:0.7;}
+@keyframes fogDrift1{
+  0%{transform:translateX(0);} 50%{transform:translateX(6%);} 100%{transform:translateX(0);}
+}
+@keyframes fogDrift2{
+  0%{transform:translateX(0);} 50%{transform:translateX(-5%);} 100%{transform:translateX(0);}
+}
+
+.hero-glacier-svg{display:none;}
+.ice-shimmer-rect{animation:iceShimmerSweep 7s ease-in-out infinite;}
+@keyframes iceShimmerSweep{
+  0%{transform:translateX(0);}
+  60%{transform:translateX(2000px);}
+  100%{transform:translateX(2000px);}
+}
+
+.hero-particles{position:absolute;inset:0;z-index:1;}
+.hero-overlay{
+  position:absolute;inset:0;z-index:1;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(127,212,255,0.10), transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(63,196,255,0.09), transparent 45%),
+    linear-gradient(180deg, rgba(3,10,28,0.30) 0%, rgba(4,12,34,0.24) 40%, rgba(6,16,42,0.45) 78%, rgba(6,16,42,0.6) 100%);
+}
+.hero-transition{
+  position:relative;height:min(34vh,300px);overflow:hidden;pointer-events:none;
+}
+.hero-transition::before{
+  content:'';position:absolute;inset:0;
+  background-image:url('assets/hero-icy-skyline.jpg');
+  background-size:cover;background-position:center 88%;background-repeat:no-repeat;
+  filter:saturate(1.2) contrast(1.1) brightness(0.7);
+}
+.hero-transition::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(4,10,26,0.15) 0%, rgba(5,12,30,0.55) 40%, var(--deep) 92%);
+}
+.hero-transition .ht-mist{
+  position:absolute;bottom:-10%;width:150%;left:-25%;height:65%;
+  background:radial-gradient(ellipse at center, rgba(200,230,255,0.14), transparent 70%);
+  filter:blur(30px);animation:fogDrift1 40s linear infinite;
+}
+.hero-content{position:relative;z-index:2;max-width:760px;}
+.hero .logo-slot img{max-width:min(720px,92vw);margin:0 auto 18px;}
+.hero .logo-text{
+  font-size:clamp(58px,14vw,124px);
+  background-size:200% 100%;
+  animation:frostShimmer 6s ease-in-out infinite;
+}
+@keyframes frostShimmer{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+h1.headline{
+  font-family:'Orbitron',-apple-system,'Segoe UI',Arial,sans-serif;
+  font-size:clamp(12px,5vw,44px);text-transform:uppercase;letter-spacing:0.5px;
+  margin:18px 0 10px;font-weight:900;color:var(--white);
+  text-shadow:0 4px 30px rgba(63,196,255,0.35);
+  white-space:nowrap;max-width:100%;
+}
+@media(max-width:420px){
+  h1.headline{letter-spacing:0;font-size:clamp(11px,4.6vw,20px);}
+}
+p.subhead{
+  font-size:clamp(15px,2.6vw,19px);letter-spacing:3px;text-transform:uppercase;
+  color:var(--ice-pale);margin:0 0 30px;
+}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+.value-bar{
+  display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin-top:30px;
+  padding-top:22px;border-top:1px solid rgba(255,255,255,0.14);
+}
+.value-item{display:flex;align-items:center;gap:7px;font-size:12px;letter-spacing:0.5px;text-transform:uppercase;color:var(--ice-pale);font-weight:700;}
+.value-item .ic{font-size:16px;}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:15px 28px;border-radius:12px;font-weight:800;letter-spacing:0.5px;
+  text-transform:uppercase;text-decoration:none;font-size:13.5px;
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  border:1px solid transparent;cursor:pointer;
+}
+.btn:active{transform:scale(0.97);}
+.btn-solid{background:linear-gradient(180deg,var(--ice),var(--neon));color:#03182b;box-shadow:0 8px 26px rgba(63,196,255,0.35);}
+.btn-solid:hover{transform:translateY(-2px);}
+.btn-outline{background:rgba(255,255,255,0.05);border-color:var(--ice);color:var(--ice-pale);}
+.btn-outline:hover{background:rgba(127,212,255,0.12);}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,0.25);color:var(--white);}
+.btn-block{width:100%;justify-content:center;}
+.btn-sm{padding:10px 18px;font-size:12px;border-radius:10px;}
+
+/* ---------- glass card ---------- */
+.card{
+  background:linear-gradient(160deg, rgba(255,255,255,0.07), rgba(127,212,255,0.02));
+  border:1px solid var(--panel-border);
+  border-radius:var(--radius);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  padding:26px;
+}
+
+/* ---------- menu tabs ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px;}
+.tab-btn{
+  padding:10px 20px;border-radius:30px;border:1px solid var(--panel-border);
+  background:rgba(255,255,255,0.04);color:var(--silver);font-size:12.5px;
+  letter-spacing:1px;text-transform:uppercase;font-weight:700;cursor:pointer;
+}
+.tab-btn.active{background:linear-gradient(180deg,var(--ice),var(--neon));color:#03182b;border-color:transparent;}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;animation:fadeIn .25s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+.menu-group{margin-bottom:26px;}
+.menu-group h3{
+  font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--ice);
+  border-bottom:1px solid var(--panel-border);padding-bottom:8px;margin-bottom:14px;
+  text-align:center;
+}
+.menu-item{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,0.08);}
+.menu-item:last-child{border-bottom:none;}
+.menu-item .mi-name{font-weight:700;font-size:14.5px;flex:1;min-width:0;}
+.menu-item .mi-desc{font-size:12.5px;color:var(--silver);margin-top:2px;}
+.menu-item .mi-price{font-weight:800;color:var(--ice-pale);white-space:nowrap;flex:0 0 auto;}
+.menu-note{font-size:12px;color:var(--silver);margin-top:6px;font-style:italic;}
+.menu-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px;}
+
+/* ---------- events / games calendar ---------- */
+.event-list{display:grid;gap:14px;}
+.event-date-heading{
+  display:flex;align-items:center;gap:10px;margin:22px 0 4px;
+  font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--ice-pale);font-weight:800;
+}
+.event-date-heading:first-child{margin-top:0;}
+.event-date-heading::after{content:"";flex:1;height:1px;background:var(--panel-border);}
+.event-card{
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  padding:16px 20px;
+}
+.event-date{
+  min-width:64px;text-align:center;background:rgba(63,196,255,0.14);
+  border:1px solid var(--panel-border);border-radius:12px;padding:8px 4px;
+}
+.event-date .d{font-size:20px;font-weight:900;color:var(--white);}
+.event-date .m{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--ice-pale);}
+.event-info{flex:1;min-width:180px;}
+.event-info .league{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--neon);font-weight:800;}
+.event-info .opponent{font-size:16px;font-weight:800;margin:2px 0;}
+.event-info .time{font-size:12.5px;color:var(--silver);}
+.event-info .event-countdown{font-size:12px;font-weight:800;color:var(--neon2);margin-top:3px;}
+.event-card.featured{
+  position:relative;border-color:rgba(63,196,255,0.5);
+  background:linear-gradient(160deg, rgba(63,196,255,0.14), rgba(10,22,51,0.9));
+  box-shadow:0 0 26px rgba(63,196,255,0.25);
+}
+.event-featured-badge{
+  flex:1 0 100%;font-size:10.5px;font-weight:900;letter-spacing:1px;text-transform:uppercase;
+  color:var(--neon2);margin-bottom:2px;
+}
+.event-actions{display:flex;gap:8px;flex-wrap:wrap;}
+
+/* ---------- happy hour / brunch cards ---------- */
+.menu-hours-card{
+  background:rgba(63,196,255,0.07);border:1px solid var(--panel-border);border-radius:14px;
+  padding:16px 18px;margin-bottom:20px;
+}
+.menu-hours-card strong{display:block;font-size:15px;text-transform:uppercase;letter-spacing:0.5px;color:var(--ice);margin-bottom:6px;}
+.menu-hours-card p{margin:0 0 10px;font-size:13.5px;color:var(--silver);}
+.menu-hours-card .cta-row{justify-content:flex-start;}
+
+/* ---------- private events ---------- */
+.pe-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:26px;}
+.pe-chip{
+  text-align:center;padding:16px 8px;border-radius:14px;
+  background:rgba(255,255,255,0.05);border:1px solid var(--panel-border);
+  font-size:13px;font-weight:700;letter-spacing:0.3px;
+}
+/* Balanced 10-box grid — 5 across on large screens, 2 across on mobile,
+   every card the same size (no auto-fit, so a short last row never stretches
+   or leaves an uneven gap), centered with equal gutter spacing. */
+.pe-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:26px;
+  max-width:900px;margin-left:auto;margin-right:auto;
+}
+@media(max-width:760px){
+  .pe-grid{grid-template-columns:repeat(2,1fr);}
+}
+.pe-card{
+  text-align:center;padding:24px 12px;border-radius:16px;
+  background:linear-gradient(160deg, rgba(255,255,255,0.07), rgba(127,212,255,0.02));
+  border:1px solid var(--panel-border);backdrop-filter:blur(8px);
+  transition:transform .2s ease, border-color .2s ease;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:120px;
+}
+.pe-card:hover{transform:translateY(-3px);border-color:rgba(127,212,255,0.4);}
+.pe-card .ic{font-size:30px;margin-bottom:8px;}
+.pe-card h3{margin:0;font-size:12.5px;text-transform:uppercase;letter-spacing:0.5px;font-weight:800;}
+.pe-package{max-width:640px;margin:0 auto;text-align:center;padding:36px 30px;}
+.pe-package-tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:20px;}
+.pe-tag{
+  padding:8px 16px;border-radius:20px;background:rgba(255,255,255,0.05);
+  border:1px solid var(--panel-border);font-size:12.5px;font-weight:700;
+  transition:border-color .15s ease, background .15s ease;
+}
+.pe-tag:hover{border-color:var(--neon);background:rgba(63,196,255,0.1);}
+.pe-package-note{color:var(--silver);font-size:13.5px;margin:0 0 26px;padding-top:20px;border-top:1px solid var(--panel-border);}
+.pe-cta-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;}
+.pe-cta-row .btn{flex:1 1 170px;max-width:220px;justify-content:center;}
+@media(max-width:480px){.pe-cta-row .btn{flex:1 1 100%;max-width:none;}}
+
+/* ---------- gallery: Instagram-style 3-column grid ---------- */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.gg-item{
+  position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;cursor:pointer;
+  background:linear-gradient(160deg, rgba(255,255,255,0.06), rgba(10,22,51,0.9));
+  border:1px solid rgba(190,225,255,0.12);
+}
+.gg-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease;}
+.gg-item:hover img{transform:scale(1.07);}
+.gg-item .ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;}
+@media(min-width:700px){
+  .gallery-grid{grid-template-columns:repeat(4,1fr);gap:10px;}
+}
+
+/* ---------- gallery & videos: one flip album (legacy CSS, unused now) ---------- */
+.flip-album{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  max-width:520px;margin:0 auto;
+}
+.flip-stage{
+  position:relative;width:100%;max-width:400px;aspect-ratio:4/5;
+  perspective:1600px;
+}
+.flip-page{
+  position:absolute;inset:0;border-radius:18px;overflow:hidden;
+  border:1px solid var(--panel-border);cursor:pointer;
+  background:linear-gradient(150deg, rgba(127,212,255,0.16), rgba(10,22,51,0.9));
+  display:flex;align-items:center;justify-content:center;
+  backface-visibility:hidden;transform-style:preserve-3d;
+  transition:transform .55s cubic-bezier(.4,.15,.2,1), opacity .5s ease;
+  box-shadow:0 18px 40px rgba(0,0,0,0.45);
+}
+.flip-page img{width:100%;height:100%;object-fit:cover;display:block;}
+.flip-page .ic{font-size:44px;}
+.flip-page-video{flex-direction:column;gap:10px;background:linear-gradient(160deg, rgba(255,255,255,0.08), rgba(10,22,51,0.95));}
+.flip-page-video .ic{font-size:52px;color:var(--neon2);}
+.flip-video-badge{
+  position:absolute;top:14px;left:14px;padding:4px 12px;border-radius:20px;
+  background:rgba(5,11,26,0.7);border:1px solid var(--panel-border);
+  font-size:11px;letter-spacing:0.5px;text-transform:uppercase;font-weight:700;
+}
+.flip-video-label{font-size:13px;letter-spacing:0.5px;text-transform:uppercase;font-weight:700;color:var(--white);}
+.flip-nav{
+  flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--panel-border);
+  background:rgba(255,255,255,0.06);color:var(--white);font-size:16px;cursor:pointer;
+}
+.flip-nav:hover{background:var(--neon);color:#03182b;}
+.flip-counter{text-align:center;color:var(--silver);font-size:12.5px;margin-top:14px;letter-spacing:1px;}
+.gallery-note{
+  text-align:center;color:var(--silver);font-size:12.5px;margin-top:16px;
+  border-top:1px dashed var(--panel-border);padding-top:14px;
+}
+
+/* lightbox */
+.lightbox{
+  position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:200;
+  display:none;align-items:center;justify-content:center;padding:30px;
+}
+.lightbox.open{display:flex;}
+.lightbox-inner{max-width:520px;text-align:center;}
+.lightbox-inner .ic{font-size:64px;}
+.lightbox-close{
+  position:absolute;top:20px;right:24px;font-size:28px;background:none;border:none;color:#fff;cursor:pointer;
+}
+
+/* ---------- videos ---------- */
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;}
+.video-tile{
+  aspect-ratio:9/16;border-radius:16px;border:1px solid var(--panel-border);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(160deg, rgba(255,255,255,0.06), rgba(10,22,51,0.9));
+  text-decoration:none;color:var(--white);
+}
+.video-tile .play{font-size:40px;}
+
+/* ---------- loyalty ---------- */
+.loyalty-card{max-width:480px;margin:0 auto;text-align:center;}
+.loyalty-card .lp-eyebrow{font-size:12px;letter-spacing:3px;color:var(--ice-pale);text-transform:uppercase;}
+.loyalty-card h3{font-size:26px;margin:6px 0 4px;text-transform:uppercase;}
+.loyalty-card p.lp-sub{color:var(--silver);font-size:13.5px;margin-bottom:22px;}
+.stamp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px;}
+.stamp{
+  aspect-ratio:1;border-radius:12px;border:2px dashed rgba(127,212,255,0.4);
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+  background:rgba(255,255,255,0.03);transition:all .2s ease;
+}
+.stamp.filled{
+  border-style:solid;border-color:var(--neon);
+  background:radial-gradient(circle,rgba(127,212,255,0.5),rgba(63,196,255,0.15));
+  box-shadow:0 0 18px rgba(63,196,255,0.5);
+  animation:frostPop .4s ease;
+}
+@keyframes frostPop{
+  0%{transform:scale(0.7);opacity:0.3;}
+  60%{transform:scale(1.08);opacity:1;}
+  100%{transform:scale(1);}
+}
+.loyalty-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;}
+.loyalty-status{font-size:13px;color:var(--ice-pale);margin-top:6px;}
+.demo-badge{
+  display:inline-block;margin-top:14px;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;
+  color:#0a1633;background:var(--ice-pale);padding:4px 12px;border-radius:20px;font-weight:800;
+}
+.loyalty-form{display:flex;flex-direction:column;gap:10px;text-align:left;margin-bottom:6px;}
+.loyalty-form-inline{flex-direction:row;flex-wrap:wrap;}
+.loyalty-form-inline .loyalty-input{flex:1;min-width:150px;}
+.loyalty-input{
+  width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--panel-border);
+  background:rgba(255,255,255,0.04);color:var(--white);font-size:14px;font-family:inherit;
+}
+.loyalty-input::placeholder{color:var(--silver);}
+.loyalty-check{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--silver);}
+.loyalty-check input{width:16px;height:16px;}
+.loyalty-msg{font-size:12.5px;color:var(--ice-pale);min-height:16px;margin-top:6px;}
+.loyalty-msg.err{color:#ff8f8f;}
+.loyalty-msg.ok{color:#8fffc1;}
+.member-dash-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;
+  margin-top:20px;text-align:left;
+}
+.member-dash-item{
+  padding:12px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid var(--panel-border);
+}
+.member-dash-item .md-label{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--silver);margin-bottom:4px;}
+.member-dash-item .md-value{font-size:14.5px;font-weight:700;color:var(--white);}
+.member-dash-item.md-highlight{
+  grid-column:1 / -1;border-color:var(--neon);background:rgba(63,196,255,0.14);
+  box-shadow:0 0 18px rgba(63,196,255,0.35);
+}
+.member-dash-item.md-highlight .md-value{color:var(--neon2);}
+
+.loyalty-field-label{font-size:11.5px;letter-spacing:0.5px;text-transform:uppercase;color:var(--ice-pale);margin:-2px 0 -4px 2px;}
+.btn[disabled]{opacity:0.6;cursor:not-allowed;transform:none !important;}
+.lp-returning{font-size:12.5px;color:var(--silver);margin-top:4px;}
+.lp-returning a{color:var(--neon);text-decoration:none;}
+.lp-returning a:hover{text-decoration:underline;}
+
+/* ---------- daily check-in celebration overlay ---------- */
+.visit-frozen-overlay{
+  position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:300;
+  display:none;flex-direction:column;align-items:center;gap:4px;pointer-events:none;text-align:center;
+}
+.visit-frozen-overlay.show{display:flex;animation:vfoFadeInOut 1.75s ease forwards;}
+.vfo-cube{font-size:60px;animation:vfoDrop .6s cubic-bezier(.3,.6,.3,1.3) forwards;filter:drop-shadow(0 0 20px rgba(127,212,255,0.8));}
+.vfo-text{font-size:20px;font-weight:900;color:var(--white);text-shadow:0 0 16px rgba(127,212,255,0.7);opacity:0;animation:vfoTextIn .4s ease .5s forwards;}
+.vfo-points{font-size:15px;font-weight:800;color:var(--ice-pale);opacity:0;animation:vfoTextIn .4s ease .65s forwards;}
+@keyframes vfoDrop{
+  0%{transform:translateY(-160px) scale(0.7);opacity:0;}
+  60%{transform:translateY(6px) scale(1.05);opacity:1;}
+  80%{transform:translateY(-4px) scale(0.98);}
+  100%{transform:translateY(0) scale(1);opacity:1;}
+}
+@keyframes vfoTextIn{
+  0%{opacity:0;transform:translateY(6px);}
+  100%{opacity:1;transform:translateY(0);}
+}
+@keyframes vfoFadeInOut{
+  0%{opacity:0;} 8%{opacity:1;} 82%{opacity:1;} 100%{opacity:0;}
+}
+
+/* ---------- rank-up toast (normal tier increase) ---------- */
+.rankup-toast{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-140%);z-index:310;
+  display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:16px;
+  background:linear-gradient(160deg, rgba(30,63,196,0.85), rgba(6,14,34,0.92));
+  border:1px solid rgba(190,225,255,0.4);box-shadow:0 12px 30px rgba(2,6,18,0.5);
+  transition:transform .5s cubic-bezier(.3,.8,.3,1.2);pointer-events:none;
+}
+.rankup-toast.show{transform:translateX(-50%) translateY(0);}
+.rut-icon{font-size:28px;}
+.rut-title{font-size:13px;font-weight:900;color:var(--white);letter-spacing:0.5px;}
+.rut-sub{font-size:11.5px;color:var(--ice-pale);}
+
+/* ---------- Glacier Legend full-screen celebration ---------- */
+.legend-celebration{
+  position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;
+  text-align:center;overflow:hidden;
+}
+.legend-celebration.show{display:flex;}
+.legend-celebration .lc-photo{
+  position:absolute;inset:-6%;background-image:url('assets/hero-icy-skyline.jpg');
+  background-size:cover;background-position:center 32%;filter:saturate(1.4) contrast(1.15) brightness(1.05);
+  animation:heroKenBurns 20s ease-in-out infinite alternate;
+}
+.legend-celebration .lc-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(3,10,28,0.55) 0%, rgba(4,12,34,0.35) 45%, rgba(3,10,28,0.75) 100%);
+}
+.legend-celebration .lc-content{position:relative;z-index:1;max-width:420px;padding:0 24px;}
+.lc-crown{font-size:52px;animation:cubePop .6s ease;}
+.lc-title{
+  font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(26px,7vw,40px);letter-spacing:2px;
+  color:var(--white);text-shadow:0 0 30px rgba(190,225,255,0.7);margin:10px 0 12px;
+}
+.lc-sub{font-size:14px;color:var(--ice-pale);margin-bottom:24px;line-height:1.5;}
+
+/* ---------- digital Glacier membership card (Apple-Wallet-style) ---------- */
+.glacier-member-card{
+  position:relative;overflow:hidden;border-radius:20px;padding:22px 22px 20px;margin-bottom:20px;
+  background:
+    radial-gradient(circle at 85% -10%, rgba(190,220,255,0.22), transparent 55%),
+    linear-gradient(155deg, rgba(30,63,196,0.55) 0%, rgba(12,31,92,0.9) 55%, rgba(3,10,28,0.96) 100%);
+  border:1px solid rgba(210,225,245,0.35);
+  box-shadow:0 14px 40px rgba(2,6,18,0.5), inset 0 1px 0 rgba(255,255,255,0.18);
+  backdrop-filter:blur(6px);
+}
+.gmc-shimmer{
+  position:absolute;top:0;bottom:0;left:-40%;width:35%;pointer-events:none;
+  background:linear-gradient(100deg, transparent 0%, rgba(255,255,255,0.14) 45%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0.14) 55%, transparent 100%);
+  animation:heroShimmerCycle 9s ease-in-out infinite;
+}
+.gmc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1;}
+.gmc-brand{font-size:11px;font-weight:900;letter-spacing:2px;color:var(--ice-pale);}
+.gmc-rank{
+  font-size:10.5px;font-weight:800;letter-spacing:0.5px;text-transform:uppercase;
+  padding:4px 10px;border-radius:20px;color:#eef4fb;
+  border:1px solid rgba(211,221,239,0.5);background:rgba(211,221,239,0.12);
+}
+.gmc-name{position:relative;z-index:1;font-size:22px;font-weight:800;color:var(--white);margin-top:14px;}
+.gmc-since{position:relative;z-index:1;font-size:11px;color:var(--silver);letter-spacing:0.5px;margin-top:2px;}
+.gmc-stats{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:14px 22px;margin-top:18px;}
+.gmc-stat-label{font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--silver);margin-bottom:3px;}
+.gmc-stat-value{font-size:19px;font-weight:900;color:var(--white);text-shadow:0 0 12px rgba(127,212,255,0.4);}
+.gmc-qr{
+  position:absolute;bottom:16px;right:18px;z-index:1;font-size:34px;line-height:1;color:rgba(230,240,250,0.55);
+  letter-spacing:-2px;
+}
+
+/* ---------- membership card evolution — the card itself grows more
+   premium as a guest's rank climbs, each tier layering on top of the
+   last (pure CSS, driven by a real rank-N class set from computeRank()) ---------- */
+.gmc-evolution-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:20px;}
+/* tier 1 — Ice Explorer: faint crystalline corner shards appear */
+.glacier-member-card.rank-1 .gmc-evolution-fx::before,
+.glacier-member-card.rank-2 .gmc-evolution-fx::before,
+.glacier-member-card.rank-3 .gmc-evolution-fx::before,
+.glacier-member-card.rank-4 .gmc-evolution-fx::before,
+.glacier-member-card.rank-5 .gmc-evolution-fx::before{
+  content:'';position:absolute;top:-14px;right:-14px;width:70px;height:70px;opacity:0.5;
+  background:linear-gradient(135deg, rgba(255,255,255,0.55), rgba(127,212,255,0.06) 60%, transparent 100%);
+  clip-path:polygon(100% 0, 100% 70%, 45% 100%, 60% 45%, 20% 0);
+}
+/* tier 2 — Ice Climber: silver edge */
+.glacier-member-card.rank-2,
+.glacier-member-card.rank-3,
+.glacier-member-card.rank-4,
+.glacier-member-card.rank-5{
+  border-color:rgba(211,221,239,0.6);
+}
+/* tier 3 — Blizzard Elite: blue glow border */
+.glacier-member-card.rank-3,
+.glacier-member-card.rank-4,
+.glacier-member-card.rank-5{
+  box-shadow:0 14px 40px rgba(2,6,18,0.5), inset 0 1px 0 rgba(255,255,255,0.18), 0 0 26px rgba(63,196,255,0.4);
+}
+/* tier 4 — Diamond Glacier: faceted sparkle overlay */
+.glacier-member-card.rank-4 .gmc-evolution-fx::after,
+.glacier-member-card.rank-5 .gmc-evolution-fx::after{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.25), transparent 6%),
+    radial-gradient(circle at 70% 20%, rgba(255,255,255,0.3), transparent 5%),
+    radial-gradient(circle at 40% 70%, rgba(255,255,255,0.22), transparent 5%),
+    radial-gradient(circle at 85% 65%, rgba(255,255,255,0.28), transparent 6%);
+  animation:diamondTwinkle 3.5s ease-in-out infinite;
+}
+@keyframes diamondTwinkle{
+  0%,100%{opacity:0.5;} 50%{opacity:1;}
+}
+/* tier 5 — Glacier Legend: Northern Lights aurora sweep across the card */
+.glacier-member-card.rank-5{
+  border-color:rgba(220,235,255,0.75);
+}
+.glacier-member-card.rank-5 .gmc-shimmer{
+  background:linear-gradient(100deg, transparent 0%, rgba(120,220,255,0.22) 35%, rgba(200,140,255,0.2) 50%, rgba(120,220,255,0.22) 65%, transparent 100%);
+  width:60%;animation-duration:6s;
+}
+
+/* ---------- reward unlocked banner (appears once all 8 cubes are frozen) ---------- */
+.reward-unlocked-banner{
+  margin-top:14px;padding:14px 16px;border-radius:14px;text-align:center;position:relative;z-index:1;
+  background:linear-gradient(135deg, rgba(127,212,255,0.22), rgba(63,196,255,0.08));
+  border:1px solid rgba(127,212,255,0.5);
+  animation:rewardPulse 2.2s ease-in-out infinite;
+}
+.rub-title{font-size:16px;font-weight:900;color:var(--white);letter-spacing:0.5px;}
+.rub-sub{font-size:12px;color:var(--ice-pale);margin-top:3px;}
+@keyframes rewardPulse{
+  0%,100%{box-shadow:0 0 20px rgba(93,241,255,0.25);}
+  50%{box-shadow:0 0 38px rgba(93,241,255,0.55);}
+}
+
+/* ---------- ice cube loyalty card ---------- */
+.ice-cube-card{
+  padding:28px 16px 22px;border-radius:18px;margin-bottom:24px;
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(127,212,255,0.20), transparent 55%),
+    linear-gradient(165deg, rgba(30,63,196,0.55) 0%, rgba(12,31,92,0.92) 50%, rgba(3,10,28,0.97) 100%);
+  border:1px solid rgba(190,225,255,0.2);transition:box-shadow .4s ease, border-color .4s ease;
+}
+.ice-cube-card.glowing{
+  border-color:var(--neon2);
+  box-shadow:0 0 40px rgba(93,241,255,0.55), inset 0 0 30px rgba(93,241,255,0.15);
+  animation:cubeCardGlow 1.6s ease-in-out infinite;
+}
+@keyframes cubeCardGlow{
+  0%,100%{box-shadow:0 0 30px rgba(93,241,255,0.4), inset 0 0 20px rgba(93,241,255,0.1);}
+  50%{box-shadow:0 0 55px rgba(93,241,255,0.75), inset 0 0 35px rgba(93,241,255,0.25);}
+}
+
+/* decorative crystalline ice-shard accents in each corner — pure CSS
+   clip-path polygons + a frosted gradient fill, echoing the branded
+   loyalty-card artwork without using any image file */
+.icc-shard{position:absolute;pointer-events:none;z-index:0;opacity:0.5;
+  background:linear-gradient(135deg, rgba(255,255,255,0.55), rgba(127,212,255,0.08) 60%, transparent 100%);
+  filter:blur(0.2px);
+}
+.icc-shard-tl{top:-18px;left:-18px;width:90px;height:90px;
+  clip-path:polygon(0 0, 100% 0, 35% 55%, 55% 100%, 0 65%);}
+.icc-shard-tr{top:-20px;right:-16px;width:100px;height:80px;
+  clip-path:polygon(100% 0, 100% 70%, 45% 100%, 60% 45%, 20% 0);transform:scaleX(-1);}
+.icc-shard-bl{bottom:-20px;left:-16px;width:80px;height:90px;
+  clip-path:polygon(0 100%, 0 20%, 55% 0, 40% 55%, 100% 100%);transform:scaleY(-1);}
+.icc-shard-br{bottom:-18px;right:-18px;width:90px;height:90px;
+  clip-path:polygon(100% 100%, 100% 0, 60% 45%, 45% 5%, 0 40%);transform:scale(-1,-1) rotate(10deg);}
+
+.icc-header{position:relative;z-index:1;text-align:center;margin-bottom:16px;}
+.icc-script{
+  font-family:'Dancing Script',cursive;font-weight:700;
+  font-size:clamp(30px,7vw,42px);line-height:1;color:var(--white);
+  text-shadow:0 0 14px rgba(127,212,255,0.75), 0 0 30px rgba(93,241,255,0.4);
+  margin-bottom:6px;
+}
+.icc-visits-title{
+  font-family:'Playfair Display',Georgia,serif;font-weight:800;
+  font-size:clamp(15px,3.6vw,20px);letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--white);margin-bottom:6px;
+}
+.icc-reward-sub{
+  font-family:'Playfair Display',Georgia,serif;font-weight:700;
+  font-size:clamp(10.5px,2.4vw,13px);letter-spacing:0.6px;text-transform:uppercase;
+  color:var(--ice-pale);max-width:420px;margin:0 auto;line-height:1.5;
+}
+.ice-cube-grid{position:relative;z-index:1;}
+.ice-cube-caption{position:relative;z-index:1;}
+.ice-cube-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
+.ice-cube{
+  aspect-ratio:1;border-radius:14px;position:relative;overflow:hidden;
+  border:1.5px solid rgba(160,210,255,0.4);
+  /* glossy 3D-ish ice block: bright top-left highlight facet, darker
+     bottom-right facet for depth, cracked-glass texture lines, and a
+     drop shadow beneath so each cube reads as a raised block — pure
+     CSS, no image assets */
+  background:
+    radial-gradient(circle at 26% 18%, rgba(255,255,255,0.55) 0%, transparent 38%),
+    radial-gradient(circle at 78% 82%, rgba(4,12,34,0.4) 0%, transparent 50%),
+    repeating-linear-gradient(115deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 9px),
+    repeating-linear-gradient(25deg, rgba(150,215,255,0.09) 0px, rgba(150,215,255,0.09) 1px, transparent 1px, transparent 13px),
+    linear-gradient(160deg, rgba(160,215,255,0.20), rgba(9,20,50,0.5));
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,0.4),
+    inset 0 -6px 10px rgba(3,10,28,0.35),
+    0 6px 14px rgba(2,6,18,0.45);
+  transition:all .3s ease;
+}
+.ice-cube::before{
+  /* centered lock glyph for a not-yet-earned visit — swaps to a
+     snowflake once frozen (below) */
+  content:'🔒';
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:clamp(13px,4.2vw,19px);
+  opacity:0.5;filter:grayscale(0.4) brightness(0.85);
+  transition:all .3s ease;
+}
+.ice-cube::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg, rgba(255,255,255,0.45) 0%, transparent 40%);
+  opacity:0.45;transition:opacity .3s ease;pointer-events:none;
+}
+.ice-cube.frozen{
+  border-color:var(--neon);
+  background:
+    radial-gradient(circle at 26% 18%, rgba(255,255,255,0.75) 0%, transparent 45%),
+    radial-gradient(circle at 78% 82%, rgba(4,12,34,0.3) 0%, transparent 50%),
+    repeating-linear-gradient(115deg, rgba(255,255,255,0.14) 0px, rgba(255,255,255,0.14) 1px, transparent 1px, transparent 9px),
+    repeating-linear-gradient(25deg, rgba(255,255,255,0.1) 0px, rgba(255,255,255,0.1) 1px, transparent 1px, transparent 13px),
+    linear-gradient(160deg, rgba(127,212,255,0.7), rgba(63,196,255,0.35));
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,0.55),
+    inset 0 -5px 9px rgba(3,10,28,0.3),
+    0 0 18px rgba(63,196,255,0.6), 0 6px 14px rgba(2,6,18,0.4);
+}
+.ice-cube.frozen.just-frozen{animation:cubeFreeze .85s cubic-bezier(.3,.4,.25,1);}
+.ice-cube.frozen::before{
+  content:'❄️';
+  opacity:1;filter:none;
+  text-shadow:0 0 8px rgba(255,255,255,0.9), 0 0 14px rgba(93,241,255,0.6);
+  animation:cubePop .4s ease;
+}
+.ice-cube.frozen::after{opacity:0.85;}
+.ice-cube.bursting{overflow:visible;}
+.ice-cube.just-frozen.frozen::after{animation:cubeFlash .7s ease;}
+.cube-burst-flake{
+  position:absolute;top:50%;left:50%;font-size:12px;color:#eaf6ff;
+  pointer-events:none;z-index:5;
+  transform:translate(-50%,-50%) rotate(var(--ang)) translateY(0) scale(0.6);
+  animation:cubeBurstOut .6s ease-out forwards;
+  text-shadow:0 0 6px rgba(190,235,255,0.9);
+}
+@keyframes cubeBurstOut{
+  0%{opacity:1;transform:translate(-50%,-50%) rotate(var(--ang)) translateY(0) scale(0.6);}
+  100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--ang)) translateY(-28px) scale(1.15);}
+}
+@keyframes cubeFlash{
+  0%{opacity:0.85;background:linear-gradient(135deg, rgba(255,255,255,0.45) 0%, transparent 40%);}
+  35%{opacity:1;background:rgba(255,255,255,0.95);}
+  100%{opacity:0.85;background:linear-gradient(135deg, rgba(255,255,255,0.45) 0%, transparent 40%);}
+}
+/* under-one-second unlock sequence: quick shake (frost cracking loose),
+   a bright glow surge, then settle — replaces the old simple pop-in */
+@keyframes cubeFreeze{
+  0%{transform:scale(0.9) rotate(0deg);opacity:0.35;filter:brightness(1) saturate(1);}
+  8%{transform:scale(0.93) rotate(-7deg);}
+  18%{transform:scale(0.94) rotate(6deg);}
+  28%{transform:scale(0.96) rotate(-5deg);}
+  38%{transform:scale(0.98) rotate(3deg);}
+  48%{transform:scale(1.08) rotate(-1deg);opacity:1;filter:brightness(1.9) saturate(1.3);}
+  65%{transform:scale(1.14) rotate(0.5deg);filter:brightness(2.1) saturate(1.4);}
+  82%{transform:scale(0.98) rotate(0deg);filter:brightness(1.15) saturate(1.05);}
+  100%{transform:scale(1) rotate(0deg);filter:brightness(1) saturate(1);}
+}
+@keyframes cubePop{
+  0%{transform:scale(0.3) rotate(-25deg);opacity:0;}
+  55%{transform:scale(1.3) rotate(8deg);}
+  75%{transform:scale(0.92) rotate(-3deg);}
+  100%{transform:scale(1) rotate(0deg);opacity:1;}
+}
+@media(max-width:420px){
+  .ice-cube-grid{gap:7px;}
+  .ice-cube{border-radius:9px;}
+  .ice-cube::before{font-size:14px;}
+}
+.ice-cube-caption{font-size:12.5px;color:var(--ice-pale);text-align:center;}
+
+/* ---------- confetti ---------- */
+.confetti-piece{
+  position:fixed;top:-10px;width:8px;height:14px;z-index:200;pointer-events:none;
+  animation-name:confettiFall;animation-timing-function:linear;animation-fill-mode:forwards;
+  border-radius:2px;
+}
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1;}
+  100%{transform:translateY(100vh) rotate(540deg);opacity:0.3;}
+}
+
+/* ---------- points progress ---------- */
+.points-progress{margin-bottom:20px;text-align:left;}
+.points-progress-top{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:7px;}
+.points-progress-top span:first-child{font-weight:800;color:var(--white);}
+.points-progress-top span:last-child{color:var(--ice-pale);}
+.points-bar-track{
+  height:12px;border-radius:6px;overflow:visible;border:1px solid var(--panel-border);
+  background:
+    repeating-linear-gradient(115deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 6px),
+    rgba(255,255,255,0.06);
+}
+.points-bar-fill{
+  height:100%;border-radius:6px;position:relative;overflow:hidden;
+  background:linear-gradient(90deg, var(--royal), var(--ice) 70%, var(--neon2));
+  box-shadow:0 0 12px rgba(63,196,255,0.6);
+  transition:width .8s cubic-bezier(.3,.9,.3,1);
+}
+.points-bar-fill::before{
+  /* icy crack texture inside the frozen portion of the bar */
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(115deg, rgba(255,255,255,0.16) 0px, rgba(255,255,255,0.16) 1px, transparent 1px, transparent 7px);
+  opacity:0.6;
+}
+.points-bar-fill::after{
+  /* bright "freezing" leading edge that travels with the fill */
+  content:'';position:absolute;top:-2px;bottom:-2px;right:-3px;width:10px;border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,0.95), rgba(190,235,255,0.5) 60%, transparent 75%);
+  filter:blur(1px);
+  animation:barEdgeGlow 1.8s ease-in-out infinite;
+}
+@keyframes barEdgeGlow{
+  0%,100%{opacity:0.7;transform:scale(1);}
+  50%{opacity:1;transform:scale(1.25);}
+}
+
+/* ---------- reward tiers ---------- */
+.reward-tier-list{display:flex;flex-direction:column;gap:8px;text-align:left;margin-bottom:20px;}
+.reward-tier{
+  display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;
+  background:rgba(255,255,255,0.03);border:1px solid var(--panel-border);opacity:0.55;
+}
+.reward-tier.unlocked{opacity:1;border-color:rgba(63,196,255,0.4);background:rgba(63,196,255,0.07);}
+.reward-tier .rt-icon{font-size:22px;flex:0 0 auto;}
+.reward-tier .rt-info{flex:1;min-width:0;}
+.reward-tier .rt-label{font-size:13.5px;font-weight:700;color:var(--white);}
+.reward-tier .rt-points{font-size:11px;color:var(--silver);}
+.reward-tier .rt-locked{font-size:15px;opacity:0.6;}
+.reward-tier .rt-redeem-btn{padding:9px 16px;font-size:11.5px;}
+
+/* ---------- birthday special reward (below the points tiers, above the
+   daily code section) — styled distinctly from the points-based rewards:
+   icy-silver metallic tone + a slow diagonal shimmer sweep, pure CSS. ---------- */
+.birthday-reward-card{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;
+  position:relative;overflow:hidden;margin-top:2px;
+  border:1px solid rgba(205,220,232,0.35);
+  background:linear-gradient(135deg, rgba(215,228,238,0.14), rgba(150,168,185,0.06));
+}
+.birthday-reward-card::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.35) 48%, transparent 72%);
+  background-size:250% 100%;background-position:150% 0;
+  animation:birthdayShimmer 5.5s ease-in-out infinite;opacity:0.5;
+}
+@keyframes birthdayShimmer{
+  0%{background-position:150% 0;} 100%{background-position:-150% 0;}
+}
+.birthday-reward-card .rt-icon,
+.birthday-reward-card .rt-info,
+.birthday-reward-card .rt-locked{position:relative;z-index:1;}
+.birthday-reward-card .rt-icon{font-size:22px;flex:0 0 auto;}
+.birthday-reward-card .rt-info{flex:1;min-width:0;}
+.birthday-reward-card .rt-badge{
+  display:inline-block;font-size:9px;letter-spacing:1px;text-transform:uppercase;font-weight:800;
+  color:#0a1633;background:linear-gradient(180deg,#f5faff,#c7d6e4);
+  padding:2px 8px;border-radius:20px;margin-bottom:3px;
+}
+.birthday-reward-card .rt-label{font-size:13.5px;font-weight:700;color:var(--white);}
+.birthday-reward-card .rt-points{font-size:13px;font-weight:900;letter-spacing:1px;color:#eef4fb;text-shadow:0 0 10px rgba(230,240,250,0.7);}
+.birthday-reward-card .rt-status{font-size:11px;color:var(--ice-pale);margin-top:2px;}
+.birthday-reward-card .rt-locked{font-size:15px;opacity:0.6;}
+.birthday-reward-card.active{
+  border-color:rgba(232,242,251,0.75);
+  background:linear-gradient(135deg, rgba(232,242,251,0.24), rgba(185,205,220,0.1));
+  box-shadow:0 0 20px rgba(222,236,248,0.4), inset 0 0 14px rgba(255,255,255,0.18);
+}
+.birthday-reward-card.active::before{opacity:0.9;}
+.birthday-reward-card.missing{
+  font-size:12.5px;color:var(--silver);opacity:0.75;background:rgba(255,255,255,0.02);
+}
+.birthday-reward-card.missing::before{display:none;}
+
+/* ---------- redemption code display ---------- */
+.redeem-code-display{margin:16px 0;}
+.redeem-code-box{
+  padding:20px;border-radius:16px;text-align:center;
+  background:radial-gradient(circle at 50% 0%, rgba(127,212,255,0.15), rgba(10,22,51,0.6));
+  border:1px solid var(--neon);
+}
+.redeem-code-box .rc-label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--ice-pale);margin-bottom:10px;}
+.redeem-code-box .rc-qr{border-radius:10px;margin-bottom:10px;background:#fff;padding:6px;}
+.redeem-code-box .rc-code{font-size:24px;font-weight:900;letter-spacing:4px;color:var(--white);}
+.redeem-code-box .rc-reward{font-size:12.5px;color:var(--ice-pale);margin-top:4px;}
+
+/* ---------- daily code card ---------- */
+.daily-code-card{
+  padding:18px;border-radius:14px;margin-bottom:18px;
+  background:rgba(255,255,255,0.03);border:1px solid var(--panel-border);text-align:center;
+}
+
+/* ---------- about ---------- */
+.about-text{max-width:680px;margin:0 auto;text-align:center;color:var(--ice-pale);font-size:15.5px;line-height:1.8;}
+.about-chip-row{
+  display:flex;flex-wrap:nowrap;gap:clamp(4px,1.2vw,10px);justify-content:center;margin-top:22px;
+  overflow-x:auto;padding-bottom:4px;scrollbar-width:none;
+}
+.about-chip-row::-webkit-scrollbar{display:none;}
+.about-chip{
+  flex:0 0 auto;white-space:nowrap;
+  padding:clamp(5px,1vw,8px) clamp(8px,2vw,16px);border-radius:20px;background:rgba(255,255,255,0.05);
+  border:1px solid var(--panel-border);font-size:clamp(8.5px,1.6vw,12px);letter-spacing:0.3px;text-transform:uppercase;
+}
+
+/* ---------- find us (large heading above contact) ---------- */
+.find-us-title{
+  text-align:center;font-family:'Orbitron',-apple-system,'Segoe UI',Arial,sans-serif;
+  font-size:clamp(34px,7vw,64px);font-weight:900;text-transform:uppercase;letter-spacing:2px;
+  background:linear-gradient(180deg,#ffffff 0%,var(--ice) 60%,#1c5f8a 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 4px 30px rgba(63,196,255,0.35);margin-bottom:2px;
+}
+
+/* ---------- contact ---------- */
+.contact-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin-bottom:22px;}
+.contact-action-btn{
+  display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 8px;
+  border-radius:18px;text-decoration:none;color:var(--white);font-size:11.5px;font-weight:800;
+  letter-spacing:0.3px;text-transform:uppercase;text-align:center;
+  background:linear-gradient(160deg, rgba(255,255,255,0.08), rgba(127,212,255,0.02));
+  border:1px solid var(--panel-border);backdrop-filter:blur(8px);
+  transition:transform .2s ease, border-color .2s ease;
+}
+.contact-action-btn:hover{transform:translateY(-2px);border-color:rgba(127,212,255,0.4);}
+.contact-action-btn .ic{font-size:26px;}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:20px;}
+@media(min-width:720px){.contact-grid{grid-template-columns:1fr 1fr;}}
+.contact-info p{margin:0 0 12px;font-size:14.5px;color:var(--ice-pale);}
+.contact-info strong{color:var(--white);}
+.map-embed{border-radius:var(--radius);overflow:hidden;border:1px solid var(--panel-border);min-height:280px;}
+.map-embed iframe{width:100%;height:100%;min-height:280px;border:0;display:block;}
+.social-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;}
+.social-icon{
+  width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,0.06);border:1px solid var(--panel-border);font-size:19px;text-decoration:none;
+  color:var(--white);
+}
+.social-icon svg{width:20px;height:20px;display:block;fill:currentColor;}
+.social-icon:hover{background:var(--neon);color:#03182b;}
+
+/* ---------- footer ---------- */
+footer{
+  text-align:center;padding:50px 20px 130px;background:rgba(0,0,0,0.3);
+  border-top:1px solid var(--panel-border);
+}
+footer .f-logo{margin-bottom:14px;}
+footer .f-logo .logo-text{font-size:30px;}
+footer p{color:var(--silver);font-size:12.5px;margin:4px 0;}
+footer .f-links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:16px 0;font-size:12.5px;}
+footer .f-links a{text-decoration:none;color:var(--ice-pale);}
+.f-social{margin:20px 0;}
+.f-social-label{
+  letter-spacing:3px;font-size:11px;text-transform:uppercase;color:var(--ice);
+  font-weight:700;margin-bottom:12px;
+}
+.f-social .social-row{justify-content:center;margin-top:0;}
+
+/* ---------- app bottom nav (frosted glass) ---------- */
+.fab-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:100;
+  display:flex;gap:4px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(0deg, rgba(6,14,34,0.75), rgba(20,45,110,0.4));
+  backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);
+  border-top:1px solid rgba(190,225,255,0.22);
+  box-shadow:0 -1px 0 rgba(255,255,255,0.1) inset, 0 -8px 30px rgba(3,10,28,0.35);
+}
+.fab-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:8px 3px;border-radius:12px;text-decoration:none;color:var(--silver);
+  font-size:9.5px;letter-spacing:0.2px;text-transform:uppercase;font-weight:700;
+  background:transparent;transition:background .2s ease, color .2s ease;
+}
+.fab-btn.primary{background:linear-gradient(180deg,var(--ice),var(--neon));color:#03182b;}
+.fab-btn.active{background:rgba(63,196,255,0.18);color:var(--white);box-shadow:inset 0 0 0 1px rgba(127,212,255,0.4);}
+.fab-btn .ic{font-size:18px;}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom));}
+.pwa-install{
+  display:none;position:fixed;top:14px;right:14px;z-index:150;
+  align-items:center;gap:6px;padding:10px 16px;border-radius:30px;border:1px solid var(--panel-border);
+  background:rgba(5,11,26,0.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:var(--white);font-size:12px;font-weight:700;letter-spacing:0.3px;cursor:pointer;
+  box-shadow:0 8px 24px rgba(0,0,0,0.35);
+}
+
+@media(min-width:900px){
+  .fab-bar{display:none;}
+  body{padding-bottom:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= FLASHING TOP BANNER ================= -->
+<div class="flash-banner" id="flash-banner">Now Open — Reserve Your Table Today</div>
+
+<a class="member-chip" id="member-chip" href="#loyalty" style="display:none;">
+  <span class="mc-icon" id="mc-rank">❄️</span>
+  <span class="mc-text">Hello, <span id="mc-name">Guest</span><span class="mc-sep">•</span><span id="mc-points">0 Points</span></span>
+</a>
+
+<canvas id="snow"></canvas>
+
+<div class="visit-frozen-overlay" id="visit-frozen-overlay">
+  <div class="vfo-cube">🧊</div>
+  <div class="vfo-text">Visit Frozen</div>
+  <div class="vfo-points">+100 Glacier Points</div>
+</div>
+
+<div class="rankup-toast" id="rankup-toast">
+  <div class="rut-icon" id="rankup-toast-icon">🧊</div>
+  <div class="rut-text">
+    <div class="rut-title">Rank Up!</div>
+    <div class="rut-sub" id="rankup-toast-sub">You've reached Ice Explorer</div>
+  </div>
+</div>
+
+<div class="legend-celebration" id="legend-celebration">
+  <div class="lc-photo"></div>
+  <div class="lc-overlay"></div>
+  <div class="lc-content">
+    <div class="lc-crown">👑</div>
+    <div class="lc-title">GLACIER LEGEND</div>
+    <div class="lc-sub">You've reached the summit. Welcome to the top of Glacier Club.</div>
+    <button class="btn btn-solid btn-sm" id="legend-celebration-close" type="button">Continue</button>
+  </div>
+</div>
+
+<!-- ================= LIVE AT GLACIER BANNER ================= -->
+<div class="live-banner" id="live-banner">
+  <span class="live-dot"></span>
+  <span id="live-banner-text">Welcome to the New Ice Age</span>
+</div>
+
+<!-- ================= STICKY ICON NAV ================= -->
+<nav class="icon-nav">
+  <div class="icon-nav-inner">
+    <a href="#menu"><span class="ic">🍽</span>Menu</a>
+    <a id="nav-book" href="#" target="_blank" rel="noopener"><span class="ic">📅</span>Book</a>
+    <a href="#loyalty"><span class="ic">❄️</span>Vault</a>
+    <a href="#events"><span class="ic">🏟</span>Games</a>
+    <a href="#gallery"><span class="ic">📸</span>Gallery</a>
+    <a href="#private-events"><span class="ic">🎉</span>Events</a>
+    <a href="#about"><span class="ic">🧊</span>About</a>
+    <a href="#contact"><span class="ic">📍</span>Contact</a>
+    <a href="#social"><span class="ic">📲</span>Social</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="home">
+  <div class="hero-bg" id="hero-bg">
+    <div class="hero-photo"></div>
+    <div class="hero-duotone"></div>
+    <div class="hero-skyglow"></div>
+    <div class="hero-shimmer-sweep"></div>
+    <div class="hero-aurora a1"></div>
+    <div class="hero-aurora a2"></div>
+    <div class="hero-aurora a3"></div>
+    <div class="hero-fog f1"></div>
+    <div class="hero-fog f2"></div>
+    <svg class="hero-glacier-svg" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="iceGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#bfe9ff" stop-opacity="0.5"/>
+          <stop offset="100%" stop-color="#081226" stop-opacity="0.92"/>
+        </linearGradient>
+        <linearGradient id="shimmerGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#ffffff" stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        </linearGradient>
+        <clipPath id="iceClip">
+          <polygon points="0,320 0,190 110,95 230,160 350,55 470,150 610,35 750,140 890,70 1030,155 1140,100 1200,190 1200,320"/>
+        </clipPath>
+      </defs>
+      <polygon points="0,320 0,190 110,95 230,160 350,55 470,150 610,35 750,140 890,70 1030,155 1140,100 1200,190 1200,320" fill="url(#iceGrad)"/>
+      <rect class="ice-shimmer-rect" x="-450" y="0" width="450" height="320" fill="url(#shimmerGrad)" clip-path="url(#iceClip)"/>
+    </svg>
+    <canvas class="hero-particles" id="hero-particles"></canvas>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="logo-slot">
+      <img class="logo-white-target" alt="Glacier Ice Bar & Kitchen">
+      <div class="logo-text">Glacier</div>
+    </div>
+    <h1 class="headline">Welcome to the New Ice Age</h1>
+    <p class="subhead">Atlanta's Luxury Sports Theatre</p>
+    <div class="cta-row">
+      <a class="btn btn-solid" id="cta-menu" href="#menu">🍽 View Menu</a>
+      <a class="btn btn-outline" id="cta-reserve" href="#" target="_blank" rel="noopener">📅 Reserve a Table</a>
+      <a class="btn btn-ghost" id="cta-directions" href="#" target="_blank" rel="noopener">📍 Directions</a>
+      <a class="btn btn-ghost" id="cta-call" href="#">📞 Call Now</a>
+      <a class="btn btn-ghost" id="cta-order" href="#" target="_blank" rel="noopener">🛵 Order Online</a>
+      <a class="btn btn-ghost" href="#private-events">🎉 Private Events</a>
+    </div>
+    <div class="value-bar">
+      <div class="value-item"><span class="ic">📺</span>360° Screens</div>
+      <div class="value-item"><span class="ic">🍸</span>Craft Cocktails</div>
+      <div class="value-item"><span class="ic">🍔</span>Scratch Kitchen</div>
+      <div class="value-item"><span class="ic">❄️</span>Guest Rewards</div>
+    </div>
+  </div>
+</header>
+
+<div class="hero-transition"><div class="ht-mist"></div></div>
+
+<!-- ================= HOME DASHBOARD ================= -->
+<div class="wrap home-dashboard" id="home-dashboard">
+  <div class="hd-greeting" id="hd-greeting">Welcome to Glacier</div>
+  <div class="my-glacier-summary" id="my-glacier-summary" style="display:none;">
+    <div class="mgs-row" id="mgs-points">⭐ 0 Glacier Points</div>
+    <div class="mgs-row" id="mgs-visits">❄️ —</div>
+    <div class="mgs-row" id="mgs-game" style="display:none;">⚽ —</div>
+    <div class="mgs-row" id="mgs-happyhour" style="display:none;">🍸 —</div>
+    <div class="mgs-row" id="mgs-birthday" style="display:none;">🎂 —</div>
+  </div>
+  <div class="hd-cards">
+    <a class="hd-card" href="#events"><span class="hd-ic">⚽</span><span class="hd-label" id="hd-games-label">Today's Games</span></a>
+    <a class="hd-card" href="#menu"><span class="hd-ic">🍔</span><span class="hd-label">Today's Specials</span></a>
+    <a class="hd-card" href="#menu"><span class="hd-ic">🍸</span><span class="hd-label" id="hd-happyhour-label">Happy Hour</span></a>
+    <a class="hd-card" href="#private-events"><span class="hd-ic">🎉</span><span class="hd-label">Tonight's Events</span></a>
+    <a class="hd-card" href="#loyalty"><span class="hd-ic">⭐</span><span class="hd-label" id="hd-rewards-label">Your Rewards</span></a>
+    <a class="hd-card" id="hd-reserve" href="#" target="_blank" rel="noopener"><span class="hd-ic">📅</span><span class="hd-label">Reserve a Table</span></a>
+    <a class="hd-card" id="hd-order" href="#" target="_blank" rel="noopener"><span class="hd-ic">🛵</span><span class="hd-label">Order Online</span></a>
+  </div>
+</div>
+
+<!-- ================= MENU ================= -->
+<section class="wrap" id="menu">
+  <div class="section-eyebrow">Scratch Kitchen</div>
+  <div class="section-title">Menu</div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="lunch">Lunch</button>
+    <button class="tab-btn" data-tab="brunch-menu">Brunch</button>
+    <button class="tab-btn" data-tab="happyhourmenu">Happy Hour</button>
+    <button class="tab-btn" data-tab="dinner">Dinner</button>
+    <button class="tab-btn" data-tab="entrees">Entrees</button>
+    <button class="tab-btn" data-tab="desserts">Desserts</button>
+  </div>
+
+  <div class="card">
+    <!-- LUNCH -->
+    <div class="tab-panel active" id="tab-lunch">
+      <div class="menu-hours-card">
+        <strong>Lunch Special · Mon–Fri · 11AM–4PM · $16</strong>
+        <p>Choice of one entrée, served with Signature Glacier Fries or House-Made Truffle Potato Chips.</p>
+        <div class="cta-row">
+          <a class="btn btn-solid btn-sm" id="lunch-reserve" href="#" target="_blank" rel="noopener">Reserve a Table</a>
+        </div>
+      </div>
+      <div class="menu-group">
+        <h3>Lunch Menu</h3>
+        <div class="menu-item"><div class="mi-name">Truffle Chicken Caesar Melt</div></div>
+        <div class="menu-item"><div class="mi-name">Tuna Melt</div></div>
+        <div class="menu-item"><div class="mi-name">Single Smash Burger</div></div>
+        <div class="menu-item"><div class="mi-name">6 Wings (choice of sauce)</div></div>
+        <div class="menu-item"><div class="mi-name">Black Truffle Caesar Salad</div></div>
+        <div class="menu-item"><div class="mi-name">Glacier Harvest Salad</div></div>
+      </div>
+    </div>
+
+    <!-- BRUNCH -->
+    <div class="tab-panel" id="tab-brunch-menu">
+      <div class="menu-hours-card">
+        <strong>Weekend Brunch · Saturday &amp; Sunday · 10AM – 3:30PM</strong>
+        <p>$5 mimosas, signature brunch plates, and the best seat for the early game.</p>
+        <div class="cta-row">
+          <a class="btn btn-solid btn-sm" id="brunch-reserve" href="#" target="_blank" rel="noopener">Reserve a Table</a>
+        </div>
+      </div>
+      <div class="menu-group">
+        <h3>Brunch Starters</h3>
+        <div class="menu-item"><div><div class="mi-name">Angelic Eggs</div><div class="mi-desc">Deviled eggs, salmon mousse, pickled onion, dill.</div></div><div class="mi-price">$9</div></div>
+        <div class="menu-item"><div><div class="mi-name">Biscuit Basket</div><div class="mi-desc">Fresh biscuits, whipped honey butter, seasonal preserves.</div></div><div class="mi-price">$9</div></div>
+      </div>
+      <div class="menu-group">
+        <h3>Glacier Brunch Favorites</h3>
+        <div class="menu-item"><div><div class="mi-name">Blueberry Brown Butter Pancakes</div><div class="mi-desc">Blueberries, brown butter, maple syrup.</div></div><div class="mi-price">$22</div></div>
+        <div class="menu-item"><div><div class="mi-name">Steak &amp; Eggs</div><div class="mi-desc">New York strip, eggs, hash potatoes, chimichurri.</div></div><div class="mi-price">$34</div></div>
+        <div class="menu-item"><div><div class="mi-name">Seafood Grits</div><div class="mi-desc">Creamy gouda grits, shrimp, crab, roasted tomato sauce.</div></div><div class="mi-price">$24</div></div>
+        <div class="menu-item"><div><div class="mi-name">Peach Macchiato French Toast</div><div class="mi-desc">Brioche, roasted peaches, chantilly cream, salted caramel.</div></div><div class="mi-price">$22</div></div>
+        <div class="menu-item"><div><div class="mi-name">Chicken &amp; Waffles</div><div class="mi-desc">Crispy fried chicken, waffle, strawberry preserves, maple syrup.</div></div><div class="mi-price">$22</div></div>
+      </div>
+      <div class="menu-group">
+        <h3>Brunch Handhelds</h3>
+        <div class="menu-item"><div><div class="mi-name">*Salmon &amp; Egg Biscuit</div><div class="mi-desc">Scrambled eggs, salmon, biscuit, Cajun velouté.</div></div><div class="mi-price">$17</div></div>
+        <div class="menu-item"><div><div class="mi-name">*Lobster &amp; Egg Benedict</div><div class="mi-desc">Butter-poached lobster, poached eggs, hollandaise.</div></div><div class="mi-price">$29</div></div>
+        <div class="menu-item"><div><div class="mi-name">*Fried Chicken &amp; Egg Biscuit</div><div class="mi-desc">Fried chicken, eggs, strawberry pepper jelly.</div></div><div class="mi-price">$14</div></div>
+        <div class="menu-item"><div><div class="mi-name">*Brunch Burger</div><div class="mi-desc">Egg, hashbrown, beef bacon jam, Glacier sauce.</div></div><div class="mi-price">$22</div></div>
+      </div>
+      <div class="menu-group">
+        <h3>Ice Bar Sides</h3>
+        <div class="menu-item"><div class="mi-name">Two Eggs Any Style</div><div class="mi-price">$9</div></div>
+        <div class="menu-item"><div class="mi-name">Hashbrowns</div><div class="mi-price">$9</div></div>
+        <div class="menu-item"><div class="mi-name">Gouda Grits</div><div class="mi-price">$9</div></div>
+        <div class="menu-item"><div class="mi-name">Beef Bacon</div><div class="mi-price">$9</div></div>
+        <div class="menu-item"><div class="mi-name">Turkey Bacon</div><div class="mi-price">$9</div></div>
+      </div>
+      <p class="menu-note">*Item may be served undercooked. Consuming raw or undercooked meats, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness. Please notify staff of allergens: milk, eggs, fish, shellfish, tree nuts, peanuts, wheat.</p>
+    </div>
+
+    <!-- HAPPY HOUR MENU -->
+    <div class="tab-panel" id="tab-happyhourmenu">
+      <div class="menu-hours-card">
+        <strong>Happy Hour · Monday – Friday · 4PM – 6PM</strong>
+        <p>Small plates $12 · Signature cocktails $10 · House wine $8 · Beer $5</p>
+        <div class="cta-row">
+          <a class="btn btn-solid btn-sm" id="hh-reserve" href="#" target="_blank" rel="noopener">Reserve a Table</a>
+        </div>
+      </div>
+      <div class="menu-group">
+        <h3>Small Plates · $12</h3>
+        <div class="menu-item"><div class="mi-name">Chop Cheese</div></div>
+        <div class="menu-item"><div class="mi-name">Arctic Coconut Shrimp</div></div>
+        <div class="menu-item"><div class="mi-name">Calamari</div></div>
+        <div class="menu-item"><div class="mi-name">6 Wings</div></div>
+        <div class="menu-item"><div class="mi-name">Magnum Chicken</div></div>
+        <div class="menu-item"><div class="mi-name">ATL OG</div></div>
+        <div class="menu-item"><div class="mi-name">Cauliflower</div></div>
+      </div>
+      <div class="menu-group">
+        <h3>Drinks</h3>
+        <div class="menu-item"><div class="mi-name">Glacier Signature Cocktails</div><div class="mi-price">$10</div></div>
+        <div class="menu-item"><div class="mi-name">House Spirits</div><div class="mi-price">$10</div></div>
+        <div class="menu-item"><div class="mi-name">House Wine</div><div class="mi-price">$8</div></div>
+        <div class="menu-item"><div class="mi-name">Beer</div><div class="mi-price">$5</div></div>
+      </div>
+    </div>
+
+    <!-- DINNER -->
+    <div class="tab-panel" id="tab-dinner">
+      <div class="menu-hours-card">
+        <strong>Dinner · Every Evening</strong>
+        <p>Scratch-kitchen starters, wings, burgers, salads, and Glacier favorites.</p>
+        <div class="cta-row">
+          <a class="btn btn-solid btn-sm" id="dinner-reserve" href="#" target="_blank" rel="noopener">Reserve a Table</a>
+        </div>
+      </div>
+      <div class="menu-group">
+        <h3>Starters</h3>
+        <div class="menu-item"><div><div class="mi-name">Arctic Gold Coconut</div><div class="mi-desc">Crispy coconut shrimp, coconut Thai chili glaze, citrus.</div></div><div class="mi-price">$14</div></div>
+        <div class="menu-item"><div><div class="mi-name">Crab Royal</div><div class="mi-desc">Crab fingers with corn ribs, baby potatoes & corn, cajun sauce.</div></div><div class="mi-price">$22</div></div>
+        <div class="menu-item"><div><div class="mi-name">Polar Drift Calamari</div><div class="mi-desc">Crispy calamari, garlic, sweet Thai chili.</div></div><div class="mi-price">$16</div></div>
+        <div class="menu-item"><div><div class="mi-name">Whiteout Mozzarella</div><div class="mi-desc">Golden-fried mozzarella, marinara or queso blanco.</div></div><div class="mi-price">$12</div></div>
+        <div class="menu-item"><div><div class="mi-name">Frost Cauliflower</div><div class="mi-desc">Crispy cauliflower, buffalo sauce, blue cheese crumble, ranch.</div></div><div class="mi-price">$12</div></div>
+        <div class="menu-item"><div><div class="mi-name">*Campfire Lamb Chops</div><div class="mi-desc">5 smokey chops, potato nest, tropical chutney & flaming lamb jus.</div></div><div class="mi-price">$53</div></div>
+      </div>
+      <div class="menu-group">
+        <h3>Glacier Fries</h3>
+        <div class="menu-item"><div><div class="mi-name">Triple Ice Fries</div><div class="mi-desc">Crinkle-cut, waffle & thick-n-crispy fries, Glacier Sauce.</div></div><div class="mi-price">$9</div></div>
+        <div class="menu-item"><div><div class="mi-name">Avalanche Loaded Fries</div><div class="mi-desc">Crispy fries, short rib chili, queso blanco, green onions.</div></div><div class="mi-price">$12</div></div>
+      </div>
+      <div class="menu-group">
+        <h3>Wings — 6 / 10 / 20</h3>
+        <p class="menu-note">$11 / $16 / $30 · Available as chicken wings or crispy plant-based tenders.</p>
+        <div class="menu-item"><div class="mi-name">Lemon Frost</div><div class="mi-desc">Bold lemon, cracked pepper, buttery finish.</div></div>
+        <div class="menu-item"><div class="mi-name">Glacier Buffalo</div><div class="mi-desc">Classic buffalo with balanced heat.</div></div>
+        <div class="menu-item"><div class="mi-name">Hawaiian Smoke</div><div class="mi-desc">Sweet tropical notes, smoky and tangy.</div></div>
+        <div class="menu-item"><div class="mi-name">Garlic Parmesan</div><div class="mi-desc">Roasted garlic, parmesan, rich butter.</div></div>
+        <div class="menu-item"><div class="mi-name">Korean Dry Rub</div><div class="mi-desc">Warm spice blend, nutty depth, slow-building heat.</div></div>
+        <div class="menu-item"><div class="mi-name">Bourbonyaki</div><div class="mi-desc">Bourbon-kissed teriyaki, ginger-garlic finish.</div></div>
+      </div>
+      <div class="menu-group">
+        <h3>Off the Ice Block</h3>
+        <div class="menu-item"><div class="mi-name">*Glacier Salmon BLT</div><div class="mi-price">$22</div></div>
+        <div class="menu-item"><div class="mi-name">French Onion Grilled Cheese</div><div class="mi-price">$16</div></div>
+        <div class="menu-item"><div class="mi-name">Magnum Chicken</div><div class="mi-price">$19</div></div>
+        <div class="menu-item"><div class="mi-name">Black Truffle Caesar Sandwich</div><div class="mi-price">$19</div></div>
+        <div class="menu-item"><div class="mi-name">Chop Cheese</div><div class="mi-price">$19</div></div>
+        <div class="menu-item"><div class="mi-name">Glacier Tuna Melt</div><div class="mi-price">$16</div></div>
+      </div>
+      <div class="menu-group">
+        <h3>Salads</h3>
+        <p class="menu-note">Add protein: Chicken +$6 · Shrimp +$7 · Salmon +$9</p>
+        <div class="menu-item"><div class="mi-name">Black Truffle Caesar</div><div class="mi-price">$16</div></div>
+        <div class="menu-item"><div class="mi-name">Cobb on Ice</div><div class="mi-price">$18</div></div>
+        <div class="menu-item"><div class="mi-name">Glacial Harvest Salad</div><div class="mi-price">$16</div></div>
+      </div>
+      <div class="menu-group">
+        <h3>Burgers</h3>
+        <p class="menu-note">Served with fries, onion rings, or sweet potato tots. Protein options: turkey patty, grilled salmon, Impossible™.</p>
+        <div class="menu-item"><div class="mi-name">*ATL OG</div><div class="mi-price">$19</div></div>
+        <div class="menu-item"><div class="mi-name">*Steakhouse on Ice</div><div class="mi-price">$23</div></div>
+        <div class="menu-item"><div class="mi-name">*Heat Index</div><div class="mi-price">$22</div></div>
+        <div class="menu-item"><div class="mi-name">Mission Impossible</div><div class="mi-price">$24</div></div>
+      </div>
+      <div class="menu-group">
+        <h3>Ice Bar Sides — $9 each</h3>
+        <p class="menu-note">Three Cheese Mac & Cheese · Truffle Fries · Onion Rings · Sweet Potato Tots · Yucca Fries · Sautéed Spinach · Charred Broccolini</p>
+      </div>
+      <p class="menu-note">*Item may be served undercooked. Consuming raw or undercooked meats, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness. Please notify staff of allergens: milk, eggs, fish, shellfish, tree nuts, peanuts, wheat.</p>
+    </div>
+
+    <!-- ENTREES -->
+    <div class="tab-panel" id="tab-entrees">
+      <div class="menu-hours-card">
+        <strong>Entrées · Chef's Selections</strong>
+        <p>Elevated plates from the Glacier scratch kitchen.</p>
+        <div class="cta-row">
+          <a class="btn btn-solid btn-sm" id="entrees-reserve" href="#" target="_blank" rel="noopener">Reserve a Table</a>
+        </div>
+      </div>
+      <div class="menu-group">
+        <h3>Entrees</h3>
+        <div class="menu-item"><div><div class="mi-name">*Glacier Reserve Steak &amp; Frites</div><div class="mi-desc">Hand-cut New York strip steak, kosher salt, cracked black pepper, herb butter, crispy golden steakhouse fries, au poivre sauce.</div></div><div class="mi-price">$52</div></div>
+      </div>
+      <p class="menu-note">*Item may be served undercooked. Consuming raw or undercooked meats, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness. Please notify staff of allergens: milk, eggs, fish, shellfish, tree nuts, peanuts, wheat.</p>
+    </div>
+
+    <!-- DESSERTS -->
+    <div class="tab-panel" id="tab-desserts">
+      <div class="menu-hours-card">
+        <strong>Desserts · Available All Day</strong>
+        <p>Sweet finishes made in-house.</p>
+        <div class="cta-row">
+          <a class="btn btn-solid btn-sm" id="desserts-reserve" href="#" target="_blank" rel="noopener">Reserve a Table</a>
+        </div>
+      </div>
+      <div class="menu-group">
+        <h3>Sweet Treats — $12 each</h3>
+        <div class="menu-item"><div><div class="mi-name">Arctic Chocolate Mousse Cake</div><div class="mi-desc">Belgian chocolate mousse, whipped cream, chocolate curls.</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Lemon Posset</div><div class="mi-desc">Chilled citrus cream, fresh lemon zest, buttery shortbread.</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">New York Strawberry Cheesecake</div><div class="mi-desc">Classic cheesecake topped with strawberry compote.</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Key Lime Pie</div><div class="mi-desc">Tart key lime custard, graham cracker crust, whipped cream.</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Tiramisu</div><div class="mi-desc">Espresso-soaked ladyfingers, mascarpone cream, cocoa.</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Red Velvet Cake</div><div class="mi-desc">Moist red velvet cake, cream cheese frosting.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-cta">
+    <a class="btn btn-outline" id="menu-full-link" href="#" target="_blank" rel="noopener">📄 Full Menu (PDF/Site)</a>
+    <a class="btn btn-outline" id="menu-order-link" href="#" target="_blank" rel="noopener">🛵 Order Online</a>
+  </div>
+</section>
+
+<!-- ================= UPCOMING GAMES CALENDAR ================= -->
+<section class="wrap" id="events">
+  <div class="section-eyebrow">360° Panoramic Screens</div>
+  <div class="section-title">Game Day Calendar</div>
+  <div class="event-list" id="event-list"><!-- loaded live from Supabase (public.events) by loadUpcomingGames(), grouped by date, past games filtered out --></div>
+  <p class="menu-note" style="text-align:center;">Later rounds are added as soon as matchups are confirmed — follow us on social for game-day specials.</p>
+</section>
+
+<!-- ================= GALLERY (Instagram-style grid) ================= -->
+<section class="wrap" id="gallery">
+  <div class="section-eyebrow">See It. To Believe It.</div>
+  <div class="section-title">Gallery</div>
+  <div class="gallery-grid" id="gallery-grid"></div>
+  <p class="gallery-note">Photos auto-load from <code>assets/gallery/</code> next to this file. To add a photo, drop it in as the next <code>gallery-##.jpg</code> and add one line to the <code>GALLERY_ITEMS</code> list in the code.</p>
+</section>
+
+<!-- ================= PRIVATE EVENTS & VIP ================= -->
+<section class="wrap" id="private-events">
+  <div class="section-eyebrow">Host Your Next Occasion</div>
+  <div class="section-title">Private Events &amp; VIP</div>
+  <div class="pe-grid">
+    <div class="pe-card"><div class="ic">🎂</div><h3>Birthday Parties</h3></div>
+    <div class="pe-card"><div class="ic">💼</div><h3>Corporate Events</h3></div>
+    <div class="pe-card"><div class="ic">🤝</div><h3>Networking Events</h3></div>
+    <div class="pe-card"><div class="ic">🍾</div><h3>VIP Tables</h3></div>
+    <div class="pe-card"><div class="ic">🥂</div><h3>Bottle Service</h3></div>
+    <div class="pe-card"><div class="ic">🎄</div><h3>Holiday Parties</h3></div>
+    <div class="pe-card"><div class="ic">💍</div><h3>Wedding Receptions</h3></div>
+    <div class="pe-card"><div class="ic">📺</div><h3>Viewing &amp; Watch Parties</h3></div>
+    <div class="pe-card"><div class="ic">🎓</div><h3>Graduation Celebrations</h3></div>
+    <div class="pe-card"><div class="ic">🎀</div><h3>Bridal &amp; Baby Showers</h3></div>
+  </div>
+  <div class="card pe-package">
+    <p class="pe-package-note" style="border-top:none;padding-top:0;">Tell us what you're planning — we'll build a package around it.</p>
+    <div class="pe-cta-row">
+      <a class="btn btn-solid" id="pe-book" href="#" target="_blank" rel="noopener">Book Your Event</a>
+      <a class="btn btn-outline" id="pe-call" href="#">📞 Call to Plan</a>
+      <a class="btn btn-outline" id="pe-email" href="#">✉️ Email Inquiry</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOYALTY ================= -->
+<section class="wrap" id="loyalty">
+  <div class="section-eyebrow">Members Only</div>
+  <div class="section-title">Glacier Vault</div>
+
+  <!-- STATE: signed out -->
+  <div class="card loyalty-card" id="loyalty-signed-out">
+    <div class="lp-eyebrow">Join In Seconds</div>
+    <h3>Create Your Glacier Rewards Account</h3>
+    <p class="lp-sub">No password to remember. Sign in anytime with a secure email link.<br>Create your rewards account in seconds and start earning Glacier Points on your first visit.</p>
+    <form class="loyalty-form" id="signup-form">
+      <input class="loyalty-input" type="text" id="signup-first" placeholder="First name" autocomplete="given-name" required>
+      <input class="loyalty-input" type="text" id="signup-last" placeholder="Last name" autocomplete="family-name" required>
+      <input class="loyalty-input" type="email" id="signup-email" placeholder="Email" autocomplete="email" required>
+      <input class="loyalty-input" type="tel" id="signup-phone" placeholder="Phone number" autocomplete="tel" required>
+      <label class="loyalty-field-label" for="signup-birthday">Birthday</label>
+      <input class="loyalty-input" type="date" id="signup-birthday" autocomplete="bday" required>
+      <input class="loyalty-input" type="text" id="signup-team" placeholder="Favorite team (optional)">
+      <label class="loyalty-check"><input type="checkbox" id="signup-sms"> Text me about events &amp; rewards</label>
+      <label class="loyalty-check"><input type="checkbox" id="signup-email-opt" checked> Email me about events &amp; rewards</label>
+      <button class="btn btn-solid btn-sm" type="submit" id="signup-submit-btn">❄️ Create My Account</button>
+    </form>
+    <div class="loyalty-msg" id="signup-msg"></div>
+    <p class="lp-returning">Already a member? <a href="#" id="show-signin-toggle">Sign in with a magic link</a></p>
+    <form class="loyalty-form loyalty-form-inline" id="loyalty-login-form" style="display:none;margin-top:8px;">
+      <input class="loyalty-input" type="email" id="loyalty-email" placeholder="you@email.com" autocomplete="email" required>
+      <button class="btn btn-outline btn-sm" type="submit" id="login-submit-btn">Send Magic Link</button>
+    </form>
+    <div class="loyalty-msg" id="loyalty-login-msg"></div>
+  </div>
+
+  <!-- STATE: signed in, but no profile row exists yet (only reachable for a
+       legacy/orphaned account from before this flow existed — normal signups
+       never see this, since the one signup screen always saves the full
+       profile — name, phone, birthday, and preferences — before a session
+       is ever considered "complete"). -->
+  <div class="card loyalty-card" id="loyalty-finish-profile" style="display:none;">
+    <div class="lp-eyebrow">Almost There</div>
+    <h3>Finish Your Profile</h3>
+    <p class="lp-sub">We just need a few details to finish setting up your account.</p>
+    <form class="loyalty-form" id="finish-profile-form">
+      <input class="loyalty-input" type="text" id="finish-first" placeholder="First name" autocomplete="given-name" required>
+      <input class="loyalty-input" type="text" id="finish-last" placeholder="Last name" autocomplete="family-name" required>
+      <input class="loyalty-input" type="tel" id="finish-phone" placeholder="Phone number" autocomplete="tel" required>
+      <label class="loyalty-field-label" for="finish-birthday">Birthday</label>
+      <input class="loyalty-input" type="date" id="finish-birthday" autocomplete="bday" required>
+      <button class="btn btn-solid btn-sm" type="submit" id="finish-profile-submit-btn">Continue</button>
+    </form>
+    <div class="loyalty-msg" id="finish-profile-msg"></div>
+  </div>
+
+  <!-- STATE: signed in, full member dashboard -->
+  <div class="card loyalty-card" id="loyalty-dashboard" style="display:none;">
+    <div class="lp-eyebrow" id="dash-welcome">❄️ Welcome back</div>
+    <h3>Your Glacier Rewards</h3>
+
+    <div class="glacier-member-card" id="glacier-member-card">
+      <div class="gmc-shimmer"></div>
+      <div class="gmc-top">
+        <div class="gmc-brand">❄️ GLACIER CLUB</div>
+        <div class="gmc-rank" id="gmc-rank">Snowflake Member</div>
+      </div>
+      <div class="gmc-name" id="gmc-name">Guest</div>
+      <div class="gmc-since" id="gmc-since">Member Since —</div>
+      <div class="gmc-stats">
+        <div class="gmc-stat"><div class="gmc-stat-label">Glacier Points</div><div class="gmc-stat-value" id="gmc-points">0</div></div>
+        <div class="gmc-stat"><div class="gmc-stat-label">Lifetime Visits</div><div class="gmc-stat-value" id="gmc-visits">0</div></div>
+        <div class="gmc-stat" id="gmc-streak-wrap" style="display:none;"><div class="gmc-stat-label">Visit Streak</div><div class="gmc-stat-value" id="gmc-streak">🔥 0</div></div>
+      </div>
+      <div class="gmc-qr" aria-hidden="true">▦</div>
+      <div class="gmc-evolution-fx" aria-hidden="true"></div>
+    </div>
+
+    <div class="ice-cube-card" id="ice-cube-card">
+      <div class="icc-shard icc-shard-tl"></div>
+      <div class="icc-shard icc-shard-tr"></div>
+      <div class="icc-shard icc-shard-bl"></div>
+      <div class="icc-shard icc-shard-br"></div>
+      <div class="icc-header">
+        <div class="icc-script">Glacier Vault</div>
+        <div class="icc-visits-title">Complete 8 Visits</div>
+        <div class="icc-reward-sub">Receive a Complimentary Signature Cocktail or Appetizer</div>
+      </div>
+      <div class="ice-cube-grid" id="ice-cube-grid"></div>
+      <div class="ice-cube-caption" id="ice-cube-caption">Loading…</div>
+      <div class="reward-unlocked-banner" id="reward-unlocked-banner" style="display:none;">
+        <div class="rub-title">🎉 Reward Unlocked</div>
+        <div class="rub-sub">Enjoy your complimentary Signature Cocktail or Appetizer.</div>
+      </div>
+    </div>
+
+    <div class="points-progress">
+      <div class="points-progress-top">
+        <span id="points-current">0 pts</span>
+        <span id="points-next">—</span>
+      </div>
+      <div class="points-bar-track"><div class="points-bar-fill" id="points-bar-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="member-dash-grid" id="member-dash-grid"><!-- injected by JS --></div>
+
+    <div class="reward-tier-list" id="reward-tier-list"><!-- injected by JS --></div>
+    <div class="redeem-code-display" id="redeem-code-display" style="display:none;"></div>
+
+    <div class="daily-code-card">
+      <div class="lp-eyebrow">Today's Glacier Code</div>
+      <p class="lp-sub" style="margin-bottom:12px;">Ask your server for today's code to verify your visit and earn 100 Glacier Points. One code per day.</p>
+      <form class="loyalty-form loyalty-form-inline" id="redeem-form" style="margin-bottom:0;">
+        <input class="loyalty-input" type="text" id="daily-code-input" placeholder="Enter today's code" autocomplete="off">
+        <button class="btn btn-solid btn-sm" type="submit" id="redeem-submit-btn">Verify Visit</button>
+      </form>
+      <div class="loyalty-msg" id="redeem-msg"></div>
+    </div>
+
+    <button class="btn btn-outline btn-sm" id="loyalty-signout" type="button">Sign Out</button>
+  </div>
+
+  <div class="demo-badge" id="loyalty-config-badge">Connect your Supabase project to activate real accounts — see SUPABASE_CONFIG in the code</div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="wrap" id="about">
+  <div class="section-eyebrow">Atlanta's Coolest Address</div>
+  <div class="section-title">About Glacier</div>
+  <p class="about-text">
+    Glacier Ice Bar &amp; Kitchen is Atlanta's luxury sports theatre — where 360° panoramic screens,
+    premium cocktails, frozen drinks, and a scratch kitchen come together in a room built for the moment.
+    Expect VIP seating, an outdoor patio, and DJ nights that keep the energy running long after
+    the final buzzer. Where every seat is the best seat.
+  </p>
+  <div class="about-chip-row">
+    <span class="about-chip">360° Panoramic Screens</span>
+    <span class="about-chip">Premium Cocktails</span>
+    <span class="about-chip">Frozen Drinks</span>
+    <span class="about-chip">Scratch Kitchen</span>
+    <span class="about-chip">VIP Seating</span>
+    <span class="about-chip">Outdoor Patio</span>
+    <span class="about-chip">DJ Nights</span>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="wrap" id="contact">
+  <div class="find-us-title">Find Us</div>
+  <div class="section-title" style="margin-top:-6px;">Contact &amp; Location</div>
+  <div class="contact-actions">
+    <a class="contact-action-btn" id="contact-btn-directions" href="#" target="_blank" rel="noopener"><span class="ic">📍</span>Directions</a>
+    <a class="contact-action-btn" id="contact-btn-call" href="#"><span class="ic">📞</span>Call</a>
+    <a class="contact-action-btn" id="contact-btn-text" href="#"><span class="ic">💬</span>Text</a>
+    <a class="contact-action-btn" id="contact-btn-website" href="#" target="_blank" rel="noopener"><span class="ic">🌐</span>Website</a>
+    <a class="contact-action-btn" id="contact-btn-email" href="#"><span class="ic">📧</span>Email</a>
+  </div>
+  <div class="contact-grid">
+    <div class="card contact-info">
+      <p><strong>Glacier Ice Bar &amp; Kitchen</strong><br>
+        4015 Holcomb Bridge Road<br>
+        Unit #100<br>
+        Peachtree Corners, GA 30071
+      </p>
+      <p><strong>Alternate Phone</strong><br><a id="contact-phone" href="#">Add phone number</a></p>
+      <p><strong>Email</strong><br><a id="contact-email" href="#">glaciericebarandkitchen@gmail.com</a></p>
+      <p><strong>Business Hours</strong><br>
+        Mon – Fri: 11:00 am – 2:00 am<br>
+        Saturday: 10:00 am – 2:00 am<br>
+        Sunday: 10:00 am – 12:00 am<br>
+        Weekend Brunch: Sat &amp; Sun, 10:00 am – 3:30 pm
+      </p>
+      <p><strong>Holiday Closures</strong><br>
+        <span id="holiday-list"><!-- injected by JS from HOLIDAY_CLOSURES --></span>
+      </p>
+      <div class="cta-row" style="justify-content:flex-start;">
+        <a class="btn btn-solid btn-sm" id="contact-directions" href="#" target="_blank" rel="noopener">📍 Directions</a>
+        <a class="btn btn-outline btn-sm" id="contact-call" href="#">📞 Call</a>
+        <a class="btn btn-outline btn-sm" id="contact-text" href="#">📲 Text</a>
+      </div>
+      <p style="margin-top:14px;font-size:12.5px;"><a href="#social" style="color:var(--neon);">Find us on social →</a></p>
+    </div>
+    <div class="map-embed">
+      <iframe id="map-frame" src="" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="f-logo logo-slot">
+    <img class="logo-blue-target" alt="Glacier Ice Bar & Kitchen">
+    <div class="logo-text">Glacier</div>
+  </div>
+  <p>4015 Holcomb Bridge Road, Unit #100 · Peachtree Corners, GA 30071</p>
+  <p>Mon–Fri 11:00am–2:00am · Sat 10:00am–2:00am · Sun 10:00am–12:00am · Brunch Sat &amp; Sun 10:00am–3:30pm</p>
+  <div class="f-links">
+    <a href="#menu">Menu</a>
+    <a id="footer-reserve" href="#" target="_blank" rel="noopener">Reservations</a>
+    <a href="#loyalty">Loyalty</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div id="social" class="f-social">
+    <p class="f-social-label">Follow the Frost</p>
+    <div class="social-row" id="social-row-main" style="justify-content:center;"></div>
+  </div>
+  <p>© <span id="year"></span> Glacier Ice Bar &amp; Kitchen — Atlanta. Where Every Seat Is The Best Seat.</p>
+</footer>
+
+<!-- ================= APP BOTTOM NAV (mobile) ================= -->
+<nav class="fab-bar app-bottom-nav">
+  <a class="fab-btn" href="#home"><span class="ic">🏠</span>Home</a>
+  <a class="fab-btn" href="#events"><span class="ic">🏟</span>Games</a>
+  <a class="fab-btn" href="#loyalty"><span class="ic">❄️</span>Rewards</a>
+  <a class="fab-btn" id="fab-reserve" href="#" target="_blank" rel="noopener"><span class="ic">📅</span>Reserve</a>
+  <a class="fab-btn" href="#loyalty"><span class="ic">👤</span>Account</a>
+</nav>
+
+<!-- ================= PWA INSTALL PILL ================= -->
+<button id="pwa-install-btn" class="pwa-install" type="button">📲 Add to Home Screen</button>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close">✕</button>
+  <div class="lightbox-inner">
+    <img id="lightbox-img" style="max-width:100%;max-height:80vh;border-radius:14px;">
+  </div>
+</div>
+
+<!-- ================= DIRECTIONS CHOICE MODAL ================= -->
+<div class="lightbox" id="maps-modal">
+  <button class="lightbox-close" id="maps-modal-close">✕</button>
+  <div class="lightbox-inner card" style="max-width:320px;padding:28px;">
+    <p style="margin:0 0 16px;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--ice-pale);">Get Directions</p>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <a class="btn btn-solid btn-block" id="maps-apple" href="#" target="_blank" rel="noopener">🍎 Apple Maps</a>
+      <a class="btn btn-outline btn-block" id="maps-google" href="#" target="_blank" rel="noopener">🌐 Google Maps</a>
+    </div>
+  </div>
+</div>
+
+<!-- Supabase client SDK — powers real cross-device guest accounts (see SUPABASE_CONFIG below) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
+<script>
+/* ============================================================
+   EDITABLE CONFIG — paste your real links here any time.
+   Everything on the page (buttons, hub tiles, footer, floating
+   bar) reads from this single object, so you only edit once.
+   ============================================================ */
+const CONFIG = {
+  menuPdf:        "https://glaciericebarandkitchenmenu.my.canva.site", // EDIT: new menu link when ready
+  orderOnline:    "#", // EDIT ME (e.g. Toast, ChowNow, DoorDash)
+  reservations:   "https://www.yelp.com/biz/glacier-ice-bar-and-kitchen-peachtree-corners",
+  website:        "https://hub.glaciericebarandkitchen.com/",
+  instagram:      "https://www.instagram.com/glaciericebarandkitchen/",
+  tiktok:         "https://www.tiktok.com/@glaciericebarandkitchen",
+  facebook:       "#", // EDIT ME
+  threads:        "https://www.threads.com/@glaciericebarandkitchen",
+  x:              "#", // EDIT ME: X / Twitter profile URL
+  youtube:        "#", // EDIT ME: YouTube channel URL
+  reviewLink:     "https://share.google/y6EHo51tC4C15tDnW",
+  phone:          "+17705571962", // Alternate Phone
+  phoneDisplay:   "(770) 557-1962",
+  email:          "info@glaciericebarandkitchen.com",
+  eventsEmail:    "info@glaciericebarandkitchen.com", // private events / VIP inquiries
+  address:        "4015 Holcomb Bridge Road, Unit #100, Peachtree Corners, GA 30071",
+  appleMaps:      "https://maps.apple.com/place?address=4015%20Holcomb%20Bridge%20Rd,%20Unit%20100,%20Peachtree%20Corners,%20GA%20%2030092,%20United%20States&coordinate=33.965922,-84.256896&name=Glacier%20Ice%20Bar%20%26%20Kitchen&place-id=I284F641C688E44D&map=explore",
+  googleMaps:     "https://www.google.com/maps/dir//Glacier+Ice+Bar+%26+Kitchen,+4015+Holcomb+Bridge+Rd+Unit+100,+Peachtree+Corners,+GA+30092/@33.8558976,-84.3429648,15z/data=!3m1!4b1!4m8!4m7!1m0!1m5!1m1!1s0x88f5a1d99f55c7c3:0x3d8abe8257c962ac!2m2!1d-84.2570997!2d33.9661816?entry=ttu&g_ep=EgoyMDI2MDcwNS4wIKXMDSoASAFQAw%3D%3D",
+};
+
+// Holiday closures — add/remove entries here any time.
+const HOLIDAY_CLOSURES = [
+  { date:"Thursday, November 26, 2026", note:"Closed" },
+  { date:"Friday, December 25, 2026", note:"Closed" },
+];
+
+// Upcoming games calendar is now data-driven from Supabase's public.events
+// table (not hard-coded here) — see loadUpcomingGames() further down, which
+// runs once Supabase is configured. Staff add/edit/delete rows from the
+// admin dashboard; the homepage always fetches fresh on every page load and
+// only ever shows today-or-later games, soonest first.
+
+// Gallery — 15 real venue photos, auto-loaded from assets/gallery/. To swap
+// or add photos later, just replace the file at the matching path (or add a
+// new gallery-16.jpg entry below) — no other code changes needed.
+const GALLERY_ITEMS = [
+  {type:"photo", ic:"🏟", lb:"Ice Bar seating with panoramic screens", file:"gallery-01.jpg"},
+  {type:"photo", ic:"🏀", lb:"Lounge seating under the big screen", file:"gallery-02.jpg"},
+  {type:"photo", ic:"❄️", lb:"Dining floor under the frost ceiling art", file:"gallery-03.jpg"},
+  {type:"photo", ic:"🍸", lb:"The Ice Bar counter", file:"gallery-04.jpg"},
+  {type:"photo", ic:"📺", lb:"Booth seating with game day screens", file:"gallery-05.jpg"},
+  {type:"photo", ic:"💡", lb:"Lounge area under the neon ceiling", file:"gallery-06.jpg"},
+  {type:"photo", ic:"🪑", lb:"Ice Bar seating area", file:"gallery-07.jpg"},
+  {type:"photo", ic:"⚽", lb:"Bar seating with the game on screen", file:"gallery-08.jpg"},
+  {type:"photo", ic:"🛋️", lb:"VIP booth with LED table", file:"gallery-09.jpg"},
+  {type:"photo", ic:"🏀", lb:"Lounge with NBA game on the big screen", file:"gallery-10.jpg"},
+  {type:"photo", ic:"👥", lb:"The Glacier team", file:"gallery-11.jpg"},
+  {type:"photo", ic:"🧊", lb:"Glacier Ice Bar & Kitchen", file:"gallery-12.jpg"},
+  {type:"photo", ic:"📺", lb:"Dining floor with panoramic screens", file:"gallery-13.jpg"},
+  {type:"photo", ic:"🍸", lb:"Signature Glacier cocktail", file:"gallery-14.jpg"},
+  {type:"photo", ic:"👥", lb:"The Glacier team out front", file:"gallery-15.jpg"},
+];
+
+// Photos-only flip album — video tiles were removed per feedback. Guests can
+// still find videos via the "Follow us on Instagram/TikTok" link below the
+// album. (buildFlipPage() below still supports a {type:"video"} item shape
+// if you ever want to add video tiles back — just push one into this array.)
+const MEDIA_ITEMS = GALLERY_ITEMS;
+
+/* ---------- wire up CONFIG to every element ---------- */
+function setHref(id, url){ const el = document.getElementById(id); if(el && url) el.href = url; }
+document.getElementById('year').textContent = new Date().getFullYear();
+
+setHref('nav-book', CONFIG.reservations);
+setHref('footer-reserve', CONFIG.reservations);
+
+setHref('cta-reserve', CONFIG.reservations);
+setHref('cta-call', CONFIG.phone ? "tel:" + CONFIG.phone : "#contact");
+setHref('cta-order', CONFIG.orderOnline);
+
+setHref('hub-reserve', CONFIG.reservations);
+setHref('hub-review', CONFIG.reviewLink);
+setHref('hub-call', CONFIG.phone ? "tel:" + CONFIG.phone : "#contact");
+
+setHref('menu-full-link', CONFIG.menuPdf);
+setHref('menu-order-link', CONFIG.orderOnline);
+
+setHref('hh-reserve', CONFIG.reservations);
+setHref('brunch-reserve', CONFIG.reservations);
+setHref('lunch-reserve', CONFIG.reservations);
+setHref('dinner-reserve', CONFIG.reservations);
+setHref('entrees-reserve', CONFIG.reservations);
+setHref('desserts-reserve', CONFIG.reservations);
+
+setHref('pe-book', CONFIG.reservations);
+setHref('pe-call', CONFIG.phone ? "tel:" + CONFIG.phone : "#contact");
+setHref('pe-email', "mailto:" + CONFIG.eventsEmail);
+
+setHref('contact-call', CONFIG.phone ? "tel:" + CONFIG.phone : "#");
+setHref('contact-text', CONFIG.phone ? "sms:" + CONFIG.phone : "#");
+setHref('contact-phone', CONFIG.phone ? "tel:" + CONFIG.phone : "#");
+document.getElementById('contact-phone').textContent = CONFIG.phone ? CONFIG.phone : CONFIG.phoneDisplay;
+setHref('contact-email', "mailto:" + CONFIG.email);
+document.getElementById('contact-email').textContent = CONFIG.email;
+setHref('contact-btn-call', CONFIG.phone ? "tel:" + CONFIG.phone : "#");
+setHref('contact-btn-text', CONFIG.phone ? "sms:" + CONFIG.phone : "#");
+setHref('contact-btn-website', CONFIG.website);
+setHref('contact-btn-email', "mailto:" + CONFIG.email);
+
+setHref('fab-reserve', CONFIG.reservations);
+setHref('hd-reserve', CONFIG.reservations);
+setHref('hd-order', CONFIG.orderOnline);
+
+document.getElementById('map-frame').src = "https://www.google.com/maps?q=" + encodeURIComponent(CONFIG.address) + "&output=embed";
+
+/* directions: open a choice modal (Apple Maps / Google Maps) */
+setHref('maps-apple', CONFIG.appleMaps);
+setHref('maps-google', CONFIG.googleMaps);
+const mapsModal = document.getElementById('maps-modal');
+function openMapsModal(){ mapsModal.classList.add('open'); }
+['cta-directions','hub-directions','contact-directions','fab-directions','contact-btn-directions'].forEach(id=>{
+  const el = document.getElementById(id);
+  if(el) el.addEventListener('click', e=>{ e.preventDefault(); openMapsModal(); });
+});
+document.getElementById('maps-modal-close').addEventListener('click', ()=>mapsModal.classList.remove('open'));
+mapsModal.addEventListener('click', e=>{ if(e.target===mapsModal) mapsModal.classList.remove('open'); });
+
+/* holiday closures */
+document.getElementById('holiday-list').innerHTML = HOLIDAY_CLOSURES
+  .map(h => `${h.date}: ${h.note}`)
+  .join('<br>');
+
+/* social icon rows — official brand marks (inline SVG, currentColor) */
+const SOCIAL_ICONS = {
+  instagram: '<svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>',
+  tiktok: '<svg viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>',
+  facebook: '<svg viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 1.879-.287 1.788h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647z"/></svg>',
+  threads: '<svg viewBox="0 0 24 24"><path d="M17.68 11.11a6.65 6.65 0 0 0-.26-.12c-.15-1.53-1.01-3.6-3.87-3.6-1.55 0-2.85.66-3.66 1.87l1.4.96c.6-.9 1.55-1.09 2.23-1.09 1.44 0 2.06.79 2.24 1.86-.55-.09-1.16-.14-1.81-.11-1.83.08-3.02.85-3.68 1.72a2.87 2.87 0 0 0-.56 1.98c.1 1.4 1.32 2.83 3.6 2.72 1.55-.08 2.68-.72 3.34-1.87.5-.87.68-1.98.68-3.13.71.41 1.24.95 1.53 1.6.5 1.1.53 2.9-.94 4.36-1.29 1.28-2.84 1.84-5.19 1.86-2.61-.02-4.58-.86-5.86-2.49-1.19-1.53-1.81-3.68-1.83-6.4.02-2.72.64-4.87 1.83-6.4 1.28-1.63 3.25-2.47 5.86-2.49 2.63.02 4.63.87 5.94 2.51.64.81 1.11 1.79 1.4 2.94l1.75-.44c-.36-1.44-.96-2.68-1.79-3.71-1.66-2.08-4.1-3.15-7.29-3.17h-.02c-3.18.02-5.58 1.1-7.15 3.19-1.4 1.86-2.12 4.42-2.15 7.57v.02c.03 3.15.75 5.71 2.15 7.57 1.57 2.09 3.97 3.17 7.15 3.19h.02c2.79-.02 4.9-.75 6.5-2.31 1.85-1.8 1.86-4.16 1.24-5.63-.44-1.06-1.27-1.92-2.4-2.51zm-4.14 4.75c-1.24.07-2.02-.51-2.06-1.29-.03-.6.36-1.28 1.99-1.4a7.53 7.53 0 0 1 .58-.02c.5 0 .98.05 1.4.14-.14 1.62-.79 2.5-1.91 2.57z"/></svg>',
+  x: '<svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+  youtube: '<svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>',
+  google: '<svg viewBox="0 0 24 24"><path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.344-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0 5.48 0 0 5.48 0 12.24s5.48 12.24 12.24 12.24c7.07 0 11.76-4.97 11.76-11.965 0-.804-.086-1.42-.19-2.03z"/></svg>',
+  website: '<svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm7.94 10h-3.1a15.9 15.9 0 0 0-1.4-6.02A10.03 10.03 0 0 1 19.94 10zM12 2.04c.94 1.34 2.02 3.6 2.32 5.96H9.68c.3-2.36 1.38-4.62 2.32-5.96zM2.06 10a10.03 10.03 0 0 1 5.6-6.02A15.9 15.9 0 0 0 6.26 10h-4.2zm0 4h4.2a15.9 15.9 0 0 0 1.4 6.02A10.03 10.03 0 0 1 2.06 14zM12 21.96c-.94-1.34-2.02-3.6-2.32-5.96h4.64c-.3 2.36-1.38 4.62-2.32 5.96zM9.68 14h4.64a13.9 13.9 0 0 1-.02.02H9.7zm4.68-2H9.64a13.94 13.94 0 0 1 0-2h4.72c.03.33.04.66.04 1s-.01.67-.04 1zm.98 7.98A15.9 15.9 0 0 0 16.74 14h4.2a10.03 10.03 0 0 1-5.6 6.02z"/></svg>',
+};
+function socialRow(){
+  return `
+    <a class="social-icon" href="${CONFIG.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${SOCIAL_ICONS.instagram}</a>
+    <a class="social-icon" href="${CONFIG.tiktok}" target="_blank" rel="noopener" aria-label="TikTok">${SOCIAL_ICONS.tiktok}</a>
+    <a class="social-icon" href="${CONFIG.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${SOCIAL_ICONS.facebook}</a>
+    <a class="social-icon" href="${CONFIG.threads}" target="_blank" rel="noopener" aria-label="Threads">${SOCIAL_ICONS.threads}</a>
+    <a class="social-icon" href="${CONFIG.x}" target="_blank" rel="noopener" aria-label="X">${SOCIAL_ICONS.x}</a>
+    <a class="social-icon" href="${CONFIG.youtube}" target="_blank" rel="noopener" aria-label="YouTube">${SOCIAL_ICONS.youtube}</a>
+    <a class="social-icon" href="${CONFIG.reviewLink}" target="_blank" rel="noopener" aria-label="Google Reviews">${SOCIAL_ICONS.google}</a>
+    <a class="social-icon" href="${CONFIG.website}" target="_blank" rel="noopener" aria-label="Website">${SOCIAL_ICONS.website}</a>
+  `;
+}
+document.getElementById('social-row-main').innerHTML = socialRow();
+
+/* ---------- tabs: menu ---------- */
+document.querySelectorAll('.tab-btn[data-tab]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn[data-tab]').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ---------- events calendar: data-driven from Supabase, grouped by date ----------
+   Defined here as a function (hoisted), actually invoked further down once
+   supabaseClient exists. Always fetches fresh on page load, filters out any
+   game whose date has already passed, and sorts soonest-first — never reads
+   from a hard-coded list. Staff manage rows (add/edit/delete) from admin.html. */
+const eventList = document.getElementById('event-list');
+async function loadUpcomingGames(){
+  if(!eventList) return;
+  if(!supabaseReady){
+    eventList.innerHTML = '';
+    return;
+  }
+  // Local YYYY-MM-DD for "today" so a game scheduled for today still shows
+  // (only strictly-past dates are excluded), matching the "date" column type.
+  const now = new Date();
+  const todayStr = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+
+  const { data: games, error } = await supabaseClient
+    .from('events')
+    .select('*')
+    .gte('event_date', todayStr)
+    .order('event_date', { ascending: true })
+    .order('sort_order', { ascending: true });
+
+  if(error){
+    console.error('[Glacier Events]', error);
+    eventList.innerHTML = '<p class="menu-note" style="text-align:center;">Game schedule unavailable right now.</p>';
+    return;
+  }
+  if(!games || !games.length){
+    eventList.innerHTML = '<p class="menu-note" style="text-align:center;">No upcoming games scheduled — check back soon.</p>';
+    return;
+  }
+
+  eventList.innerHTML = '';
+  let lastDate = null;
+  games.forEach((g, gi)=>{
+    const d = new Date(g.event_date + 'T00:00:00');
+    const mon = d.toLocaleDateString('en-US',{month:'short'}).toUpperCase();
+    const day = d.getDate();
+    // Weekday is always computed fresh from the real date rather than
+    // trusting a separately-stored label, so it can never drift out of
+    // sync with the actual calendar date.
+    const weekday = d.toLocaleDateString('en-US',{weekday:'long'});
+
+    if(g.event_date !== lastDate){
+      const heading = document.createElement('div');
+      heading.className = 'event-date-heading';
+      heading.textContent = weekday + ', ' + mon + ' ' + day;
+      eventList.appendChild(heading);
+      lastDate = g.event_date;
+    }
+    const isToday = g.event_date === todayStr;
+    const isFeatured = gi === 0 && isToday;
+    const card = document.createElement('div');
+    card.className = 'card event-card' + (isFeatured ? ' featured' : '');
+    card.innerHTML = `
+      ${isFeatured ? '<div class="event-featured-badge">⭐ Featured Watch Party</div>' : ''}
+      <div class="event-date"><div class="d">${day}</div><div class="m">${mon}</div></div>
+      <div class="event-info">
+        <div class="league">${g.league || ''}</div>
+        <div class="opponent">${g.opponent || 'To Be Determined'}</div>
+        <div class="time">${g.event_time || ''}</div>
+        ${isToday && g.event_time ? `<div class="event-countdown" data-event-time="${g.event_time}">—</div>` : ''}
+      </div>
+      <div class="event-actions">
+        <a class="btn btn-solid btn-sm" href="${CONFIG.reservations}" target="_blank" rel="noopener">Reserve</a>
+      </div>`;
+    eventList.appendChild(card);
+  });
+  updateEventCountdowns();
+}
+
+// Live "starts in Xh Ym" countdown for today's game(s) — parses the real
+// stored event_time ("3:00 PM") rather than guessing, and only shows for
+// games actually scheduled today. Ticks every 30s while the page is open.
+function updateEventCountdowns(){
+  document.querySelectorAll('.event-countdown').forEach(el=>{
+    const timeStr = el.dataset.eventTime;
+    const m = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec((timeStr||'').trim());
+    if(!m){ el.textContent = ''; return; }
+    let hour = parseInt(m[1],10) % 12;
+    if(/pm/i.test(m[3])) hour += 12;
+    const target = new Date();
+    target.setHours(hour, parseInt(m[2],10), 0, 0);
+    const now = new Date();
+    const diffMs = target - now;
+    if(diffMs < -4*3600000){ el.textContent = ''; return; } // long past — don't show a stale countdown
+    if(diffMs <= 0){ el.textContent = '🔴 Live Now'; return; }
+    const hrs = Math.floor(diffMs / 3600000);
+    const mins = Math.round((diffMs % 3600000) / 60000);
+    el.textContent = '⏱ Starts in ' + (hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`);
+  });
+}
+setInterval(updateEventCountdowns, 30000);
+
+/* ---------- gallery: Instagram-style 3-column grid ---------- */
+function renderGalleryGrid(){
+  const grid = document.getElementById('gallery-grid');
+  if(!grid) return;
+  grid.innerHTML = '';
+  MEDIA_ITEMS.forEach(item=>{
+    const cell = document.createElement('div');
+    cell.className = 'gg-item';
+    const img = document.createElement('img');
+    img.alt = item.lb;
+    img.loading = 'lazy';
+    img.src = 'assets/gallery/' + item.file;
+    img.onerror = function(){
+      this.remove();
+      const span = document.createElement('span');
+      span.className = 'ic';
+      span.textContent = item.ic;
+      cell.appendChild(span);
+    };
+    cell.appendChild(img);
+    cell.addEventListener('click', ()=>{
+      const real = cell.querySelector('img');
+      if(real) openLightbox(real.src);
+    });
+    grid.appendChild(cell);
+  });
+}
+renderGalleryGrid();
+
+/* lightbox (full-size tap-to-enlarge, photos only) */
+const lightbox = document.getElementById('lightbox');
+function openLightbox(src){
+  document.getElementById('lightbox-img').src = src;
+  lightbox.classList.add('open');
+}
+document.getElementById('lightbox-close').addEventListener('click', ()=>lightbox.classList.remove('open'));
+lightbox.addEventListener('click', e=>{ if(e.target===lightbox) lightbox.classList.remove('open'); });
+
+
+/* ============================================================
+   SUPABASE-BACKED LOYALTY PROGRAM — Glacier Points
+   Real guest accounts that sync across every device. To go live:
+   1. Create a free project at supabase.com.
+   2. Open the SQL Editor, paste in supabase-schema.sql, and run it.
+   3. Copy your Project URL + "anon public" key (Project Settings ->
+      API) into SUPABASE_CONFIG below.
+   4. IMPORTANT — zero-friction signup: go to Authentication ->
+      Providers -> Email in your Supabase dashboard and turn OFF
+      "Confirm email". This lets a brand-new guest's account become
+      active (and instantly signed in) the moment they submit the
+      signup form on this page, with no confirmation click required.
+      No password is ever shown to the guest — one is generated
+      invisibly purely so Supabase can create the account. Returning
+      guests sign back in with a passwordless magic link instead.
+   Every verified visit (via Today's Glacier Code) awards 100 Glacier
+   Points and freezes one cube on the 8-cube loyalty card. Points
+   unlock reward tiers (100/250/500/750/1000); guests generate a
+   redemption code + QR that staff confirm in admin.html — points are
+   only deducted once staff confirms, so nothing self-redeems.
+   ============================================================ */
+const SUPABASE_CONFIG = {
+  url:     "https://lwjtyzmeomlqegebwinn.supabase.co",
+  anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx3anR5em1lb21scWVnZWJ3aW5uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM1MzA5NzUsImV4cCI6MjA5OTEwNjk3NX0.hHNp7Uvfb0EFQ35rOX1Pa8XPMU9_ZVQw7fQwBts76IM", // anon public key (role: anon — safe for client-side)
+};
+
+const REWARD_TIERS = [
+  { points:100,  label:'Free Soft Slushy',       icon:'🥤' },
+  { points:250,  label:'Free Dessert',           icon:'🍰' },
+  { points:500,  label:'Free Appetizer',         icon:'🍤' },
+  { points:750,  label:'Free Signature Cocktail',icon:'🍸' },
+  { points:1000, label:'Free Entrée',            icon:'🍽' },
+];
+
+// Glacier member rank — based on lifetime visits (not spendable points, so
+// redeeming a reward never knocks a guest back down a rank).
+const RANKS = [
+  { min:0,  name:'Snowflake Member', icon:'❄️' },
+  { min:3,  name:'Ice Explorer',     icon:'🧊' },
+  { min:6,  name:'Ice Climber',      icon:'🏔️' },
+  { min:10, name:'Blizzard Elite',   icon:'🌨️' },
+  { min:15, name:'Diamond Glacier',  icon:'💎' },
+  { min:25, name:'Glacier Legend',   icon:'👑' },
+];
+function computeRank(lifetimeVisits){
+  let current = RANKS[0];
+  let idx = 0;
+  RANKS.forEach((r, i) => { if((lifetimeVisits||0) >= r.min){ current = r; idx = i; } });
+  return { ...current, index: idx };
+}
+
+const supabaseReady = !!(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey && window.supabase);
+const supabaseClient = supabaseReady
+  ? window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey)
+  : null;
+
+// TEMPORARY DIAGNOSTIC LOGGING — safe to remove once signup is confirmed
+// working end-to-end. Tells you exactly WHY supabaseReady is false, since
+// that's the only thing controlling whether the "Connect your Supabase
+// project" badge shows and whether real accounts can be created.
+console.log('[Glacier diag] SUPABASE_CONFIG.url set:', !!SUPABASE_CONFIG.url);
+console.log('[Glacier diag] SUPABASE_CONFIG.anonKey set:', !!SUPABASE_CONFIG.anonKey);
+console.log('[Glacier diag] window.supabase SDK loaded:', !!window.supabase);
+console.log('[Glacier diag] supabaseReady:', supabaseReady);
+if(!supabaseReady){
+  console.error('[Glacier diag] Demo-mode badge WILL show because supabaseReady is false. ' +
+    (!window.supabase ? 'Root cause: the Supabase SDK script tag did not load (check network tab / ad-blocker for cdn.jsdelivr.net).' :
+     (!SUPABASE_CONFIG.url || !SUPABASE_CONFIG.anonKey) ? 'Root cause: SUPABASE_CONFIG.url or .anonKey is empty.' :
+     'Root cause: unknown — all three checks logged true above but supabaseReady is still false.'));
+}
+
+// Loads the games calendar from Supabase now that the client exists. Also
+// re-runs any time the tab regains focus, so a calendar left open overnight
+// won't keep showing yesterday's game as "upcoming".
+loadUpcomingGames();
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState === 'visible') loadUpcomingGames();
+});
+
+// Magic-link / signup emails need a real http(s) URL to redirect back to.
+// If this page is opened locally as a file:// (e.g. double-clicked from
+// Finder to preview), window.location.href isn't a valid redirect target —
+// fall back to the live production URL instead. On an actual http(s) dev
+// server or the real production domain, window.location.href is used as-is,
+// so local development still redirects back to the local dev URL. Whatever
+// this resolves to MUST also be added to Supabase's Authentication -> URL
+// Configuration -> Redirect URLs allow-list, or the redirect will be
+// rejected and the guest will see an error instead of being signed in.
+function getAuthRedirectUrl(){
+  return (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+    ? window.location.href
+    : CONFIG.website;
+}
+
+const loyaltySignedOut = document.getElementById('loyalty-signed-out');
+const loyaltyFinishProfile = document.getElementById('loyalty-finish-profile');
+const loyaltyDashboard = document.getElementById('loyalty-dashboard');
+const loyaltyConfigBadge = document.getElementById('loyalty-config-badge');
+const memberChip = document.getElementById('member-chip');
+
+// Friendly, non-technical error copy shown to guests. The real Supabase
+// error is always still logged to the console for debugging.
+function friendlyError(error, fallback){
+  // Full technical detail always goes to the console (never to the guest),
+  // broken out explicitly so Postgres/PostgREST error shape (code, message,
+  // details, hint) is easy to read during debugging instead of a collapsed
+  // object.
+  console.error('[Glacier Rewards] error code:', error && error.code);
+  console.error('[Glacier Rewards] message:', error && error.message);
+  console.error('[Glacier Rewards] details:', error && error.details);
+  console.error('[Glacier Rewards] hint:', error && error.hint);
+  console.error('[Glacier Rewards] full error object:', error);
+  return fallback || "Something went wrong. Please try again.";
+}
+
+// Disables a submit button and swaps its label while a request is in
+// flight, so a guest can't fire the same request twice by clicking
+// repeatedly. Re-enables (and restores the original label) on completion,
+// whether that's success or failure — callers just wrap their async work.
+async function withButtonLoading(btn, loadingLabel, fn){
+  if(!btn || btn.disabled) return; // already running — ignore extra clicks
+  const original = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = loadingLabel;
+  try{
+    await fn();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = original;
+  }
+}
+
+function burstFromCube(cubeEl){
+  cubeEl.classList.add('bursting');
+  for(let i=0;i<8;i++){
+    const flake = document.createElement('span');
+    flake.className = 'cube-burst-flake';
+    flake.textContent = '❄';
+    const ang = (i/8) * 360 + (Math.random()*20-10);
+    flake.style.setProperty('--ang', ang + 'deg');
+    flake.style.animationDelay = (Math.random()*0.05) + 's';
+    cubeEl.appendChild(flake);
+  }
+  setTimeout(()=>{
+    cubeEl.classList.remove('bursting','just-frozen');
+    cubeEl.querySelectorAll('.cube-burst-flake').forEach(el=>el.remove());
+  }, 760);
+}
+
+// n = cubes currently frozen, prevN = cubes frozen before this render (pass
+// the same value as n to skip the unlock animation, e.g. on initial page load).
+function renderIceCubeGrid(n, prevN){
+  if(prevN === undefined || prevN === null) prevN = n;
+  const grid = document.getElementById('ice-cube-grid');
+  grid.innerHTML = '';
+  let justFrozenCube = null;
+  for(let i=0;i<8;i++){
+    const cube = document.createElement('div');
+    const isFrozen = i < n;
+    const justFrozen = isFrozen && i === n-1 && n > prevN;
+    cube.className = 'ice-cube' + (isFrozen ? ' frozen' : '') + (justFrozen ? ' just-frozen' : '');
+    grid.appendChild(cube);
+    if(justFrozen) justFrozenCube = cube;
+  }
+  if(justFrozenCube) setTimeout(()=>burstFromCube(justFrozenCube), 380);
+
+  const card = document.getElementById('ice-cube-card');
+  const caption = document.getElementById('ice-cube-caption');
+  const banner = document.getElementById('reward-unlocked-banner');
+  const justCompleted = n >= 8 && prevN < 8;
+  if(n >= 8){
+    card.classList.add('glowing');
+    caption.textContent = 'Show staff this screen to redeem your free item!';
+    if(banner) banner.style.display = 'flex';
+    if(justCompleted) fireConfetti();
+  } else {
+    card.classList.remove('glowing');
+    caption.textContent = `${n} / 8 visits frozen — ${8-n} to go until your free reward.`;
+    if(banner) banner.style.display = 'none';
+  }
+}
+
+// Daily check-in celebration — replaces a plain "+100 Points" text line with
+// a short, satisfying animated overlay (falls in under 2s, never blocks input).
+function showVisitFrozenBanner(){
+  const el = document.getElementById('visit-frozen-overlay');
+  if(!el) return;
+  el.classList.remove('show');
+  void el.offsetWidth; // restart the CSS animation if triggered twice quickly
+  el.classList.add('show');
+  if(navigator.vibrate) navigator.vibrate(60);
+  setTimeout(()=> el.classList.remove('show'), 1800);
+}
+
+// Rank-up celebration — a small toast for most tier increases, and a
+// full-screen moment reserved for reaching the top tier, Glacier Legend.
+function showRankUpCelebration(rank){
+  if(rank.name === 'Glacier Legend'){
+    const el = document.getElementById('legend-celebration');
+    if(el) el.classList.add('show');
+    if(navigator.vibrate) navigator.vibrate([40,60,40]);
+    return;
+  }
+  const toast = document.getElementById('rankup-toast');
+  if(!toast) return;
+  document.getElementById('rankup-toast-icon').textContent = rank.icon;
+  document.getElementById('rankup-toast-sub').textContent = "You've reached " + rank.name;
+  toast.classList.add('show');
+  setTimeout(()=> toast.classList.remove('show'), 3200);
+}
+
+function fireConfetti(){
+  const colors = ['#7fd4ff','#3fc4ff','#ffffff','#bfe9ff'];
+  for(let i=0;i<70;i++){
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.background = colors[Math.floor(Math.random()*colors.length)];
+    el.style.animationDuration = (2 + Math.random()*1.5) + 's';
+    el.style.animationDelay = (Math.random()*0.4) + 's';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 4000);
+  }
+}
+
+// Digital Glacier Club membership card — name/rank/member-since/points/visits
+// all come straight from the guest's real profile + loyalty_status rows,
+// never hard-coded. The card's own visual style ("evolution") is keyed off
+// the same real rank so a Glacier Legend's card is inherently more premium
+// than a Snowflake Member's — no separate design system to maintain.
+let currentRank = null;
+function updateMembershipCard(points, lifetimeVisits){
+  if(!currentProfile) return;
+  const rank = computeRank(lifetimeVisits);
+  currentRank = rank;
+  const fullName = [currentProfile.first_name, currentProfile.last_name].filter(Boolean).join(' ') || 'Guest';
+  document.getElementById('gmc-name').textContent = fullName;
+  document.getElementById('gmc-rank').textContent = rank.icon + ' ' + rank.name;
+  document.getElementById('gmc-points').textContent = points;
+  document.getElementById('gmc-visits').textContent = lifetimeVisits || 0;
+  const card = document.getElementById('glacier-member-card');
+  if(card){
+    card.className = 'glacier-member-card rank-' + rank.index;
+  }
+  const sinceEl = document.getElementById('gmc-since');
+  if(currentProfile.created_at){
+    const d = new Date(currentProfile.created_at);
+    sinceEl.textContent = 'Member Since ' + d.toLocaleDateString('en-US', { month:'long', year:'numeric' });
+  } else {
+    sinceEl.textContent = '';
+  }
+}
+
+// ISO-week key (e.g. "2026-W28") — used only to bucket real visit dates
+// into weeks for the streak calculation below.
+function isoWeekKey(d){
+  const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const dayNum = (date.getUTCDay() + 6) % 7;
+  date.setUTCDate(date.getUTCDate() - dayNum + 3);
+  const firstThursday = new Date(Date.UTC(date.getUTCFullYear(), 0, 4));
+  const week = 1 + Math.round(((date - firstThursday) / 86400000 - 3 + ((firstThursday.getUTCDay() + 6) % 7)) / 7);
+  return date.getUTCFullYear() + '-W' + week;
+}
+
+// Real consecutive-week visit streak, computed from the guest's actual
+// verified visit dates (public.loyalty_visits — one row per day they
+// entered a valid server code). A week still counts as "active" if this
+// week hasn't happened yet but last week did, so the streak doesn't drop
+// to zero mid-week before someone's had a chance to come back in.
+function computeWeekStreak(visitDates){
+  if(!visitDates || !visitDates.length) return 0;
+  const weeks = new Set(visitDates.map(ds => isoWeekKey(new Date(ds + 'T00:00:00'))));
+  const cursor = new Date();
+  if(!weeks.has(isoWeekKey(cursor))){
+    cursor.setDate(cursor.getDate() - 7); // allow this week to still be "in progress"
+    if(!weeks.has(isoWeekKey(cursor))) return 0;
+  }
+  let streak = 0;
+  while(weeks.has(isoWeekKey(cursor))){
+    streak++;
+    cursor.setDate(cursor.getDate() - 7);
+  }
+  return streak;
+}
+
+function updateStreakDisplay(weeks){
+  const wrap = document.getElementById('gmc-streak-wrap');
+  const val = document.getElementById('gmc-streak');
+  if(!wrap || !val) return;
+  if(weeks >= 2){
+    val.textContent = '🔥 ' + weeks;
+    wrap.style.display = '';
+  } else {
+    wrap.style.display = 'none';
+  }
+}
+
+function renderPointsProgress(points){
+  const nextTier = REWARD_TIERS.find(t => t.points > points);
+  document.getElementById('points-current').textContent = '🧊 ' + points + ' Glacier Points';
+  document.getElementById('points-next').textContent = nextTier
+    ? (nextTier.points - points) + ' pts to ' + nextTier.label
+    : 'All rewards unlocked!';
+  const pct = nextTier ? Math.min(100, (points / nextTier.points) * 100) : 100;
+  document.getElementById('points-bar-fill').style.width = pct + '%';
+}
+
+function renderRewardTiers(points){
+  const list = document.getElementById('reward-tier-list');
+  const tiersHtml = REWARD_TIERS.map(t => {
+    const unlocked = points >= t.points;
+    return `
+      <div class="reward-tier${unlocked ? ' unlocked' : ''}">
+        <div class="rt-icon">${t.icon}</div>
+        <div class="rt-info">
+          <div class="rt-label">${t.label}</div>
+          <div class="rt-points">${t.points} Glacier Points</div>
+        </div>
+        ${unlocked
+          ? `<button class="btn btn-solid btn-sm rt-redeem-btn" data-points="${t.points}" data-label="${t.label}" type="button">Redeem</button>`
+          : `<div class="rt-locked">🔒</div>`}
+      </div>`;
+  }).join('');
+  // Birthday reward sits directly below the 1000-point entrée tier, above
+  // the daily-code section — see renderBirthdayCard() below.
+  list.innerHTML = tiersHtml + renderBirthdayCard();
+  list.querySelectorAll('.rt-redeem-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> requestRedemption(btn.dataset.label, parseInt(btn.dataset.points,10)));
+  });
+}
+
+// Birthday reward card — separate from the points-based tiers above (it
+// costs 0 Glacier Points and unlocks by date, not by points). Uses the
+// birthday already saved on the guest's profile at signup; never asks for
+// it again here. Legacy accounts with no birthday on file get a prompt to
+// update their profile instead of a normal reward card.
+function renderBirthdayCard(){
+  if(!currentProfile) return '';
+  if(!currentProfile.birthday){
+    return `
+      <div class="birthday-reward-card missing">
+        🎂 Add your birthday to your profile to unlock your free birthday dessert — contact us and we'll update it for you.
+      </div>`;
+  }
+  const bday = computeBirthdayReward(currentProfile);
+  return `
+    <div class="birthday-reward-card${bday.eligible ? ' active' : ''}">
+      <div class="rt-icon">🎂</div>
+      <div class="rt-info">
+        <div class="rt-badge">Birthday Special</div>
+        <div class="rt-label">Birthday Dessert</div>
+        <div class="rt-points">FREE</div>
+        <div class="rt-status">${bday.label}</div>
+      </div>
+      ${bday.eligible ? '' : '<div class="rt-locked">🔒</div>'}
+    </div>`;
+}
+
+async function requestRedemption(label, cost){
+  const disp = document.getElementById('redeem-code-display');
+  disp.style.display = 'block';
+  disp.innerHTML = '<div class="loyalty-msg">Generating your redemption code…</div>';
+  const { data, error } = await supabaseClient.rpc('request_reward_redemption', { p_reward_label: label, p_points_cost: cost });
+  if(error || !data || !data.ok){
+    if(error) console.error('[Glacier Rewards]', error);
+    const errMsg = (data && data.error === 'insufficient_points')
+      ? "You don't have enough points for this yet."
+      : "We couldn't generate your redemption code. Please try again.";
+    disp.innerHTML = `<div class="loyalty-msg err">${errMsg}</div>`;
+    return;
+  }
+  const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent(data.code);
+  disp.innerHTML = `
+    <div class="redeem-code-box">
+      <div class="rc-label">Show this to your server</div>
+      <img src="${qrUrl}" alt="QR code" class="rc-qr" onerror="this.style.display='none'">
+      <div class="rc-code">${data.code}</div>
+      <div class="rc-reward">${label}</div>
+    </div>`;
+}
+
+// The signed-in guest's real Supabase profile row, set once per dashboard
+// load (loadMemberDashboard) — never hard-coded. Both updateMemberChip() and
+// renderRewardTiers() re-read this on every call (e.g. after a redemption
+// changes the point total) so the name/birthday never have to be re-passed
+// around through every call site.
+// Home dashboard greeting — time-of-day + first name when signed in,
+// generic welcome otherwise. Re-run any time sign-in state changes.
+function updateGreeting(){
+  const el = document.getElementById('hd-greeting');
+  if(!el) return;
+  const hour = new Date().getHours();
+  const timeGreeting = hour < 12 ? 'Good Morning' : hour < 18 ? 'Good Afternoon' : 'Good Evening';
+  const name = currentProfile && currentProfile.first_name;
+  el.textContent = name ? `${timeGreeting}, ${name}` : `${timeGreeting} — Welcome to Glacier`;
+}
+
+let currentProfile = null;
+let currentLifetimeVisits = 0;
+updateGreeting();
+function updateMemberChip(points){
+  memberChip.style.display = 'flex';
+  // textContent (not innerHTML) so a guest's name can never be interpreted as markup.
+  document.getElementById('mc-name').textContent = (currentProfile && currentProfile.first_name) || 'Guest';
+  document.getElementById('mc-points').textContent = points + ' Points';
+  const rankEl = document.getElementById('mc-rank');
+  if(rankEl) rankEl.textContent = computeRank(currentLifetimeVisits).icon;
+}
+
+function showLoyaltyState(state){
+  loyaltySignedOut.style.display = state === 'signed-out' ? 'block' : 'none';
+  loyaltyFinishProfile.style.display = state === 'finish-profile' ? 'block' : 'none';
+  loyaltyDashboard.style.display = state === 'dashboard' ? 'block' : 'none';
+  if(state !== 'dashboard') memberChip.style.display = 'none';
+}
+
+// Free dessert, valid for 7 days starting on the guest's birthday each
+// year — eligibility is computed here from their stored birthday; staff
+// clear it for the year via the admin dashboard's "Redeem Birthday" button.
+// Real Happy Hour hours (Mon–Fri 4–6PM, matches the Happy Hour menu tab
+// copy) — used only to power the "My Glacier" countdown, never re-typed
+// anywhere else so it can't drift out of sync with the actual menu.
+function computeHappyHourStatus(){
+  const now = new Date();
+  const day = now.getDay(); // 0 Sun .. 6 Sat
+  const start = new Date(now); start.setHours(16,0,0,0);
+  const end = new Date(now); end.setHours(18,0,0,0);
+  const isWeekday = day >= 1 && day <= 5;
+  if(isWeekday && now >= start && now < end){
+    return { text: '🍸 Happy Hour is live now — 4–6PM' };
+  }
+  let next = new Date(now); next.setHours(16,0,0,0);
+  if(!isWeekday || now >= end){
+    // walk forward to the next weekday
+    do { next.setDate(next.getDate() + 1); } while(next.getDay() === 0 || next.getDay() === 6);
+  }
+  const diffMs = next - now;
+  const hours = Math.floor(diffMs / 3600000);
+  const mins = Math.round((diffMs % 3600000) / 60000);
+  const label = hours > 0 ? `${hours}h ${mins}m` : `${mins} min`;
+  return { text: `🍸 Happy Hour starts in ${label}`, shortText: hours > 0 ? `Starts in ${hours}h ${mins}m` : `Starts in ${mins}m` };
+}
+
+// Ticks the live Happy Hour label on the Home dashboard card every visitor
+// sees (signed in or not) — reuses the one real Mon–Fri 4–6PM definition
+// above so it can never drift out of sync with the My Glacier summary.
+function updateDashboardHappyHourLabel(){
+  const el = document.getElementById('hd-happyhour-label');
+  if(!el) return;
+  const status = computeHappyHourStatus();
+  el.textContent = status.shortText || status.text.replace('🍸 Happy Hour ', '');
+}
+updateDashboardHappyHourLabel();
+setInterval(updateDashboardHappyHourLabel, 60000);
+
+// Days until this year's birthday reward window opens — only shown when
+// the guest isn't already eligible (computeBirthdayReward handles that
+// case) and hasn't already redeemed it this year.
+function daysUntilBirthdayWindow(profile){
+  if(!profile || !profile.birthday) return null;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const bday = new Date(profile.birthday + 'T00:00:00');
+  let thisYearBday = new Date(today.getFullYear(), bday.getMonth(), bday.getDate());
+  if(thisYearBday < today) thisYearBday = new Date(today.getFullYear()+1, bday.getMonth(), bday.getDate());
+  const diffDays = Math.round((thisYearBday - today) / 86400000);
+  return diffDays;
+}
+
+async function updateMyGlacierSummary(points, cubes){
+  const wrap = document.getElementById('my-glacier-summary');
+  if(!wrap || !currentProfile) return;
+  wrap.style.display = 'flex';
+  document.getElementById('mgs-points').textContent = `⭐ ${points} Glacier Points`;
+  const remaining = Math.max(0, 8 - cubes);
+  document.getElementById('mgs-visits').textContent = remaining > 0
+    ? `❄️ ${remaining} visit${remaining===1?'':'s'} until your free reward`
+    : `❄️ Your free reward is ready — show staff your Glacier Vault`;
+
+  const hhEl = document.getElementById('mgs-happyhour');
+  hhEl.textContent = computeHappyHourStatus().text;
+  hhEl.style.display = '';
+
+  const bdayEl = document.getElementById('mgs-birthday');
+  const bday = computeBirthdayReward(currentProfile);
+  if(bday.eligible){
+    bdayEl.textContent = '🎂 Your birthday reward is ready — show staff your Glacier Vault';
+    bdayEl.style.display = '';
+  } else {
+    const days = daysUntilBirthdayWindow(currentProfile);
+    if(days !== null && days > 0 && days <= 60){
+      bdayEl.textContent = `🎂 Birthday reward available in ${days} day${days===1?'':'s'}`;
+      bdayEl.style.display = '';
+    } else {
+      bdayEl.style.display = 'none';
+    }
+  }
+
+  const gameEl = document.getElementById('mgs-game');
+  if(supabaseReady){
+    const todayStr = new Date().toISOString().slice(0,10);
+    const { data: games } = await supabaseClient.from('events').select('*').eq('event_date', todayStr).order('sort_order', { ascending:true }).limit(1);
+    if(games && games.length){
+      const g = games[0];
+      gameEl.textContent = `⚽ Tonight: ${g.opponent || g.league}${g.event_time ? ' at ' + g.event_time : ''}`;
+      gameEl.style.display = '';
+    } else {
+      gameEl.style.display = 'none';
+    }
+  }
+}
+
+function computeBirthdayReward(profile){
+  if(!profile.birthday) return { label:'Add your birthday to unlock', eligible:false };
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const bday = new Date(profile.birthday + 'T00:00:00');
+  const thisYearBday = new Date(today.getFullYear(), bday.getMonth(), bday.getDate());
+  const windowEnd = new Date(thisYearBday);
+  windowEnd.setDate(windowEnd.getDate() + 6);
+  const alreadyRedeemed = profile.last_birthday_reward_year === today.getFullYear();
+  const inWindow = today >= thisYearBday && today <= windowEnd;
+  if(inWindow && !alreadyRedeemed){
+    return { label:'🎂 Free dessert — show staff this screen!', eligible:true };
+  }
+  if(alreadyRedeemed){
+    return { label:'Redeemed for ' + today.getFullYear() + ' — see you next year!', eligible:false };
+  }
+  return { label:'Available during your birthday week', eligible:false };
+}
+
+if(!supabaseReady){
+  showLoyaltyState('signed-out');
+  loyaltyConfigBadge.style.display = 'inline-block';
+  loyaltyConfigBadge.textContent = 'Connect your Supabase project to activate real accounts — see SUPABASE_CONFIG in the code';
+} else {
+  loyaltyConfigBadge.style.display = 'none';
+  let prevCubeCount = 0;
+
+  // Guards the auth-state-change listener during an in-progress signup so it
+  // never races the signup handler's own upsert + preferences flow. That
+  // exact race — onAuthStateChange firing mid-signup, seeing no profile row
+  // yet, and showing a second form that then tried to INSERT the same row
+  // the signup handler was about to create — was the root cause of the old
+  // "duplicate key value violates unique constraint profiles_pkey" bug.
+  // While this flag is true, onAuthStateChange is a no-op; the signup
+  // handler alone drives every state transition from start to finish.
+  let signupInProgress = false;
+
+  async function loadMemberDashboard(user){
+    // The profile id always comes straight from the CURRENT authenticated
+    // user passed in here — never a cached id, never localStorage/sessionStorage.
+    const { data: profile } = await supabaseClient.from('profiles').select('*').eq('id', user.id).maybeSingle();
+    if(!profile){
+      // Only reachable for a legacy/orphaned auth account with no profile
+      // row at all (e.g. from before this flow existed). Normal signups
+      // never hit this — screen 1 always saves a full profile row first.
+      showLoyaltyState('finish-profile');
+      return;
+    }
+    document.getElementById('dash-welcome').textContent = '❄️ Welcome back, ' + profile.first_name;
+    currentProfile = profile;
+    updateGreeting();
+
+    const { data: status } = await supabaseClient.from('loyalty_status').select('*').eq('user_id', user.id).maybeSingle();
+    const cubes = status ? Math.min(status.visits_count || 0, 8) : 0;
+    const points = status ? (status.points || 0) : 0;
+    const lifetimeVisits = status ? (status.lifetime_visits || 0) : 0;
+
+    prevCubeCount = cubes;
+    currentLifetimeVisits = lifetimeVisits;
+    renderIceCubeGrid(cubes, cubes);
+    renderPointsProgress(points);
+    renderRewardTiers(points);
+    updateMemberChip(points);
+    updateMembershipCard(points, lifetimeVisits); // also sets currentRank, silently — no celebration on page load
+    updateMyGlacierSummary(points, cubes);
+    const rewardsLabelEl = document.getElementById('hd-rewards-label');
+    if(rewardsLabelEl) rewardsLabelEl.textContent = points + ' Points';
+
+    // Real visit streak, computed from actual verified visit dates (never
+    // fabricated) — see computeWeekStreak() / public.loyalty_visits.
+    const { data: visitRows } = await supabaseClient.from('loyalty_visits').select('visit_date').eq('user_id', user.id);
+    updateStreakDisplay(computeWeekStreak((visitRows || []).map(v => v.visit_date)));
+
+    // Birthday comes straight from the profile saved at signup — the guest
+    // is never asked to enter it again here. Legacy accounts saved before
+    // birthday was required are directed to update their profile instead of
+    // a blank/placeholder value.
+    const birthdayText = profile.birthday
+      ? new Date(profile.birthday + 'T00:00:00').toLocaleDateString('en-US', { month:'long', day:'numeric' })
+      : 'Update your profile to add this';
+
+    document.getElementById('member-dash-grid').innerHTML = `
+      <div class="member-dash-item"><div class="md-label">Lifetime Visits</div><div class="md-value">${lifetimeVisits}</div></div>
+      <div class="member-dash-item"><div class="md-label">Birthday</div><div class="md-value">${birthdayText}</div></div>
+      <div class="member-dash-item"><div class="md-label">Favorite Team</div><div class="md-value">${profile.favorite_team || 'Not set'}</div></div>
+    `;
+    showLoyaltyState('dashboard');
+  }
+
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    if(signupInProgress) return; // signup handler is driving state manually right now
+    if(session && session.user){ loadMemberDashboard(session.user); }
+    else { showLoyaltyState('signed-out'); }
+  });
+
+  supabaseClient.auth.getSession().then(({ data }) => {
+    if(signupInProgress) return;
+    if(data.session && data.session.user){ loadMemberDashboard(data.session.user); }
+  });
+
+  /* ---------- primary path: one-screen instant signup, no email confirmation, no password ---------- */
+  document.getElementById('signup-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('signup-submit-btn');
+    await withButtonLoading(btn, 'Creating account...', async () => {
+      const msg = document.getElementById('signup-msg');
+      msg.className = 'loyalty-msg';
+      msg.textContent = '';
+
+      const first = document.getElementById('signup-first').value.trim();
+      const last = document.getElementById('signup-last').value.trim();
+      // Normalize email to lowercase so "Jane@X.com" and "jane@x.com" are
+      // always treated as the same account (Supabase Auth itself is
+      // case-insensitive on email, but we lowercase here too so the copy
+      // saved into profiles.email always matches auth.users exactly).
+      const email = document.getElementById('signup-email').value.trim().toLowerCase();
+      // Normalize phone to digits-only (strip spaces/dashes/parens/plus),
+      // then drop a leading US country code "1" so "(770) 555-1234",
+      // "770-555-1234" and "17705551234" all collapse to the same
+      // 10-digit value for storage and duplicate-checking.
+      const phoneRaw = document.getElementById('signup-phone').value.trim();
+      let phone = phoneRaw.replace(/\D/g, '');
+      if(phone.length === 11 && phone.startsWith('1')) phone = phone.slice(1);
+      const birthday = document.getElementById('signup-birthday').value; // native date input -> "YYYY-MM-DD"
+      const favoriteTeam = document.getElementById('signup-team').value.trim() || null;
+      const smsConsent = document.getElementById('signup-sms').checked;
+      const emailConsent = document.getElementById('signup-email-opt').checked;
+
+      // Required-field check (all fields marked required in the form, this
+      // is a defense-in-depth check in case HTML5 validation is bypassed).
+      if(!first || !last || !email || !phone || !birthday){
+        console.warn('[Glacier diag] signup blocked: missing required field', { first: !!first, last: !!last, email: !!email, phone: !!phone, birthday: !!birthday });
+        msg.className = 'loyalty-msg err';
+        msg.textContent = 'Please fill in your name, email, phone number, and birthday.';
+        return;
+      }
+
+      signupInProgress = true;
+      try{
+        // Duplicate-phone check — Supabase Auth already blocks a second
+        // account with the same email (handled below via the signUp error),
+        // but phone isn't part of auth.users here, so it's checked manually
+        // against profiles before we ever create an auth user.
+        console.log('[Glacier diag] checking for existing profile with phone:', phone);
+        const { data: existingPhone, error: phoneCheckError } = await supabaseClient
+          .from('profiles')
+          .select('id')
+          .eq('phone', phone)
+          .maybeSingle();
+        if(phoneCheckError){
+          console.error('[Glacier diag] phone duplicate-check failed (DB/RLS):', phoneCheckError.code, phoneCheckError.message, phoneCheckError.details, phoneCheckError.hint);
+        }
+        if(existingPhone){
+          console.log('[Glacier diag] signup blocked: phone already registered to profile id', existingPhone.id);
+          msg.className = 'loyalty-msg err';
+          msg.textContent = 'That phone number is already linked to a Glacier Rewards account. Use "Sign in with a magic link" below with the email on that account.';
+          return;
+        }
+
+        // No password is ever shown to the guest — this is generated
+        // invisibly purely so Supabase can create the account. Return
+        // visits use the magic-link (passwordless) flow instead.
+        const randomPassword = (window.crypto && crypto.randomUUID)
+          ? crypto.randomUUID() + crypto.randomUUID()
+          : Math.random().toString(36).slice(2) + Date.now();
+
+        console.log('[Glacier diag] calling supabaseClient.auth.signUp for', email);
+        const { data, error } = await supabaseClient.auth.signUp({
+          email, password: randomPassword,
+          options: { emailRedirectTo: getAuthRedirectUrl(), data: { first_name: first, last_name: last } }
+        });
+        if(error){
+          console.error('[Glacier diag] auth.signUp error (AUTH stage):', error.code, error.message, error.status);
+        } else {
+          console.log('[Glacier diag] auth.signUp succeeded, session present:', !!(data && data.session));
+        }
+
+        const alreadyRegisteredMsg = "Looks like you already have a Glacier Rewards account with this email. Use “Sign in with a magic link” below instead.";
+        function directToMagicLink(){
+          msg.className = 'loyalty-msg err';
+          msg.textContent = alreadyRegisteredMsg;
+          document.getElementById('loyalty-login-form').style.display = 'flex';
+          document.getElementById('loyalty-email').value = email;
+        }
+
+        if(error){
+          if(/already registered|already exists|user already/i.test(error.message || '')){
+            directToMagicLink();
+          } else {
+            msg.className = 'loyalty-msg err';
+            msg.textContent = friendlyError(error, "We couldn't create your account. Please try again.");
+          }
+          return;
+        }
+
+        // Some project configs return a "successful" signUp for an email
+        // that already has a confirmed account, but with an empty
+        // identities array and no session — treat that the same as an
+        // explicit "already registered" error rather than continuing on
+        // to create a profile for someone else's account.
+        if(data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0){
+          directToMagicLink();
+          return;
+        }
+
+        if(!data.session){
+          // "Confirm email" is still ON in the Supabase dashboard for this project.
+          msg.className = 'loyalty-msg err';
+          msg.textContent = 'Account created — check your email to confirm, then come back and use "Sign in with a magic link" below.';
+          return;
+        }
+
+        // The profile id always comes from the CURRENT authenticated user,
+        // fetched fresh right here — never a hard-coded UUID, never a value
+        // left over from localStorage/sessionStorage or a previous session.
+        console.log('[Glacier diag] calling supabaseClient.auth.getUser (AUTH stage)');
+        const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+        if(userError || !user){
+          console.error('[Glacier diag] getUser failed after signUp (AUTH stage):', userError && userError.message);
+          msg.className = 'loyalty-msg err';
+          msg.textContent = friendlyError(userError || new Error('no authenticated user after signUp'), "We couldn't confirm your account. Please try again.");
+          return;
+        }
+        console.log('[Glacier diag] authenticated user id:', user.id, 'email:', user.email);
+
+        // Everything the guest entered — required fields AND preferences,
+        // plus an explicit signup timestamp — is saved in this single
+        // upsert. There is no second "preferences" screen and nothing is
+        // ever asked twice. onConflict:'id' means a retried or duplicate
+        // submit updates this same row instead of ever attempting a second
+        // insert (the old source of the "duplicate key value violates
+        // unique constraint profiles_pkey" error).
+        const profileData = {
+          id: user.id,
+          email: user.email, // already lowercase — comes from auth.users, which we signed up with the lowercased email above
+          first_name: first,
+          last_name: last,
+          birthday,
+          phone, // already normalized to digits-only above
+          favorite_team: favoriteTeam,
+          sms_consent: smsConsent,
+          email_consent: emailConsent,
+          created_at: new Date().toISOString(), // explicit signup timestamp (profiles.created_at also defaults to now() in the schema, but set explicitly here so it's never silently skipped on an upsert)
+        };
+        console.log('[Glacier diag] upserting profile row (DATABASE/RLS stage):', profileData);
+        const { error: profileError } = await supabaseClient
+          .from('profiles')
+          .upsert(profileData, { onConflict: 'id' });
+        if(profileError){
+          console.error('[Glacier diag] profiles upsert error (DATABASE/RLS stage):', profileError.code, profileError.message, profileError.details, profileError.hint);
+          msg.className = 'loyalty-msg err';
+          msg.textContent = friendlyError(profileError, "We couldn't save your rewards profile. Please try again.");
+          return;
+        }
+        console.log('[Glacier diag] profile saved successfully for user', user.id);
+
+        msg.className = 'loyalty-msg ok';
+        msg.textContent = '❄️ Account created!';
+        loadMemberDashboard(user);
+      } finally {
+        signupInProgress = false;
+      }
+    });
+  });
+
+  /* ---------- legacy recovery: signed-in auth user with no profile row at all ---------- */
+  document.getElementById('finish-profile-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('finish-profile-submit-btn');
+    await withButtonLoading(btn, 'Saving...', async () => {
+      const msg = document.getElementById('finish-profile-msg');
+      msg.className = 'loyalty-msg';
+      msg.textContent = '';
+
+      const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+      if(userError || !user){
+        msg.className = 'loyalty-msg err';
+        msg.textContent = friendlyError(userError || new Error('no user'), 'Please sign in again.');
+        return;
+      }
+      const birthday = document.getElementById('finish-birthday').value;
+      if(!birthday){
+        msg.className = 'loyalty-msg err';
+        msg.textContent = 'Please choose your birthday.';
+        return;
+      }
+
+      const payload = {
+        id: user.id,
+        email: user.email,
+        first_name: document.getElementById('finish-first').value.trim(),
+        last_name: document.getElementById('finish-last').value.trim(),
+        phone: document.getElementById('finish-phone').value.trim(),
+        birthday,
+      };
+      const { error: profileError } = await supabaseClient
+        .from('profiles')
+        .upsert(payload, { onConflict: 'id' });
+      if(profileError){
+        msg.className = 'loyalty-msg err';
+        msg.textContent = friendlyError(profileError, "We couldn't save your rewards profile. Please try again.");
+        return;
+      }
+
+      loadMemberDashboard(user);
+    });
+  });
+
+  /* ---------- toggle + fallback path: magic link for returning guests ---------- */
+  document.getElementById('show-signin-toggle').addEventListener('click', (e) => {
+    e.preventDefault();
+    const f = document.getElementById('loyalty-login-form');
+    f.style.display = f.style.display === 'none' ? 'flex' : 'none';
+  });
+
+  document.getElementById('loyalty-login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('login-submit-btn');
+    await withButtonLoading(btn, 'Sending...', async () => {
+      const email = document.getElementById('loyalty-email').value.trim();
+      const msg = document.getElementById('loyalty-login-msg');
+      msg.className = 'loyalty-msg';
+      msg.textContent = '';
+      const { error } = await supabaseClient.auth.signInWithOtp({
+        email, options: { emailRedirectTo: getAuthRedirectUrl() }
+      });
+      if(error){ msg.className = 'loyalty-msg err'; msg.textContent = friendlyError(error, "We couldn't send your sign-in link. Please try again."); }
+      else { msg.className = 'loyalty-msg ok'; msg.textContent = 'Check your email for a magic link to sign in!'; }
+    });
+  });
+
+  /* ---------- Today's Glacier Code: staff-verified visit + 100 points ---------- */
+  document.getElementById('redeem-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('redeem-submit-btn');
+    await withButtonLoading(btn, 'Checking...', async () => {
+      const code = document.getElementById('daily-code-input').value.trim();
+      const msg = document.getElementById('redeem-msg');
+      msg.className = 'loyalty-msg';
+      msg.textContent = '';
+      const { data, error } = await supabaseClient.rpc('redeem_daily_code', { p_code: code });
+      if(error){ msg.className = 'loyalty-msg err'; msg.textContent = friendlyError(error, "We couldn't verify your visit. Please try again."); return; }
+      if(!data.ok){
+        const messages = {
+          not_logged_in: 'Please sign in first.',
+          invalid_code: "That code doesn't look right — check with your server.",
+          already_redeemed_today: "You've already redeemed today's code. See you tomorrow!",
+        };
+        msg.className = 'loyalty-msg err';
+        msg.textContent = messages[data.error] || 'Something went wrong. Please try again.';
+        return;
+      }
+      msg.className = 'loyalty-msg';
+      msg.textContent = '';
+      document.getElementById('daily-code-input').value = '';
+      const newCubes = Math.min(data.visits_count, 8);
+      const oldCubes = prevCubeCount;
+      prevCubeCount = newCubes;
+      renderIceCubeGrid(newCubes, oldCubes);
+      renderPointsProgress(data.points || 0);
+      renderRewardTiers(data.points || 0);
+      currentLifetimeVisits = data.lifetime_visits || currentLifetimeVisits;
+      const rankBefore = currentRank ? currentRank.index : 0;
+      updateMemberChip(data.points || 0);
+      updateMembershipCard(data.points || 0, currentLifetimeVisits); // recomputes currentRank
+      const { data: { user: freshUser } } = await supabaseClient.auth.getUser();
+      if(freshUser){
+        const { data: visitRows } = await supabaseClient.from('loyalty_visits').select('visit_date').eq('user_id', freshUser.id);
+        updateStreakDisplay(computeWeekStreak((visitRows || []).map(v => v.visit_date)));
+      }
+      updateMyGlacierSummary(data.points || 0, newCubes);
+      showVisitFrozenBanner();
+      if(currentRank && currentRank.index > rankBefore) showRankUpCelebration(currentRank);
+    });
+  });
+
+  document.getElementById('loyalty-signout').addEventListener('click', async () => {
+    await supabaseClient.auth.signOut();
+    currentProfile = null; // clear so a different guest never briefly sees a stale name
+    updateGreeting();
+    const mgs = document.getElementById('my-glacier-summary');
+    if(mgs) mgs.style.display = 'none';
+    const rewardsLabelEl = document.getElementById('hd-rewards-label');
+    if(rewardsLabelEl) rewardsLabelEl.textContent = 'Your Rewards';
+    showLoyaltyState('signed-out');
+  });
+}
+
+const legendCelebrationClose = document.getElementById('legend-celebration-close');
+if(legendCelebrationClose){
+  legendCelebrationClose.addEventListener('click', () => {
+    document.getElementById('legend-celebration').classList.remove('show');
+  });
+}
+
+/* ---------- logo auto-swap ----------
+   Looks for assets/glacier-logo-white.png next to this file (used
+   everywhere except the footer) and assets/glacier-logo-color.png
+   (the Glacier Blue mark, used only in the footer). Falls back to the
+   text logo if either file isn't found. */
+(function(){
+  const testImg = new Image();
+  testImg.onload = function(){
+    document.querySelectorAll('.logo-white-target').forEach(img=>{
+      img.src = 'assets/glacier-logo-white.png';
+      img.classList.add('loaded');
+      const fallback = img.nextElementSibling;
+      if(fallback) fallback.style.display = 'none';
+    });
+  };
+  testImg.onerror = function(){ /* keep text logo fallback */ };
+  testImg.src = 'assets/glacier-logo-white.png';
+})();
+(function(){
+  const testImg = new Image();
+  testImg.onload = function(){
+    document.querySelectorAll('.logo-blue-target').forEach(img=>{
+      img.src = 'assets/glacier-logo-color.png';
+      img.classList.add('loaded');
+      const fallback = img.nextElementSibling;
+      if(fallback) fallback.style.display = 'none';
+    });
+  };
+  testImg.onerror = function(){ /* keep text logo fallback */ };
+  testImg.src = 'assets/glacier-logo-color.png';
+})();
+
+/* ---------- hero background: animated glacier scene (no video/sports footage) ----------
+   Pure CSS/SVG/canvas: aurora glow, drifting fog, a glacier-ridge silhouette
+   with a sweeping ice-shimmer reflection, and slow-drifting glowing ice dust
+   particles on a small canvas confined to the hero only. */
+(function(){
+  const canvas = document.getElementById('hero-particles');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const hero = document.getElementById('home');
+  let w, h, dust;
+
+  function resize(){
+    w = canvas.width = hero.offsetWidth;
+    h = canvas.height = hero.offsetHeight;
+  }
+  function initDust(){
+    const count = window.innerWidth < 700 ? 22 : 40;
+    dust = Array.from({length:count}, () => ({
+      x: Math.random()*w, y: Math.random()*h,
+      r: Math.random()*2.2 + 0.8,
+      vy: -(Math.random()*0.25 + 0.05),
+      vx: (Math.random()-0.5) * 0.25,
+      a: Math.random()*0.5 + 0.2,
+      tw: Math.random()*Math.PI*2,
+    }));
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    dust.forEach(p => {
+      p.tw += 0.02;
+      const alpha = p.a * (0.6 + 0.4*Math.sin(p.tw));
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(190,235,255,${alpha})`;
+      ctx.shadowColor = 'rgba(127,212,255,0.8)';
+      ctx.shadowBlur = 6;
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fill();
+      p.x += p.vx; p.y += p.vy;
+      if(p.y < -6) p.y = h + 6;
+      if(p.x < -6) p.x = w + 6;
+      if(p.x > w + 6) p.x = -6;
+    });
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize', resize);
+  resize(); initDust(); draw();
+})();
+
+/* ---------- "Live at Glacier" dynamic banner ----------
+   Pulls from the Supabase `announcements` table when connected (editable
+   live from admin.html, no redeploy needed). Falls back to a local
+   rotation of messages when Supabase isn't configured yet. */
+(function(){
+  const bannerEl = document.getElementById('live-banner');
+  const textEl = document.getElementById('live-banner-text');
+  textEl.style.transition = 'opacity .3s ease';
+  const FALLBACK_MESSAGES = [
+    'Welcome to the New Ice Age',
+    'World Cup on every screen — reserve your table',
+    'Weekend Brunch: $5 Mimosas, Sat & Sun 10am–3:30pm',
+  ];
+  function rotateFallback(){
+    let i = 0;
+    textEl.textContent = FALLBACK_MESSAGES[0];
+    if(FALLBACK_MESSAGES.length > 1){
+      setInterval(() => {
+        i = (i + 1) % FALLBACK_MESSAGES.length;
+        textEl.style.opacity = '0';
+        setTimeout(() => { textEl.textContent = FALLBACK_MESSAGES[i]; textEl.style.opacity = '1'; }, 300);
+      }, 6000);
+    }
+  }
+  async function loadLiveAnnouncement(){
+    if(supabaseReady){
+      try{
+        const { data } = await supabaseClient.from('announcements').select('*').eq('id', 1).maybeSingle();
+        if(data && data.active === false){ bannerEl.style.display = 'none'; return; }
+        if(data && data.message){
+          textEl.textContent = (data.icon ? data.icon + ' ' : '') + data.message;
+          return;
+        }
+      } catch(_e){ /* fall through to local rotation */ }
+    }
+    rotateFallback();
+  }
+  loadLiveAnnouncement();
+})();
+
+/* ---------- scroll-spy nav (drives both the top icon nav and the
+   bottom app nav together, matched by href so either bar can point at
+   the same section) ---------- */
+(function(){
+  const navLinks = Array.from(document.querySelectorAll('.icon-nav-inner a, .app-bottom-nav a'));
+  const sections = [];
+  const seen = new Set();
+  navLinks.forEach(a => {
+    const href = a.getAttribute('href');
+    // Only same-page "#section-id" anchors are valid CSS selectors here.
+    // Nav items whose href has been rewired to an external link (tel:,
+    // mailto:, https://... Yelp, etc. — e.g. Book/Reserve buttons) or left
+    // as a bare "#" must be skipped, or document.querySelector(href) throws
+    // a SyntaxError that would otherwise abort every script below this point
+    // (fade-in reveal, ambient snow canvas, PWA install prompt).
+    if(!href || href.length < 2 || href[0] !== '#' || seen.has(href)) return;
+    let section;
+    try{ section = document.querySelector(href); } catch(e){ return; }
+    if(section){ sections.push({ href, section }); seen.add(href); }
+  });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(!entry.isIntersecting) return;
+      const match = sections.find(s => s.section === entry.target);
+      if(!match) return;
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === match.href));
+    });
+  }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+  sections.forEach(s => observer.observe(s.section));
+})();
+
+/* ---------- fade-in-on-scroll reveal ---------- */
+(function(){
+  document.querySelectorAll('.card, .hub-card, .pe-col, .event-card').forEach(el => el.classList.add('reveal'));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){ entry.target.classList.add('in-view'); io.unobserve(entry.target); }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+
+/* ---------- sitewide ambient snow / ice-crystal / sparkle canvas ----------
+   Runs fixed behind all content so every section (hero, menu, gallery, etc.)
+   feels like one continuous frozen environment. Layered depth (far/mid/near),
+   multi-directional gust drift (not just straight down), occasional drifting
+   ice-crystal shards, and periodic bright sparkle flashes. */
+(function(){
+  const canvas = document.getElementById('snow');
+  const ctx = canvas.getContext('2d');
+  let w, h, flakes, crystals, wind = 0, windTarget = 0;
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resize(){
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  function makeFlake(layer){
+    // layer 0 = far (small/slow/dim), 1 = mid, 2 = near (big/fast/bright)
+    const depth = [ {r:[0.5,1.3], s:[0.15,0.35], a:[0.25,0.4], sway:[0.3,0.7]},
+                    {r:[1.0,2.0], s:[0.35,0.65], a:[0.4,0.6], sway:[0.6,1.2]},
+                    {r:[1.6,3.0], s:[0.6,1.0],  a:[0.55,0.8], sway:[1.0,1.9]} ][layer];
+    const rr = (a)=> a[0] + Math.random()*(a[1]-a[0]);
+    return {
+      layer, x: Math.random()*w, y: Math.random()*h,
+      r: rr(depth.r), s: rr(depth.s), a: rr(depth.a),
+      sway: rr(depth.sway), phase: Math.random()*Math.PI*2,
+      sparkleAt: Math.random()*600 + 200, sparkleT: 0
+    };
+  }
+  function makeCrystal(){
+    return {
+      x: Math.random()*w, y: Math.random()*h,
+      len: Math.random()*10 + 6, rot: Math.random()*Math.PI,
+      spin: (Math.random()-0.5)*0.01, s: Math.random()*0.25 + 0.1,
+      a: Math.random()*0.3 + 0.25
+    };
+  }
+  function initFlakes(){
+    const base = window.innerWidth < 700 ? 26 : 46;
+    flakes = [];
+    [0,1,2].forEach(layer=>{
+      const count = layer===0? base : layer===1? Math.round(base*0.7) : Math.round(base*0.45);
+      for(let i=0;i<count;i++) flakes.push(makeFlake(layer));
+    });
+    crystals = Array.from({length: window.innerWidth < 700 ? 5 : 10}, makeCrystal);
+  }
+  function draw(t){
+    ctx.clearRect(0,0,w,h);
+
+    // slowly wandering "wind" so drift direction changes over time, not just straight down
+    windTarget = Math.sin(t/9000) * 0.6 + Math.sin(t/23000) * 0.4;
+    wind += (windTarget - wind) * 0.01;
+
+    flakes.forEach(f=>{
+      f.phase += 0.012 + f.layer*0.004;
+      const gust = wind * (0.4 + f.layer*0.5);
+      const swayX = Math.sin(f.phase) * f.sway;
+      f.x += swayX*0.06 + gust*0.35;
+      f.y += f.s;
+      if(f.y > h + 6){ f.y = -6; f.x = Math.random()*w; }
+      if(f.x > w + 8) f.x = -8;
+      if(f.x < -8) f.x = w + 8;
+
+      f.sparkleT++;
+      const sparkling = f.sparkleT > f.sparkleAt && f.sparkleT < f.sparkleAt + 14;
+      if(f.sparkleT > f.sparkleAt + 30){ f.sparkleT = 0; f.sparkleAt = Math.random()*600 + 200; }
+
+      ctx.beginPath();
+      if(sparkling){
+        const boost = 1 - Math.abs((f.sparkleT - (f.sparkleAt+7))/7);
+        ctx.fillStyle = `rgba(255,255,255,${Math.min(1,f.a + boost*0.6)})`;
+        ctx.shadowColor = 'rgba(190,235,255,0.95)';
+        ctx.shadowBlur = 10 + boost*10;
+        ctx.arc(f.x, f.y, f.r + boost*1.4, 0, Math.PI*2);
+      } else {
+        ctx.fillStyle = `rgba(205,238,255,${f.a})`;
+        ctx.shadowBlur = 0;
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+      }
+      ctx.fill();
+    });
+
+    // tiny drifting ice-crystal shards
+    crystals.forEach(c=>{
+      c.rot += c.spin;
+      c.y += c.s;
+      c.x += Math.sin(c.rot*2)*0.15 + wind*0.15;
+      if(c.y > h + 12){ c.y = -12; c.x = Math.random()*w; }
+      ctx.save();
+      ctx.translate(c.x, c.y);
+      ctx.rotate(c.rot);
+      ctx.strokeStyle = `rgba(215,235,255,${c.a})`;
+      ctx.lineWidth = 1;
+      ctx.shadowColor = 'rgba(150,215,255,0.6)';
+      ctx.shadowBlur = 4;
+      ctx.beginPath();
+      ctx.moveTo(-c.len/2,0); ctx.lineTo(c.len/2,0);
+      ctx.moveTo(0,-c.len/2); ctx.lineTo(0,c.len/2);
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    ctx.shadowBlur = 0;
+    if(!reduceMotion) requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize', ()=>{ resize(); });
+  resize(); initFlakes();
+  if(reduceMotion){ draw(0); } else { requestAnimationFrame(draw); }
+})();
+
+/* ---------- PWA: installable, "add to home screen", no app store ---------- */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('sw.js').catch(()=>{ /* fine if unsupported */ });
+  });
+}
+(function(){
+  let deferredPrompt = null;
+  const installBtn = document.getElementById('pwa-install-btn');
+  window.addEventListener('beforeinstallprompt', (e)=>{
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.style.display = 'flex';
+  });
+  installBtn.addEventListener('click', async ()=>{
+    if(!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installBtn.style.display = 'none';
+  });
+  window.addEventListener('appinstalled', ()=>{ installBtn.style.display = 'none'; });
+})();
+</script>
+</body>
+</html>
