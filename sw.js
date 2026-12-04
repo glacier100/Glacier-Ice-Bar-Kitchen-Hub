@@ -1,7 +1,7 @@
 /* Glacier Hub — minimal service worker for "Add to Home Screen" installability
    and basic offline resilience. Bump CACHE_NAME any time you change
    index.html so returning visitors get the fresh version. */
-const CACHE_NAME = 'glacier-hub-v18';
+const CACHE_NAME = 'glacier-hub-v22';
 const ASSETS_TO_CACHE = ['./', 'index.html', 'manifest.json'];
 
 self.addEventListener('install', (event) => {

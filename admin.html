@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Glacier Admin Dashboard</title>
+<title>Glacier Staff Dashboard</title>
+<link rel="icon" href="assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --deep:#050b1a; --navy:#0a1633; --mid:#13234f;
@@ -74,6 +76,28 @@ th{color:var(--silver);text-transform:uppercase;font-size:10.5px;letter-spacing:
 .event-row{display:grid;grid-template-columns:repeat(5,1fr) auto;gap:8px;align-items:center;margin-bottom:8px;}
 .event-row input{margin-bottom:0;}
 @media(max-width:800px){.event-row{grid-template-columns:1fr 1fr;}}
+
+/* ===== Glacier redesign ===== */
+body{background:#040c1e;}
+body::before{content:"";position:fixed;inset:0;z-index:-1;
+  background:linear-gradient(rgba(4,12,30,.86),rgba(4,12,30,.96)),url('assets/hero-interior.jpg') center top/cover no-repeat;}
+.card{background:rgba(8,20,46,.94);border:1px solid rgba(127,212,255,.28);box-shadow:0 10px 30px rgba(0,0,0,.35);padding:26px;}
+h1{font-family:'Playfair Display',Georgia,serif;font-size:30px;letter-spacing:.5px;}
+h3{font-size:19px;}
+.brand-logo{height:46px;width:auto;display:block;margin:0 0 8px;}
+.login-box .brand-logo{height:70px;margin:0 auto 12px;}
+.login-box .logo{display:none;}
+.btn{font-size:14px;padding:13px 22px;border-radius:10px;}
+.btn-sm{font-size:12.5px;padding:9px 16px;}
+input,textarea,select{font-size:16px;padding:13px 14px;}
+label{font-size:13px;}
+.msg{font-size:14px;}
+th{font-size:11.5px;} td{font-size:14px;}
+.tab-btn{font-size:13.5px;padding:11px 18px;}
+#current-code-display{font-size:44px !important;text-align:center;padding:18px;border:1px dashed var(--ice);border-radius:14px;background:rgba(63,196,255,.07);}
+.step-note{background:rgba(63,196,255,.08);border-left:3px solid var(--ice);padding:10px 14px;border-radius:8px;font-size:14px;color:var(--ice-pale);margin:0 0 16px;line-height:1.5;}
+.site-link{color:var(--ice);font-size:13px;text-decoration:underline;margin-right:14px;}
+@media(max-width:600px){.wrap{padding:18px 14px 80px;}h1{font-size:25px;}#current-code-display{font-size:34px !important;}}
 </style>
 </head>
 <body>
@@ -81,14 +105,14 @@ th{color:var(--silver);text-transform:uppercase;font-size:10.5px;letter-spacing:
 <!-- ================= LOGIN ================= -->
 <div id="admin-login-screen">
   <div class="login-box">
-    <div class="logo">Glacier</div>
+    <img class="brand-logo" src="assets/glacier-logo-white.png" alt="Glacier Ice Bar & Kitchen"><div class="logo">Glacier</div>
     <p class="eyebrow">Manager Access Only</p>
     <div class="card">
-      <h3>Sign In</h3>
-      <p style="color:var(--silver);font-size:13px;">Enter the email address your manager account was created with. You'll get a magic link — no password.</p>
+      <h3>Staff Sign In</h3>
+      <p style="color:var(--silver);font-size:13px;">Enter your staff email. We'll email you a button to sign in — no password needed.</p>
       <form id="login-form">
         <input type="email" id="login-email" placeholder="you@glaciericebarandkitchen.com" required>
-        <button class="btn btn-solid" type="submit" style="width:100%;">Send Magic Link</button>
+        <button class="btn btn-solid" type="submit" style="width:100%;">Email Me a Sign-In Link</button>
       </form>
       <div class="msg" id="login-msg"></div>
     </div>
@@ -98,7 +122,7 @@ th{color:var(--silver);text-transform:uppercase;font-size:10.5px;letter-spacing:
 <!-- ================= NOT AUTHORIZED ================= -->
 <div id="admin-denied-screen" style="display:none;">
   <div class="login-box">
-    <div class="logo">Glacier</div>
+    <img class="brand-logo" src="assets/glacier-logo-white.png" alt="Glacier Ice Bar & Kitchen"><div class="logo">Glacier</div>
     <div class="card">
       <h3>Not Authorized</h3>
       <p style="color:var(--silver);font-size:13px;">This account is signed in but isn't flagged as an admin yet. Ask whoever set up Supabase to run:</p>
@@ -113,17 +137,17 @@ th{color:var(--silver);text-transform:uppercase;font-size:10.5px;letter-spacing:
   <div class="wrap">
     <div class="admin-header">
       <div>
-        <div class="eyebrow">Glacier Ice Bar &amp; Kitchen</div>
-        <h1>Manager Dashboard</h1>
+        <img class="brand-logo" src="assets/glacier-logo-white.png" alt="Glacier Ice Bar &amp; Kitchen">
+        <h1>Staff Dashboard</h1>
       </div>
-      <button class="btn btn-outline btn-sm" id="app-signout">Sign Out</button>
+      <div><a class="site-link" href="./">← Back to website</a><button class="btn btn-outline btn-sm" id="app-signout">Sign Out</button></div>
     </div>
 
     <div class="tab-nav">
-      <button class="tab-btn active" data-tab="code">Daily Code</button>
+      <button class="tab-btn active" data-tab="code">Daily Code &amp; Rewards</button>
       <button class="tab-btn" data-tab="members">Members</button>
       <button class="tab-btn" data-tab="announcement">Live Banner</button>
-      <button class="tab-btn" data-tab="events">Game Calendar</button>
+      
       <button class="tab-btn" data-tab="hours">Hours</button>
       <button class="tab-btn" data-tab="campaigns">Campaigns</button>
     </div>
@@ -131,7 +155,8 @@ th{color:var(--silver);text-transform:uppercase;font-size:10.5px;letter-spacing:
     <!-- DAILY CODE -->
     <div class="tab-panel active" id="tab-code">
       <div class="card">
-        <h3>Today's Loyalty Code</h3>
+        <h3>Today's Check-In Code</h3>
+        <div class="step-note"><b>Every day:</b> 1) type a new code below and tap Update. 2) After a guest pays, tell them the code. 3) They enter it in Rewards to earn points.</div>
         <p style="color:var(--silver);font-size:13px;">Give this code to guests after they pay. It resets automatically each day you set a new one — one stamp per guest per day, enforced by the database.</p>
         <div style="font-size:32px;font-weight:900;letter-spacing:4px;margin:14px 0;color:var(--neon2);" id="current-code-display">——</div>
         <label>Set New Code</label>
