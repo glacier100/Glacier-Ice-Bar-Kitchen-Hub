@@ -1,15 +1,14 @@
 {
   "name": "Glacier Ice Bar & Kitchen",
   "short_name": "Glacier",
-  "description": "Atlanta's luxury sports theatre — reserve a table, earn rewards, follow game nights, all from one place.",
+  "description": "Glacier Ice Bar & Kitchen — menu, venue, rewards and reservations.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0a1633",
-  "theme_color": "#0a1633",
+  "background_color": "#050e22",
+  "theme_color": "#050e22",
   "icons": [
-    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {"src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
   ]
 }

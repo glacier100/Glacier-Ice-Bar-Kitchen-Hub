@@ -262,7 +262,7 @@ const supabaseClient = supabaseReady
 // URL Configuration -> Redirect URLs allow-list.
 function getAuthRedirectUrl(){
   return (window.location.protocol === 'http:' || window.location.protocol === 'https:')
-    ? window.location.href
+    ? (window.location.origin + window.location.pathname)
     : "https://hub.glaciericebarandkitchen.com/admin.html";
 }
 
